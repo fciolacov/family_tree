@@ -70,11 +70,23 @@ Moldovka, Novaya Tsarichanka, Budaki, Petropavlovka (fond 900); Kairaklia (fond 
 
 Glavan confession lists of **1911** and **1916** (pages with the Cholak households, the first page and the last page with the dean's certification). See [02](02-confession-lists-1911-1916.md). Their archive reference is not yet known.
 
+Two more photos from the same villager:
+- **Glavan births of 1861** (Moldavian era; Romanian headings in Cyrillic script, "Акондичий де метрик пе анул 1861", Akondichii de metrik pe anul 1861: "register of baptisms for the year 1861"), October, f. 18, entry 24: **Ioann, b. 19 Oct 1861**, baptised 29 Oct, son of "(Янку) Іоаннъ Дойчевъ Чолаковъ" (Yanku Ioann Doychev Cholakov) and Stefanida Konstantinova; godparents Konstantin Trifonov Arabadzhi and his daughter Elena.
+- **1850 Glavan census, family 92** (ff. 395v–396): "Яни Дойчевъ Чулаковъ" (Yani Doychev Chulakov), 27, moved from Staryi Troyan in 1847; wife "Стоя Станева" (Stoya Staneva), 25; daughters Nedelya 4 and Nastasia 2.
+
 ## 7. Other sources
 
-- Passenger list of the *Atlanta* (Cosulich line), Trieste → Santos, arrived 5 Jan 1926: Joan Ciolacov 64, Anna 63, Atanas 38, Matrona 31, Joan 13, Sofia 3, Anna 1, and Eufrosinia Gulov(?) 10.
+- Passenger list of the *Atlanta* (Cosulich line), sailed Trieste 12 Dec 1925, arrived Santos 5 Jan 1926 (Arquivo Nacional, BS.RPV.ENT.018040; consignee Antonio dos Santos & Cia): no. 30 Joan Ciolacov 64, married, farmer; 31 Anna 63; 32 Atanas 38; 33 Matrona 31; 34 Joan 13; 35 Eufrosinia Gulov 10; 36 Sofia Ciolac 3; 37 Anna Ciolac 1.
+- **Arquivo Nacional, São Paulo registration of foreigners** (copies received Dec 2026):
+  - Atanas Ciolacov, 1939: b. 12 Aug 1887, "Rumania"; parents João and Ana Ciolacov; married; labourer at Frigorífico Anglo, Mooca; gave his arrival as 5 Jan "1925" on the *Atlanta*. A police certificate of 1939 says he had lived in Brazil more than 10 years. A 1943 certificate gives his birthplace as "Pazarji (Rumania)".
+  - Translation (1945) of his **Romanian passport no. 2962**, Bucharest police, 25 Nov 1925: Atanas Ciolac, labourer, married, born 1887 in "Glorani" (= Glavani), Cetatea Albă county; wife Matrona, b. 1892; free Brazilian visa, Vienna consulate, 9 Dec 1925; Santos landing stamp 5 Jan 1926.
+  - Matrona Ciolac, 1945: b. 18 Mar 1892, Romania; parents **Vasile and Fekla Moracov**; illiterate; witness Atanas Ciolac.
+  - Sofia: b. 22 Oct 1922 (landing certificate 1941, card 1973) or 10 Mar 1922 (card 1943), in "Carbalja"; last residence "Moscovei (Romania)"; parents Afanasie (38) and Matrona (31); siblings Jon 13, Anna 1 and "Gulev Rosina" 10. Married name Chiose.
+  - Anna: b. 20 Mar 1925, "Carbalja", "Rumania – Cetatea Alba"; m. 11 Oct 1947, Vila Prudente civil registry, Joan Sarac (b. 1 Jan 1915, "Dilmene", Romania; carpenter; son of Stefan Sarac and Stefanida).
+  - João: identity card 1934 (b. 1 Mar 1912, Glavan; parents "Atanas and Matrona"; signed "João Cholakov"); driving licence 18 Jun 1934; registration about 1942–44 (driver, José Fonseca & Cia; Vila Independência; married; Catholic); moved to Santos 1955; card renewed 1971 (Granja Santa Fé, Parelheiros).
+- J. Cocicov, article on the Bulgarians of Bessarabia in Brazil: Glavan was among the villages founded in the 1828–30 migration; southern Bessarabia went to Moldavia in 1856 and back to Russia in 1878; in 1925–26 about 10,000 Bulgarians and Gagauz emigrated to Brazil; each family had to include an unmarried son aged 10–14; passports were Romanian (arranged in Bucharest), so they were recorded as "Romanians"; 151 emigrants died on Anchieta Island in 1926.
 - J. Cocicov, *Imigração no Brasil e no Uruguai*, pp. 66–67: Ivan Cholak in Nova Bessarábia, Santo Anastácio (1928–29).
-- K. Pelivan, *Краткая история села Главаны*, pp. 73–90:
+- K. Pelivan, *Краткая история села Главаны* (Kratkaya istoriya sela Glavany, "A short history of the village of Glavan"), pp. 73–90:
   - Dmitriy Ivanovich Chelak, elected auditor in 1908;
   - Ivan Ivanovich Chelak, surveyor hired by the village on 20 Aug 1906;
   - Georgi Chelak, who fought at Port Arthur in 1904–05;
@@ -90,7 +102,7 @@ Glavan confession lists of **1911** and **1916** (pages with the Cholak househol
 
 ## 9. Possibly relevant entries
 
-- 24 Sep 1917: Stefan Vasiliev Cholak m. Aleksandra Dimitrieva **Sarakova**. The surname resembles "Morakova".
+- 24 Sep 1917: Stefan Vasiliev Cholak m. Aleksandra Dimitrieva **Sarakova**. The surname resembles "Morakova", but Matrona's maiden name is now proven as Morakova (daughter of Vasile Moracov), so this entry is not hers.
 - 21 Sep 1914: Anna Afanasieva Cholak, 17, m. Vasiliy Vasiliev Isar. She is the daughter of a different, older Afanasiy Cholak.
 - 1922 Cholak deaths in Glavan:
   - Maria Dimitrieva, wife of Pantelei Nicolaev Ciolac, 73;

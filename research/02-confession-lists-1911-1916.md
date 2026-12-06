@@ -4,17 +4,17 @@
 
 ## What a confession list is
 
-A confession list (исповѣдная вѣдомость) is the yearly report an Orthodox parish priest sent to the church authorities. It records who confessed and took communion during Lent.
-- The priest went **house by house**. For each household he gave a house number, every member's name and relationship ("жена его" = his wife, "дѣти ихъ" = their children), and their **ages** in separate male and female columns.
+A confession list (исповѣдная вѣдомость, ispovednaya vedomost) is the yearly report an Orthodox parish priest sent to the church authorities. It records who confessed and took communion during Lent.
+- The priest went **house by house**. For each household he gave a house number, every member's name and relationship ("жена его" (zhena ego) = his wife, "дѣти ихъ" (deti ikh) = their children), and their **ages** in separate male and female columns.
 - Running totals count all males and all females in the parish.
-- The first page (sheet 2 in the photos) has the standard printed title: "Вѣдомость обрѣтающимся при оной церкви въ приходѣ ... людямъ, со изъявленiемъ ... о бытiи ихъ въ святую четыредесятницу у исповѣди и святыхъ тайнъ причастiя ...". It lists the clergy first, then the parishioners ("Поселяне и ихъ домашнiе").
+- The first page (sheet 2 in the photos) has the standard printed title: "Вѣдомость обрѣтающимся при оной церкви въ приходѣ ... людямъ, со изъявленiемъ ... о бытiи ихъ въ святую четыредесятницу у исповѣди и святыхъ тайнъ причастiя ..." (Vedomost' obretayushchimsya pri onoy tserkvi v prikhode ... lyudyam ...: "List of the people of the parish of this church, showing ... whether they came to confession and Holy Communion during Lent ..."). It lists the clergy first, then the parishioners ("Поселяне и ихъ домашнiе", Poselyane i ikh domashnie: "villagers and their households").
 - **Ages are approximate**: priests often copied the previous list and added a year. Here, though, both years agree exactly: everyone is 5 years older in 1916.
 
 ## Dating
 
 | List | How it is dated |
 |---|---|
-| **1916** | The last page carries the dean's stamp: "**1916 года [Апр?] 20 дня, свидѣтельствовалъ Благочинный 4-го окр., Аккер. уѣз.** Свящ. [signature, perhaps Н. Ст...овъ]". The month is unclear, probably April. The year is also consistent with Ioann (b. Mar 1912) being 4. |
+| **1916** | The last page carries the dean's stamp: "**1916 года [Апр?] 20 дня, свидѣтельствовалъ Благочинный 4-го окр., Аккер. уѣз.** Свящ. [signature, perhaps Н. Ст...овъ]" ("On [April?] 20, 1916, certified by the dean of the 4th district, Akkerman uezd. Priest [signature, perhaps N. St...ov]"). The month is unclear, probably April. The year is also consistent with Ioann (b. Mar 1912) being 4. |
 | **1911** | Deduced: Afanasiy is 22 (he was 22 at his Oct 1909 marriage), and his son Dimitriy (b. 30 Jul 1910, d. 20 Aug 1911) is entered as "1, ум." (died). |
 
 **Consequence:** in 1916 Glavan belonged to the **4th deanery district of Akkerman uezd**. The deans' papers are in the Izmail archive (branch of the State Archive of Odesa Oblast). The 4th district is **fond 624**, the same fond that holds the Glavan censuses of 1835, 1850 and 1859. Fond 621, the 1st district with its seat in Kebabcha, is probably not Glavan's.
@@ -93,12 +93,12 @@ Notes:
 
 ## First page (sheet 2), probably of the 1911 book
 
-Clergy ("Духовные"):
-- priest Георгiй Николаевъ Мур…вичъ(?), 46; wife Акилина Ѳом.(?), 41; children Софiя 23, Е…iя 21, Марiя 18, Василiй 16, and a son of 7;
-- psalm-reader Павелъ Ил.(?) Ѳеодоровъ, 44; wife Ѳеодора Ильева 38; daughters Параскева 18 and Елена 16; his mother Параскева Радiонова 74;
-- retired (заштатный) psalm-reader Михаилъ Запорожанъ, 80; wife Надежда Иванова 67; son Михаилъ 27;
-- Владимiръ Мих. Запорожанъ 51, wife Марiя Георгiева 49, and a foster son of 8;
-- Иванъ Мих. Запорожанъ 33, wife Марiя Антонова 29; children Василiй 7, Параскева 5, Елена 3.
+Clergy ("Духовные", Dukhovnye):
+- priest Георгiй Николаевъ Мур…вичъ(?) (Georgiy Nikolaev Mur…vich), 46; wife Акилина Ѳом.(?) (Akilina Fom[ina]), 41; children Софiя (Sofia) 23, Е…iя (E…ia) 21, Марiя (Maria) 18, Василiй (Vasiliy) 16, and a son of 7;
+- psalm-reader Павелъ Ил.(?) Ѳеодоровъ (Pavel Il[ich] Feodorov), 44; wife Ѳеодора Ильева (Feodora Ilieva) 38; daughters Параскева (Paraskeva) 18 and Елена (Elena) 16; his mother Параскева Радiонова (Paraskeva Radionova) 74;
+- retired (заштатный, zashtatny) psalm-reader Михаилъ Запорожанъ (Mikhail Zaporozhan), 80; wife Надежда Иванова (Nadezhda Ivanova) 67; son Михаилъ (Mikhail) 27;
+- Владимiръ Мих. Запорожанъ (Vladimir Mikh[aylov] Zaporozhan) 51, wife Марiя Георгiева (Maria Georgieva) 49, and a foster son of 8;
+- Иванъ Мих. Запорожанъ (Ivan Mikh[aylov] Zaporozhan) 33, wife Марiя Антонова (Maria Antonova) 29; children Василiй (Vasiliy) 7, Параскева (Paraskeva) 5, Елена (Elena) 3.
 
 The photo does not show the parish name. The priest named here is not the Nikolai Stoykov of 1909–1912, so it should be checked whether this page belongs to the same Glavan book.
 
@@ -106,13 +106,13 @@ The photo does not show the parish name. The priest named here is not the Nikola
 
 | Fact | Status |
 |---|---|
-| Afanasiy Ivanov Cholak lived in the household of **Ivan Ivanov Cholak (b. ~1862) and Anna Afanasieva (b. ~1863)**, i.e. they were his parents | **proven** (two lists, consistent ages; the 1926 ship list agrees) |
+| Afanasiy Ivanov Cholak lived in the household of **Ivan Ivanov Cholak (b. ~1862) and Anna Afanasieva (b. ~1863)**, i.e. they were his parents | **proven** (two lists, consistent ages; the 1926 ship list and Afanasiy's 1939 Brazilian registration, "son of João and Ana Ciolacov", agree) |
 | Ivan Ivanov's father was named **Ivan** | **proven** (patronymic) |
 | Afanasiy's siblings: **Anna** (~1899) and **Damyan** (~1903) | **proven** |
 | Hristina (Anastasia) Nikolaeva was alive in spring 1916 | **proven** |
 | João (Ioann), aged 4, lived in his grandfather Ivan's household in 1916 | **proven** |
-| Feodor (~1860), Mikhail (~1861), Petr (~1863), Georgiy (~1869) and perhaps Nikolai (~1849) Ivanov Cholak were Ivan Ivanov's **brothers** | probable (listed together, all "Ivanov") |
-| Their father was **Ivan Petkov Cholakov** (b. ~1829) | hypothesis (the only known Ivan of the right age) |
+| Feodor (~1860), Mikhail (~1861), Petr (~1863), Georgiy (~1869) and Nikolai (~1849) Ivanov Cholak were Ivan Ivanov's **brothers or cousins** | probable (listed together, all "Ivanov"); Nikolai is probably a son of Ivan Petkov Cholakov |
+| Ivan Ivanov's father was **Yanko (Ioann) Doychev Cholakov** (b. ~1823), and Ivan Ivanov is the Ioann b. 19 Oct 1861 | very probable (1861 baptism and 1850 census, photos from the same villager; see [01](01-direct-line.md) and [03](03-glavan-cholak-branches.md)) |
 
 ## Still needed from the villager
 
