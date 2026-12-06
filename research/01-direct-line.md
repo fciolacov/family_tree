@@ -2,38 +2,51 @@
 
 | Gen. | Person | Status | Main evidence |
 |---|---|---|---|
-| 1 | **João (Ioann) Cholak / Ciolacov**, b. 1 Mar 1912 (Julian), Glavan; d. 9 Jan 1987, São Paulo | proven | Glavan 1912 birth register (Odesa archive f.897 op.1 d.146, FamilySearch scan 149); São Paulo immigration card, 1972 |
-| 2 | **Afanasiy (Atanas) Ivanov Cholak**, b. ~1887, Glavan | proven | 1909 marriage, aged 22; confession lists 1911 (aged 22) and 1916 (aged 27); ship list 1926 ("Atanas, 38") |
-| 3 | **Ivan Ivanov Cholak**, b. ~1862 · ∞ **Anna Afanasieva**, b. ~1863 | **proven (Dec 2026)** | Confession lists 1911 (Ivan 49, Anna 48) and 1916 (Ivan 54, Anna 52), with Afanasiy in the same household; ship list 1926 ("Joan 64, Anna 63") |
-| 4 | **Ivan** Cholak, b. ~1825–1840 | name proven, identity probable | Patronymic of Ivan *Ivanov*. Leading candidate: **Ivan Petkov Cholakov**, b. ~1829 (see [03](03-glavan-cholak-branches.md)) |
-| 5 | (if gen. 4 is Ivan Petkov) **Petko Yanchev "Cholak / Cholakoglu"**, b. ~1790 | hypothesis | Glavan censuses 1835, 1850, 1859 (Izmail archive, f.624 op.1) |
+| 1 | **João (Ioann) Cholak / Ciolacov**, b. 1 Mar 1912 (Julian), Glavan; d. 9 Jan 1987, São Paulo | proven | Glavan 1912 birth register (Odesa archive f.897 op.1 d.146, FamilySearch scan 149); São Paulo identity card 1934; immigration card 1972 |
+| 2 | **Afanasiy (Atanas) Ivanov Cholak**, b. 12 Aug 1887, Glavan | proven | 1909 marriage, aged 22; confession lists 1911 (22) and 1916 (27); Romanian passport 1925 (born "Glorani" = Glavani, 1887); ship list 1926 ("Atanas, 38"); São Paulo registration of foreigners 1939 (born 12 Aug 1887, son of "João and Ana Ciolacov") |
+| 3 | **Ivan Ivanov Cholak**, b. 19 Oct 1861 (very probable) · ∞ **Anna Afanasieva**, b. ~1863 | **proven (Dec 2026)** | Confession lists 1911 (Ivan 49, Anna 48) and 1916 (Ivan 54, Anna 52), with Afanasiy in the same household; ship list 1926 ("Joan 64, Anna 63"); Afanasiy's 1939 registration |
+| 4 | **Yanko (Ioann) Doychev Cholakov**, b. ~1823, from Staryi Troyan 1847 · ∞ **Stoya (Stefanida) Staneva**, b. ~1825 | **very probable (Dec 2026)** | 1861 Glavan baptism of Ioann, son of "(Янку) Іоаннъ Дойчевъ Чолаковъ" (Yanku Ioann Doychev Cholakov) and Stefanida; 1850 Glavan census, family 92 |
+| 5 | **Doycho (Docho) Cholakov**, b. ~1790–1800 | inferred | Patronymic of Yanko *Doychev* and of his brother Mito (Dimitriy) *Dochev* |
 
 ---
 
 ## Generation 1: João (Ioann)
 
 - Born **1 Mar 1912** (Julian; 14 Mar 1912 in today's calendar) in Glavan, son of **Afanasiy Ivanov Cholak and Hristina Nikolaeva**. Baptised 2 Mar 1912 by priest Nikolai Stoykov (record no. 25). Godparents: Mikhail Feodorov Arabadzhi and his daughter Marina. The Arabadzhi were the family's hereditary godparents (kumove).
-- Arrived in Santos on 5 Jan 1926 on the *Atlanta*, as "Joan, 13".
+- He appears aged 4 in the **1916 confession list**, as "Iоаннъ, 4" (Ioann, 4), in the household of his grandfather Ivan Ivanov (see [02](02-confession-lists-1911-1916.md)).
+- Arrived in Santos on 5 Jan 1926 on the *Atlanta*, as "Joan, 13" (no. 34 on the list). Subsidised emigration required each family to bring an unmarried son aged 10–14, so he was the key to the family's journey.
+- **Brazilian records** (Arquivo Nacional, São Paulo registration of foreigners):
+  - 1934 identity card: born 1 Mar 1912 in Glavan, single, shop worker; signed "João Cholakov". Driving licence issued 18 Jun 1934.
+  - These records name his parents as "Atanas and Matrona Ciolacov". Matrona was his **stepmother**, who raised him; his 1912 baptism names his mother as Hristina Nikolaeva.
+  - About 1942–44: driver for José Fonseca & Cia, living in Vila Independência; married; Catholic. He gave his arrival year as "1925" (in fact 5 Jan 1926).
+  - 1955: moved to Santos. 1971: industrial worker at Granja Santa Fé, Parelheiros.
 - Married Carmen Sanchez on 18 Dec 1937, São Paulo. Died 9 Jan 1987, São Paulo.
-- Source: 1912 Glavan birth register, scan 149 (Odesa archive f.897 op.1 d.146). The archive certificate for this entry cites f.897 op.1 d.139, l.110v.
-- He appears aged 4 in the **1916 confession list**, in the household of his grandfather Ivan Ivanov (see [02](02-confession-lists-1911-1916.md)).
+- Source: 1912 Glavan birth register, scan 149 (Odesa archive f.897 op.1 d.146). The archive's certificate for this entry cites f.897 op.1 d.139, l.110v.
 
 ## Generation 2: Afanasiy (Atanas) Ivanov Cholak
 
-- Born ~1887 in Glavan. Ages: 22 at the 1909 marriage, 22 in 1911, 27 in 1916 and 38 in 1926, which gives 1886/87.
+- Born **12 Aug 1887** in Glavan (date from his 1939 São Paulo registration; ages 22 at the 1909 marriage, 22 in 1911, 27 in 1916 and 38 in 1926 agree).
 - **Married 26 Oct 1909** in Glavan **Anastasia (Hristina) Nikolaeva Topal**, aged 22. It was the first marriage for both.
   - Groom's sureties: Ivan Mutafchi and Mark Georgiev Cholak. Bride's sureties: Georgiy Prodanov and Kirill N. Boz.
   - Priest: Nikolai Stoykov. Source: Odesa archive f.37 op.8 d.74, FamilySearch scan 250.
 - Children with Hristina:
-  - **Dimitriy**, b. 30 Jul 1910, d. of dysentery 20 Aug 1911. He appears as "1, ум." (died) in the 1911 confession list.
+  - **Dimitriy**, b. 30 Jul 1910, d. of dysentery 20 Aug 1911. He appears as "1, ум." (1, umer, "died") in the 1911 confession list.
   - **Ioann (João)**, b. 1 Mar 1912.
-- Hristina appears as "Анастасия" at the marriage and as "Христина" in the 1910 and 1912 baptisms and both confession lists. Each record says first marriage, so she is the same woman. **She was alive in spring 1916**, aged 27.
-- **Second wife: Matrona**, maiden name Morakova according to family memory (not yet documented). She was 31 on the 1926 ship list (b. ~1894). Daughters:
-  - Sofia, b. ~1923 in Bessarabia;
-  - Anna, b. ~1925 in Bessarabia;
-  - Maria, born in São Paulo in 1929.
-- Emigrated in 1926 (Trieste → Santos, steamer *Atlanta*, Cosulich line, arrived 5 Jan 1926, 3rd class, nationality "Rumenia"). Settled in Vila Prudente, São Paulo.
-- Siblings, proven as "дѣти ихъ" (their children) of Ivan and Anna in the confession lists:
+- Hristina appears as "Анастасия" (Anastasia) at the marriage and as "Христина" (Hristina) in the 1910 and 1912 baptisms and both confession lists. Each record says first marriage, so she is the same woman. **She was alive in spring 1916**, aged 27, and is not on the 1926 ship list.
+- **Second wife: Matrona Morakova**, b. **18 Mar 1892**, daughter of **Vasile and Fekla Moracov** (Vasiliy and Fekla Morakov), according to her 1945 São Paulo registration. This proves the maiden name the family remembered. She could not read or write.
+  - She travelled in 1926 with **"Eufrosinia Gulov, 10"** (no. 35), listed among Sofia's siblings in 1941 as "Gulev Rosina, 10". So Matrona was probably the **widow of a Gulov**, and Eufrosinia (Rosina) Gulova, b. ~1915, her daughter from that marriage.
+  - Daughters with Afanasiy:
+    - **Sofia**, b. 22 Oct 1922 in "Carbalja" (the 1943 card says 10 Mar 1922); married name Chiose;
+    - **Anna**, b. 20 Mar 1925 in "Carbalja", "Rumania – Cetatea Alba"; m. 11 Oct 1947, Vila Prudente, Joan Sarac (b. 1 Jan 1915, "Dilmene", Romania, carpenter, son of Stefan Sarac and Stefanida);
+    - **Maria**, born in São Paulo in 1929.
+  - The family's last residence in Romania was "Moscovei". "Carbalja" is not yet identified.
+- **Emigration:**
+  - Romanian passport no. 2962, issued by the Bucharest police on 25 Nov 1925 to "Atanas Ciolac", labourer, married, born 1887 in "Glorani" (= Glavani), Cetatea Albă (Akkerman) county; his wife Matrona (b. 1892) is on it too.
+  - Free Brazilian visa, consulate in Vienna, 9 Dec 1925.
+  - Steamer *Atlanta* (Cosulich line), sailed from Trieste 12 Dec 1925, arrived Santos 5 Jan 1926, 3rd class, nationality "Rumenia"; consignee Antonio dos Santos & Cia.
+  - On the list: no. 30 Joan Ciolacov 64, married, farmer; 31 Anna 63; 32 Atanas 38; 33 Matrona 31; 34 Joan 13; 35 Eufrosinia Gulov 10; 36 Sofia Ciolac 3; 37 Anna Ciolac 1.
+- In Brazil: labourer at the Frigorífico Anglo meat-packing plant, Mooca; lived in Vila Prudente, São Paulo. A 1943 certificate gives his birthplace as "Pazarji (Rumania)", which contradicts the passport and is unexplained.
+- Siblings, proven as "дѣти ихъ" (deti ikh, "their children") of Ivan and Anna in the confession lists:
   - **Anna**, b. ~1899 (12 in 1911, 17 in 1916);
   - **Damyan (Дамьянъ)**, b. ~1903 (8 in 1911, 13 in 1916).
 - His baptism (1886–88) has not been found online. It is still the strongest single record to request from the archive.
@@ -41,22 +54,24 @@
 ## Generation 3: Ivan Ivanov Cholak and Anna Afanasieva
 
 - **Proven by two confession lists** (see [02](02-confession-lists-1911-1916.md)):
-  - 1911: "Чолакъ Иванъ Ивановъ 49, жена его Анна Афанасiева 48, дѣти ихъ Дамьянъ 8, Анна 12", followed by "Чолакъ Афанасiй Ивановъ 22, жена его Христина Николаева 22, сынъ ихъ Димитрiй 1 (ум.)".
-  - 1916 (certified by the dean, 20 [Apr?] 1916): "Чолакъ Иванъ Ивановъ 54, жена его Анна Афанас. 52, дѣти ихъ Дамьянъ 13, Анна 17", followed by "Чолакъ Афанасiй Ивановъ 27, жена его Христина Ник. 27, сынъ ихъ Iоаннъ 4".
-- Born ~1862 (Ivan) and ~1863 (Anna). The 1926 ship list gives "Joan Ciolacov, 64" and "Anna, 63", which fits closely. So Afanasiy's parents emigrated with him in 1926.
+  - 1911: "Чолакъ Иванъ Ивановъ 49, жена его Анна Афанасiева 48, дѣти ихъ Дамьянъ 8, Анна 12" (Cholak Ivan Ivanov 49, his wife Anna Afanasieva 48, their children Damyan 8, Anna 12), followed by "Чолакъ Афанасiй Ивановъ 22, жена его Христина Николаева 22, сынъ ихъ Димитрiй 1 (ум.)" (Cholak Afanasiy Ivanov 22, his wife Hristina Nikolaeva 22, their son Dimitriy 1, died).
+  - 1916 (certified by the dean, 20 [Apr?] 1916): "Чолакъ Иванъ Ивановъ 54, жена его Анна Афанас. 52, дѣти ихъ Дамьянъ 13, Анна 17" (Cholak Ivan Ivanov 54, his wife Anna Afanas[ieva] 52, their children Damyan 13, Anna 17), followed by "Чолакъ Афанасiй Ивановъ 27, жена его Христина Ник. 27, сынъ ихъ Iоаннъ 4" (Cholak Afanasiy Ivanov 27, his wife Hristina Nik[olaeva] 27, their son Ioann 4).
+- The 1926 ship list gives "Joan Ciolacov, 64" and "Anna, 63" (nos. 30 and 31), just before "Atanas, 38". **Afanasiy's 1939 São Paulo registration names his parents as "João Ciolacov and Ana Ciolacov"**, which confirms that Ivan and Anna emigrated with him.
+- **Very probably born 19 Oct 1861** in Glavan: the 1861 birth register (Moldavian era, October, f. 18, entry 24; photo from a Glavan villager, Dec 2026) records Ioann, son of "(Янку) Іоаннъ Дойчевъ Чолаковъ" (Yanku Ioann Doychev Cholakov) and his lawful wife Stefanida Konstantinova; baptised 29 Oct 1861, godparents Konstantin Trifonov Arabadzhi and his daughter Elena. Age 49 in early 1911 and 54 in spring 1916 fit a birth in late 1861 or 1862.
 - An **Ivan Cholak** appears in the Nova Bessarábia colony, Santo Anastácio (São Paulo state): a settler registered in 1928 and a buyer of a lot by 18 Jul 1929, next to Glavan families (J. Cocicov, *Imigração no Brasil e no Uruguai*, pp. 66–67). He is probably the same man.
-- His patronymic *Ivanov* proves that **his father was also called Ivan**.
-- Probable brothers, listed next to him in both lists: Feodor (~1860), Mikhail (~1861, d. 9 Mar 1918 aged 58), Petr (~1863), Georgiy (~1869), perhaps Nikolai (~1849). See [02](02-confession-lists-1911-1916.md).
+- Other "Ivanov Cholak" men listed next to him: Feodor (~1860), Mikhail (~1861, d. 9 Mar 1918 aged 58), Petr (~1863), Georgiy (~1869), and Nikolai (~1849). They are brothers or cousins. Nikolai cannot be Yanko's son (Yanko had only daughters in 1850) and fits Nikolai, son of Ivan Petkov Cholakov (b. 1851). See [02](02-confession-lists-1911-1916.md) and [03](03-glavan-cholak-branches.md).
 
-## Generation 4: Ivan, father of Ivan Ivanov
+## Generation 4: Yanko (Ioann) Doychev Cholakov and Stoya (Stefanida) Staneva
 
-- **Name proven** by the patronymic. Born roughly 1825–1840, so that he could father sons from ~1849/1860 to ~1869.
-- **Leading candidate: Ivan Petkov Cholakov**, b. ~1829, son of Petko Yanchev "Cholak":
-  - He married Zhelya Dimitrieva in 1850. She died in childbirth in Nov 1853.
-  - Children of that marriage: Nikolai (b. 1851) and Petr (b. 5 Nov 1853).
-  - Widower in the 1859 census, aged 30.
-  - A second marriage after 1859 would give sons born in the 1860s.
-  - **Nikolai Ivanov Cholak, 67 in 1916 (b. ~1849)**, matches his son Nikolai (b. 1851).
-  - The Petr of 1853 may have died young; a later son could have been given the same name. Petr Ivanov in the lists is b. ~1863.
-- Candidates now **excluded** (see [03](03-glavan-cholak-branches.md)): Ivan Nyagulov (b. 1847: his patronymic is not "Ivanov", and he is too young to father sons born 1849–1863), the sons of Dobri Gochov, and Mito and Yanko Dochev (none of them is called Ivan).
-- **How to prove it:** find the births of Feodor (~1860), Mikhail (~1861), Ivan (~1862), Petr (~1863) or Georgiy (~1869) "son of Ivan Petkov/Petrov Cholak[oglu]", or a confession list or census from about 1865–1890 showing the whole household.
+- **Very probable** (Dec 2026). *Yanko* (Янко, Янку) is the Bulgarian everyday form of *Ivan / Ioann*, so his son is "Ivan Ivanov".
+- **1861 baptism** (above): the father is written "(Янку) Іоаннъ Дойчевъ Чолаковъ", that is Yanko, officially Ioann, son of Doycho.
+- **1850 Glavan census, family 92** (ff. 395v–396): "Яни Дойчевъ Чулаковъ" (Yani Doychev Chulakov), 27 (b. ~1823), **moved from Staryi Troyan in 1847**; wife "Стоя Станева" (Stoya Staneva), 25; daughters Nedelya, 4, and Nastasia, 2.
+- **Stoya = Stefanida**: the 1853 register calls her "Stefanida Staneva"; in 1861 her patronymic is given as Konstantinova, probably the church form of her father's everyday name Stan.
+- His brother **Mito (Dimitriy) Dochev Cholakov** also had children in Glavan in 1847–1853.
+- The Arabadzhi family were godparents to this family in 1861, 1910 (Dimitriy) and 1912 (João), which links the 1861 baptism to Afanasiy's household.
+- Still to check: that no other Ioann Cholak was born in Glavan in 1861–63 (the photo shows only October 1861).
+- Earlier candidates: **(b) Ivan Petkov Cholakov** (b. ~1829) is now unlikely as Ivan Ivanov's father, though probably the father of Nikolai Ivanov; **(a) Ivan Nyagulov** and **(c) the sons of Dobri Gochov** are excluded. See [03](03-glavan-cholak-branches.md).
+
+## Generation 5: Doycho (Docho) Cholakov
+
+- Known only from the patronymics *Doychev / Dochev* of Yanko and Mito. Probably lived in the Bulgarian colony of **Staryi Troyan** (Старий Троян) before 1847. Its registers and the 1835 census should show the family.

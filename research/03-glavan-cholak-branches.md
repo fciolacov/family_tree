@@ -14,7 +14,7 @@ Main sources: the Glavan censuses of 1835, 1850 and 1859 (Izmail archive, f.624 
   - Grandson: Stefan Panteleev Cholak, married 1909.
 - Marko Georgiev Cholak, a surety at Afanasiy's 1909 wedding, may be a son of Georgi Nyagulov.
 
-## Branch 2: Petko Yanchev "Cholak" → Ivan Petkov Cholakov ← leading candidate
+## Branch 2: Petko Yanchev "Cholak" → Ivan Petkov Cholakov
 
 - **Petko Yanchev**, b. ~1790. Called *Cholakoglu* (Чолакогло) in the censuses, and "Petko Yanchev, son of Cholakov" (1838), later *Yanchov*, in the church books.
   - The 1835 census says he came from the colony of Taraclia in 1834, though he already appears in Glavan in 1832.
@@ -30,9 +30,16 @@ Main sources: the Glavan censuses of 1835, 1850 and 1859 (Izmail archive, f.624 
 - **Dobri Gochov**, b. ~1809; came to Glavan from another colony in 1845. Widower in 1850.
 - Children: Dimitriy (~1834), Filip (1837), Panteleimon (1841), and Irina (~1833, married Stoyan Dobrev Tutov on 5 Nov 1850).
 
+## Branch 4: Doycho → Yanko (Ioann) Doychev Cholakov ← Afanasiy's line (very probable)
+
+- **Doycho (Docho) Cholakov**, known only from his sons' patronymics. Probably lived in the Bulgarian colony of **Staryi Troyan** (Старий Троян).
+- **Yanko (Ioann) Doychev Cholakov**, b. ~1823. In the 1850 Glavan census, family 92, as "Яни Дойчевъ Чулаковъ" (Yani Doychev Chulakov), 27, **moved from Staryi Troyan in 1847**; wife "Стоя Станева" (Stoya Staneva), 25 (called Stefanida Staneva in 1853); daughters Nedelya, 4, and Nastasia, 2.
+  - **Ioann, b. 19 Oct 1861**, baptised 29 Oct 1861, son of "(Янку) Іоаннъ Дойчевъ Чолаковъ" (Yanku Ioann Doychev Cholakov) and Stefanida Konstantinova; godparents Konstantin Trifonov Arabadzhi and his daughter Elena (1861 register, photo from a Glavan villager, Dec 2026). This is very probably **Ivan Ivanov Cholak**, Afanasiy's father.
+- **Mito (Dimitriy) Dochev Cholakov**, Yanko's brother; married Minka Atanasova; children born 1847–1853.
+- Neither can be a son of Dobri Gochov, whose sons were 9–16 in 1850.
+
 ## Other Cholak families
 
-- **Mito (Dimitriy) and Yanko Dochev Cholakov**, sons of a Docho; children born 1847–1853. They cannot be sons of Dobri Gochov, whose sons were 9–16 in 1850.
 - **Stoyan Raykov Cholakov**: son Nikita, b. 13 Sep 1853.
 - **Minchev Cholak** family (1911–1916 lists): Damyan Minchev, 55 in 1911; his son Ignatiy Damyanov, 25; and probably Georgiy "Min.", 49 in 1916. Their link to the branches above is unknown. Prodan's grandson was called Mincho Draganov (b. ~1828), so this family may descend from branch 1.
 
@@ -40,18 +47,20 @@ Main sources: the Glavan censuses of 1835, 1850 and 1859 (Izmail archive, f.624 
 
 ## Which branch is the line from? (updated 6 Dec 2026)
 
-The 1911 and 1916 confession lists prove that Afanasiy's father was **Ivan Ivanov** (b. ~1862). So the question is now: **who was the Ivan born ~1825–1840 who fathered Ivan Ivanov and his probable brothers** Feodor (~1860), Mikhail (~1861), Petr (~1863), Georgiy (~1869), and perhaps Nikolai (~1849)?
+The 1911 and 1916 confession lists prove that Afanasiy's father was **Ivan Ivanov** (b. ~1862), so Ivan Ivanov's father was also an Ivan. *Yanko* is the everyday Bulgarian form of Ivan/Ioann, and the 1861 baptism and the 1850 census (photos from a Glavan villager, Dec 2026) answer the question.
 
 | Candidate | Verdict | Why |
 |---|---|---|
-| **(b) Ivan Petkov Cholakov**, b. ~1829, branch 2 | **probable, the leading hypothesis** | He is the only known Glavan Cholak named Ivan of the right generation. His son Nikolai (b. 1851) matches Nikolai Ivanov, 67 in 1916. A second marriage after 1859 would explain the sons of the 1860s. |
-| (a) Ivan Nyagulov, b. 1847, branch 1 | **excluded** | The earlier idea was that he was Afanasiy's father himself. But Afanasiy's father is Ivan *Ivanov*, not *Nyagulov*. Nor can he be the grandfather: he would have been 2–16 when his "sons" were born (1849–1863). |
+| **(d) Yanko (Ioann) Doychev Cholakov**, b. ~1823, branch 4 | **very probable** | The 1861 Glavan register records **Ioann, b. 19 Oct 1861**, son of "(Янку) Іоаннъ Дойчевъ Чолаковъ" (Yanku Ioann Doychev Cholakov) and Stefanida. The age fits Ivan Ivanov (49 in 1911, 54 in 1916, 64 in Dec 1925). The godparents were Arabadzhi, the family that also baptised Afanasiy's sons in 1910 and 1912. |
+| (b) Ivan Petkov Cholakov, b. ~1829, branch 2 | **unlikely** as Ivan Ivanov's father | Earlier the leading hypothesis, as the only known "Ivan" of the right age. He is probably the father of **Nikolai Ivanov** (b. 1851; 67 in 1916), who cannot be Yanko's son (Yanko had only daughters in 1850). So the "Ivanov Cholak" men of the lists are a mix of brothers and cousins. |
+| (a) Ivan Nyagulov, b. 1847, branch 1 | **excluded** | Afanasiy's father is Ivan *Ivanov*, not *Nyagulov*. Nor can he be the grandfather: he would have been 2–16 when the "sons" were born (1849–1863). |
 | (c) a son of Dimitriy, Filip or Panteleimon Dobrev, branch 3 | **excluded** | Their sons would be "Ivan Dimitriev / Filipov / Panteleev", not "Ivan Ivanov". |
-| (d) a son of Mito or Yanko Dochev | **excluded** | Their sons would be "Ivan Dimitriev / Yankov", not "Ivan Ivanov". |
 
-If (b) is right, the line is: **Yanko (inferred) → Petko Yanchev "Cholak" (b. ~1790) → Ivan Petkov (b. ~1829) → Ivan Ivanov (b. ~1862) → Afanasiy (b. ~1887) → João (b. 1912)**.
+> Correction: an earlier version of this file excluded (d), reading "Yankov" as different from "Ivanov". That was wrong: Yanko is a form of Ivan.
+
+The line is therefore, very probably: **Doycho (inferred, Staryi Troyan?) → Yanko (Ioann) Doychev Cholakov (b. ~1823) → Ivan Ivanov (b. 19 Oct 1861) → Afanasiy (b. 12 Aug 1887) → João (b. 1912)**.
 
 Points to check:
-- Branch 2 was still written *Cholakoglu* in 1909–1912 (Vasiliy Petrov Cholakoglu d. 1912; Nikolai Vasilievich Cholakoglu 1909), while our family is written *Cholak* in 1909–1916. Spellings varied in these books, so this weakens the hypothesis only a little.
-- Petr Ivanov (b. ~1863) vs Petr b. 5 Nov 1853, son of Ivan Petkov. The 1853 child may have died, and a later son was given the same name. Look for the 1853 Petr's death.
-- Test: the births of Feodor (~1860), Mikhail (~1861), Ivan (~1862) and Petr (~1863) should name **Ivan Petkov/Petrov** as father, and the mother's name would show the second wife.
+- That no other Ioann Cholak was born in Glavan in 1861–63 (the photo shows only October 1861).
+- The registers of **Staryi Troyan** and the 1835 census, for Doycho's family before 1847.
+- The births of Feodor (~1860), Mikhail (~1861), Petr (~1863) and Georgiy (~1869) Ivanov Cholak, to see which of them were Yanko's sons and which Ivan Petkov's.
