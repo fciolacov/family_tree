@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo 3 · Jornada</title>
+<script src="theme.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: narrative, a family story read top to bottom.
+   IDEA: a voyage log: the route Thrace → Bessarabia → Trieste → Santos drawn as a sea chart, then one chapter per generation.
+   PICTURE: the route map band across the first screen.
+   COLOUR and TYPE: deep sea blue band, sand paper, coral accent; Literata throughout.
+   LAYOUT: map band full width; chapters with large hanging years on the left, stacked on phones. */
+:root{--bg:#f7f1e6;--ink:#1d2433;--muted:#5d6577;--sea:#173a5e;--sea2:#1f4c78;--land:#e8dcc4;--coral:#e0603e;--card:#fffaf1;--line:#d9ccb3;color-scheme:light}
+:root[data-theme=dark]{--bg:#0f1622;--ink:#e8ecf3;--muted:#9aa5b8;--sea:#0b2440;--sea2:#123457;--land:#2a3344;--coral:#ff7a55;--card:#161f2e;--line:#2c3a50;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif}
+.band{background:var(--sea);color:#f3efe6;padding:clamp(24px,4vw,48px) max(5vw,16px) 20px}
+.back{color:#bcd0e6;font-size:14px}
+h1{font-weight:700;font-size:clamp(30px,4.6vw,52px);line-height:1.05;margin:8px 0 6px;text-wrap:balance}
+.band p{margin:0;color:#c9d6e6;max-width:62ch}
+.map{width:100%;height:auto;display:block;margin-top:18px}
+main{max-width:1000px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.ch{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:26px 0;border-top:1px solid var(--line)}
+.yr{font-weight:700;font-size:34px;line-height:1;color:var(--coral);white-space:nowrap}
+.yr small{display:block;font-size:13px;color:var(--muted);font-weight:400;margin-top:6px;white-space:normal}
+.ch h2{font-size:24px;line-height:1.2;margin:0 0 8px}
+.ch p{margin:0 0 10px;max-width:65ch}
+.people{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:6px 10px;font-size:14px;line-height:1.3}
+.chip small{display:block;color:var(--muted);font-size:12.5px}
+.theme-btn{position:fixed;top:14px;right:14px;z-index:9;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #ffffff55;background:var(--sea2);color:#fff;font:500 14px Literata,serif;cursor:pointer}
+@media(max-width:600px){.ch{grid-template-columns:1fr;gap:8px}.yr{font-size:28px}}
+</style>
+</head>
+<body>
+<section class="band">
+  <a class="back" href="index.html">← todos os modelos</a>
+  <h1>De Glavan a São Paulo: cem anos de uma família</h1>
+  <p>A família Cholak saiu da Trácia, viveu quase um século na Bessarábia e chegou ao Brasil em 1926.</p>
+  <svg class="map" viewBox="0 0 1000 230" role="img" aria-label="Rota da família: Trácia, Bessarábia, Trieste, Santos, São Paulo">
+    <rect width="1000" height="230" rx="12" fill="var(--sea2)"/>
+    <path d="M40 40 Q120 20 210 50 T380 60 Q420 110 360 170 L40 180Z" fill="var(--land)" opacity=".9"/>
+    <path d="M620 150 Q700 120 800 140 T960 120 L960 220 L620 220Z" fill="var(--land)" opacity=".9"/>
+    <path id="route" d="M110 120 C170 70 230 70 280 85 S300 150 210 150 C150 150 330 200 520 175 S760 160 820 170 S890 175 900 165" fill="none" stroke="var(--coral)" stroke-width="3" stroke-dasharray="7 6"/>
+    <g font-family="Literata,serif" font-size="14" fill="#1d2433">
+      <circle cx="110" cy="120" r="6" fill="var(--coral)"/><text x="58" y="146">Glavan, Trácia</text><text x="72" y="162" font-size="12">até 1830</text>
+      <circle cx="280" cy="85" r="6" fill="var(--coral)"/><text x="196" y="72">Glavan, Bessarábia</text><text x="246" y="105" font-size="12">1830 · 1847</text>
+      <circle cx="210" cy="150" r="6" fill="var(--coral)"/><text x="150" y="172" font-size="12">Staryi Troyan</text>
+    </g>
+    <g font-family="Literata,serif" font-size="14" fill="#f3efe6">
+      <circle cx="520" cy="175" r="6" fill="var(--coral)"/><text x="480" y="160">Trieste</text><text x="476" y="198" font-size="12">embarque</text>
+    </g>
+    <g font-family="Literata,serif" font-size="14" fill="#1d2433">
+      <circle cx="820" cy="170" r="6" fill="var(--coral)"/><text x="790" y="196">Santos</text><text x="772" y="212" font-size="12">5 jan 1926</text>
+      <circle cx="900" cy="165" r="6" fill="var(--coral)"/><text x="912" y="170">São Paulo</text>
+    </g>
+  </svg>
+</section>
+<main id="main"></main>
+<script src="data.js"></script>
+<script>
+{
+  const col = {proven:"#2f6b4f",probable:"#c08a2e",ghost:"#8a948f"};
+  const chip = n => { const f = FAM[n]; return `<div class="chip" style="--c:${col[f.s]}">${f.n}<small>${f.cy} (${f.lat}) · ${f.y}</small></div>`; };
+  const CH = [
+    {y:"até 1830", s:"Trácia, Império Otomano", h:"Os antepassados em Glavan, na Trácia",
+     t:"Os Cholak viviam em Glavan (região de Haskovo; hoje município de Galabovo, Bulgária). Em 1830, cerca de 800 famílias partiram para a Bessarábia russa; só 167 chegaram e fundaram uma nova Glavan.", p:[16]},
+    {y:"1847", s:"Staryi Troyan → Glavan", h:"Yanko Doychev chega a Glavan",
+     t:"O censo de 1850 registra Yanko Doychev Cholakov, 27 anos, \"transferido de Staryi Troyan em 1847\", com a esposa Stoya Staneva e duas filhas.", p:[8,9]},
+    {y:"1861", s:"Glavan, Império Russo", h:"Nasce Ivan, o avô",
+     t:"Em outubro de 1861 é batizado Ioann, filho do colono Ioann Doychev Cholakov e de Stefanida Konstantinova. Os padrinhos são da família Arabadzhi, que batizará também João em 1912.", p:[4,5]},
+    {y:"1912", s:"Glavan, Império Russo", h:"Nasce João",
+     t:"Afanasiy Ivanov Cholak e Hristina Nikolaeva batizam o filho Ioann em 2 de março de 1912. Os róis de confissão de 1911 e 1916 mostram três gerações na mesma casa.", p:[2,3,1]},
+    {y:"1926", s:"Trieste → Santos", h:"A viagem no navio Atlanta",
+     t:"Com documentos romenos, a família embarca em Trieste e chega a Santos em 5 de janeiro de 1926: \"Joan Ciolacov, 64\", \"Anna, 63\", Atanas e o menino \"Joan, 13\". Instalam-se em Vila Prudente, São Paulo.", p:[4,5,2,1]},
+    {y:"1937", s:"São Paulo", h:"Uma família brasileira",
+     t:"João casa com Carmen Sanchez em 18 de dezembro de 1937. Morre em São Paulo em 9 de janeiro de 1987. Os dados dos descendentes vivos não aparecem nesta versão.", p:[1]}
+  ];
+  document.getElementById("main").innerHTML = CH.map(c => `<article class="ch"><div class="yr">${c.y}<small>${c.s}</small></div>
+    <div><h2>${c.h}</h2><p>${c.t}</p><div class="people">${c.p.map(chip).join("")}</div></div></article>`).join("");
+}
+</script>
+</body>
+</html>

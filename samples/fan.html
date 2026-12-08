@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo 2 · Leque</title>
+<script src="theme.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, heirloom; a chart you would frame and hang.
+   IDEA: a Bulgarian embroidered fan: rings of ancestors stitched in red and black on linen.
+   PICTURE: the semicircular fan chart, 5 generations, paternal side on the left.
+   COLOUR and TYPE: linen ground, embroidery red, black thread, ochre; night = dark wool. Alegreya + Alegreya Sans.
+   LAYOUT: fan centred and large; the chosen person's story under it. */
+:root{--bg:#f3ecdf;--ink:#231b16;--muted:#6d5f52;--red:#a8231c;--ochre:#c08a2e;--empty:#e7dcc8;--edge:#f3ecdf;--card:#fbf7ef;color-scheme:light}
+:root[data-theme=dark]{--bg:#1b1512;--ink:#f1e7da;--muted:#b4a594;--red:#d9483f;--ochre:#d9a44a;--empty:#2b231e;--edge:#1b1512;--card:#241c18;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif}
+.border{height:14px;background:repeating-linear-gradient(45deg,var(--red) 0 7px,transparent 7px 14px),repeating-linear-gradient(-45deg,var(--ink) 0 2px,transparent 2px 14px)}
+header{text-align:center;padding:28px 16px 0}
+h1{font:700 clamp(30px,4.5vw,50px)/1.05 Alegreya,Georgia,serif;margin:0 0 6px;text-wrap:balance}
+header p{margin:0 auto;color:var(--muted);max-width:60ch}
+.back{font-size:14px;color:var(--muted)}
+.fig{max-width:980px;margin:8px auto 0;padding:0 12px}
+svg{width:100%;height:auto;display:block}
+.seg{cursor:pointer;stroke:var(--edge);stroke-width:2.5}
+.seg:hover,.seg:focus-visible{filter:brightness(1.12);outline:none}
+.seg.sel{stroke:var(--ink);stroke-width:3}
+text{pointer-events:none;font-family:"Alegreya Sans",sans-serif}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--muted);margin:6px 0 0}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+#det{max-width:720px;margin:20px auto 40px;background:var(--card);border-radius:12px;padding:20px 24px;border-top:6px solid var(--red)}
+#det h2{font:700 24px/1.15 Alegreya,serif;margin:0 0 4px}
+#det .meta{color:var(--muted);margin:0 0 10px}
+.theme-btn{position:fixed;top:24px;right:14px;z-index:9;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--muted);background:var(--card);color:var(--ink);font:500 14px "Alegreya Sans",sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="border"></div>
+<header>
+  <a class="back" href="index.html">← todos os modelos</a>
+  <h1>O leque da família Cholak</h1>
+  <p>João no centro; a cada anel, uma geração mais antiga. Lado paterno à esquerda, materno à direita.</p>
+</header>
+<div class="fig"><svg id="fan" viewBox="0 0 1000 540" role="img" aria-label="Leque genealógico de João Cholak"></svg></div>
+<div class="legend"><span><i style="background:var(--red)"></i>Comprovado</span><span><i style="background:var(--ochre)"></i>Muito provável</span><span><i style="background:var(--empty);outline:1px dashed var(--muted)"></i>Deduzido / a pesquisar</span></div>
+<section id="det"></section>
+<script src="data.js"></script>
+<script>
+{
+  const svg = document.getElementById("fan"), cx = 500, cy = 515, R = [0, 105, 205, 300, 390, 470];
+  const fill = s => s === "proven" ? "var(--red)" : s === "probable" ? "var(--ochre)" : "var(--empty)";
+  const ink = s => s === "proven" || s === "probable" ? "#fff" : "var(--ink)";
+  const pt = (r, a) => [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+  function sector(r1, r2, a1, a2){
+    const [x1,y1] = pt(r2,a1), [x2,y2] = pt(r2,a2), [x3,y3] = pt(r1,a2), [x4,y4] = pt(r1,a1), lg = (a1-a2) > Math.PI ? 1 : 0;
+    return r1 === 0 ? `M${cx} ${cy}L${x1} ${y1}A${r2} ${r2} 0 ${lg} 1 ${x2} ${y2}Z`
+      : `M${x1} ${y1}A${r2} ${r2} 0 ${lg} 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 ${lg} 0 ${x4} ${y4}Z`;
+  }
+  let h = "";
+  for (let g = 0; g < 5; g++){
+    const n0 = 2 ** g;
+    for (let k = 0; k < n0; k++){
+      const n = n0 + k, f = FAM[n], s = f ? f.s : "none";
+      const a1 = Math.PI - k * Math.PI / n0, a2 = Math.PI - (k + 1) * Math.PI / n0, am = (a1 + a2) / 2, rm = (R[g] + R[g+1]) / 2;
+      h += `<path class="seg${f ? "" : " empty"}" data-n="${n}" ${f ? 'tabindex="0" role="button"' : ""} d="${sector(R[g], R[g+1], a1, a2)}" fill="${fill(s)}" ${s === "ghost" || !f ? 'stroke-dasharray="5 4"' : ""}/>`;
+      if (!f) continue;
+      const [tx, ty] = g === 0 ? [cx, cy - 48] : pt(rm, am), deg = am * 180 / Math.PI;
+      // Rings 1–2: text along the arc direction; rings 3–4: radial text, flipped on the left so it never reads upside down.
+      const rot = g === 0 ? 0 : g <= 2 ? 90 - deg : (deg > 90 ? 180 - deg : -deg);
+      const first = f.n.split(" (")[0].split(" ")[0], rest = f.n.replace(/\s*\(.*?\)/, "").split(" ").slice(1).join(" ");
+      const fs = [17, 15, 13.5, 12.5, 11.5][g];
+      h += `<g transform="translate(${tx} ${ty}) rotate(${rot})" fill="${ink(s)}" text-anchor="middle">
+        <text y="${g >= 3 ? -2 : -6}" font-size="${fs}" font-weight="700">${first}</text>
+        ${g < 4 ? `<text y="${g >= 3 ? 12 : 10}" font-size="${fs - 2.5}">${g <= 1 ? rest : ""}</text>` : ""}
+        <text y="${g >= 3 ? (g < 4 ? 25 : 12) : 26}" font-size="${fs - 3}" opacity=".85">${f.y}</text></g>`;
+    }
+  }
+  svg.innerHTML = h;
+  function show(n){
+    const f = FAM[n];
+    svg.querySelectorAll(".seg").forEach(p => p.classList.toggle("sel", +p.dataset.n === n));
+    document.getElementById("det").innerHTML = `<h2>${f.n}</h2><p class="meta">${f.cy} (${f.lat}) · ${f.d} · ${f.p} · ${STATUS[f.s]}</p><p>${f.t}</p>`;
+  }
+  svg.addEventListener("click", e => { const p = e.target.closest(".seg[tabindex]"); if (p) show(+p.dataset.n); });
+  svg.addEventListener("keydown", e => { const p = e.target.closest(".seg[tabindex]"); if (p && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); show(+p.dataset.n); } });
+  show(1);
+}
+</script>
+</body>
+</html>

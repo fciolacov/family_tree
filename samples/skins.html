@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cholak · Estilos (amostra)</title>
+<style>
+  :root{
+    --bg:#f7f4ee; --ink:#2a2622; --muted:#6f675e; --line:#d9d1c4; --panel:#fffdf9;
+    --proven:#2f6b4f; --proven-bg:#eef6f1;
+    --probable:#b7791f; --probable-bg:#fdf6e8;
+    --hyp:#7a7f8a; --hyp-bg:#f2f3f5;
+    --ghost:#a69e93; --ghost-bg:#faf8f4;
+    --accent:#8a3b2b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif}
+  header{padding:28px 32px 8px;display:flex;gap:24px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  h1{font:600 26px/1.2 Georgia,"Times New Roman",serif;margin:0 0 6px}
+  h2{font:600 19px/1.3 Georgia,serif;margin:0 0 12px}
+  .sub{color:var(--muted);max-width:900px}
+  .lang{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap}
+  .lang select{font:inherit;color:var(--ink);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);cursor:pointer}
+  .toolbar{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:14px 32px}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{display:inline-block;width:28px;height:0;border-top:2px solid}
+  .legend .l-proven i{border-color:var(--proven)}
+  .legend .l-probable i{border-top-style:dashed;border-color:var(--probable)}
+  .legend .l-hyp i{border-top-style:dotted;border-color:var(--hyp);border-top-width:3px}
+  .legend .l-ghost i{border-top-style:dotted;border-color:var(--ghost)}
+  .legend .l-mar i{border-top:3px double var(--accent)}
+  button{font:inherit;border:1px solid var(--line);background:var(--panel);padding:6px 12px;border-radius:6px;cursor:pointer}
+  button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;padding:0 32px 32px}
+  @media (max-width:1100px){.layout{grid-template-columns:minmax(0,1fr)}}
+  header>div{min-width:0;flex:1 1 280px}
+  .card,aside{overflow-wrap:anywhere}
+  /* Tree view: a fixed-size chart inside a pan/zoom viewport */
+  .chart-wrap{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+              height:min(80vh,920px);min-height:520px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+  .chart-wrap.dragging{cursor:grabbing}
+  .chart{position:relative;display:grid;grid-template-columns:118px repeat(7,minmax(150px,1fr));
+         column-gap:26px;row-gap:62px;padding:28px 24px 32px;width:1500px;
+         transform-origin:0 0;will-change:transform}
+  .zoomctl{position:absolute;right:10px;top:10px;z-index:5;display:flex;flex-direction:column;gap:6px}
+  .zoomctl button{width:40px;height:40px;padding:0;font-size:19px;line-height:1;border-radius:8px;
+                  box-shadow:0 1px 4px rgba(0,0,0,.12);background:#fff;cursor:pointer}
+  .zoomhint{position:absolute;left:10px;bottom:8px;z-index:5;font-size:11.5px;color:var(--muted);
+            background:rgba(255,253,249,.9);padding:3px 8px;border-radius:6px;pointer-events:none}
+  .zoomlvl{position:absolute;right:10px;bottom:8px;z-index:5;font-size:11.5px;color:var(--muted);
+           background:rgba(255,253,249,.9);padding:3px 8px;border-radius:6px;pointer-events:none}
+
+  /* List view (optional): generations stacked, no connectors */
+  .chart-wrap.list{height:auto;overflow:visible;touch-action:auto;cursor:auto;user-select:auto;-webkit-user-select:auto}
+  .chart-wrap.list .zoomctl,.chart-wrap.list .zoomhint,.chart-wrap.list .zoomlvl,.chart-wrap.list svg.links{display:none}
+  .chart-wrap.list .chart{transform:none!important;width:auto;padding:12px;column-gap:8px;row-gap:8px;
+                          grid-template-columns:repeat(auto-fill,minmax(min(210px,40%),1fr))}
+  .chart-wrap.list .card,.chart-wrap.list .rowlabel{grid-row:auto;grid-column:auto}
+  .chart-wrap.list .card.wide{grid-column:span 2}
+  .chart-wrap.list .rowlabel{grid-column:1/-1;text-align:left;border-right:none;border-bottom:2px solid var(--line);padding:12px 2px 4px}
+  .chart-wrap.list .rowlabel b{display:inline;margin-right:8px}
+  .chart-wrap.list .rowlabel:first-of-type{padding-top:2px}
+  svg.links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+  .card,.rowlabel{grid-row:var(--r);grid-column:var(--c)}
+  .rowlabel{align-self:start;padding-top:10px;font-size:12px;color:var(--muted);
+            border-right:2px solid var(--line);padding-right:10px;text-align:right;line-height:1.3}
+  .rowlabel b{display:block;color:var(--ink);font-size:13px}
+
+  .card{position:relative;z-index:1;align-self:start;background:#fff;border:2px solid var(--line);border-radius:9px;
+        padding:9px 10px 10px;cursor:pointer;transition:box-shadow .15s,opacity .2s,transform .15s}
+  .card:hover{box-shadow:0 3px 12px rgba(0,0,0,.10);transform:translateY(-1px)}
+  .card.sel{box-shadow:0 0 0 3px rgba(138,59,43,.35)}
+  .card .nm{font-weight:600;line-height:1.25}
+  .card .alt{font-size:12px;color:var(--muted);margin-top:1px}
+  .card .dt{font-size:12.5px;margin-top:5px}
+  .card .pl{font-size:12px;color:var(--muted)}
+  .ctry{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin-top:5px;font-size:10.5px;line-height:1.2}
+  .ctry .arr{color:var(--muted)}
+  .chip{display:inline-flex;flex-direction:column;padding:2px 6px 3px;border-radius:6px;border:1px solid;line-height:1.25}
+  .chip b{font-weight:700;font-size:11px}
+  .chip i{font-style:normal;font-size:9.5px;opacity:.85}
+  .chip span{font-size:9.5px;font-weight:600}
+  .chip.unsure{border-style:dashed;opacity:.85}
+  .c-ot{color:#7a3e8a;border-color:#c9a6d3;background:#f7f0f9}
+  .c-ru{color:#2d4f8a;border-color:#a9bde0;background:#eff4fb}
+  .c-ro{color:#8a6a10;border-color:#e2cf8e;background:#fcf7e6}
+  .c-br{color:#1f6b3a;border-color:#9fd0ae;background:#ecf7ef}
+  .c-de{color:#5a5a5a;border-color:#c9c9c9;background:#f4f4f4}
+  .timeline{list-style:none;padding:0!important;margin:0}
+  .timeline li{display:grid;grid-template-columns:92px 1fr;gap:8px;margin-bottom:8px}
+  .timeline .yr{font-weight:600;font-size:12.5px}
+  .badge{display:inline-block;margin-top:6px;font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;
+         padding:1px 6px;border-radius:4px;font-weight:600}
+  .s-proven{border-color:var(--proven);background:var(--proven-bg)} .s-proven .badge{background:var(--proven);color:#fff}
+  .s-probable{border-color:var(--probable);border-style:dashed;background:var(--probable-bg)} .s-probable .badge{background:var(--probable);color:#fff}
+  .s-hyp{border-color:var(--hyp);border-style:dotted;background:var(--hyp-bg)} .s-hyp .badge{background:var(--hyp);color:#fff}
+  .s-ghost{border-color:var(--ghost);border-style:dotted;background:var(--ghost-bg);color:#5b544c} .s-ghost .badge{background:#e7e1d7;color:#5b544c}
+  .card.key{box-shadow:0 0 0 2px var(--accent) inset}
+  .card.key .nm{color:var(--accent);font-size:15px}
+
+  .chart.focus .card:not(.direct){opacity:.28}
+  .chart.focus svg .lk:not(.direct){opacity:.15}
+
+  svg .lk{fill:none;stroke-width:2}
+  svg .t-proven{stroke:var(--proven)}
+  svg .t-probable{stroke:var(--probable);stroke-dasharray:7 5}
+  svg .t-hyp{stroke:var(--hyp);stroke-dasharray:2 5;stroke-width:2.6;stroke-linecap:round}
+  svg .t-ghost{stroke:var(--ghost);stroke-dasharray:2 5;stroke-linecap:round}
+  svg .t-mar{stroke:var(--accent);stroke-width:3}
+  svg .t-mar.dash{stroke-dasharray:6 4}
+  svg text{font:600 11.5px "Segoe UI",system-ui,sans-serif;fill:#4d4740;paint-order:stroke;stroke:#fffdf9;stroke-width:4px}
+  svg text.mar{fill:var(--accent)}
+
+  aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;align-self:start;position:sticky;top:12px;
+         max-height:max(520px,min(80vh,920px));overflow:auto;overscroll-behavior:contain}
+  aside .ph{color:var(--muted)}
+  aside h3{font:600 18px/1.25 Georgia,serif;margin:0 0 2px}
+  aside .alt{color:var(--muted);margin-bottom:10px}
+  aside dl{margin:0 0 10px;display:grid;grid-template-columns:92px 1fr;gap:4px 10px;font-size:13px}
+  aside dt{color:var(--muted)}
+  aside dd{margin:0}
+  aside .notes{font-size:13.5px}
+  aside .notes p{margin:0 0 8px}
+  aside .src{margin-top:10px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+
+  section.info{padding:0 32px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .box ol,.box ul{margin:0;padding-left:20px}
+  .box li{margin-bottom:6px}
+  .box .note{margin:10px 0 0;color:var(--muted);font-size:13px}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  td,th{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  .tag{font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;color:#fff;display:inline-block;max-width:100%;line-height:1.35;white-space:normal;overflow-wrap:break-word}
+  .tag.p{background:var(--proven)} .tag.q{background:var(--probable)} .tag.h{background:var(--hyp)}
+  footer{padding:0 32px 32px;color:var(--muted);font-size:12.5px}
+  body{-webkit-text-size-adjust:100%}
+  .closeBtn{display:none}
+  .closeBtn{position:absolute;top:10px;right:12px;font-size:20px;line-height:1;padding:4px 10px}
+
+  /* ---------- Phones ---------- */
+  @media (max-width:760px){
+    header{padding:18px 16px 4px;gap:12px}
+    h1{font-size:20px}
+    .sub{font-size:13px}
+    .toolbar{padding:10px 16px;gap:10px}
+    .legend{gap:6px 12px;font-size:12px}
+    .layout{padding:0 10px 16px;gap:12px}
+    section.info{padding:0 10px 16px;gap:12px}
+    .box{padding:14px}
+    footer{padding:0 16px 32px}
+    .card:hover{transform:none}
+    .chart-wrap{height:72vh;height:72svh;min-height:0}
+    .zoomctl button{width:44px;height:44px}
+    .chart-wrap.list .chart{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .chart-wrap.list .card.wide{grid-column:1/-1}
+
+    /* details as a bottom sheet */
+    aside{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;max-height:70vh;overflow:auto;
+          border-radius:14px 14px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.2);padding:18px 18px 28px;
+          transform:translateY(105%);transition:transform .25s ease}
+    aside.open{transform:none}
+    aside h3{padding-right:44px}
+    .closeBtn{display:block}
+  }
+  @media print{.toolbar button,.lang,aside,.zoomctl,.zoomhint,.zoomlvl{display:none}.layout{grid-template-columns:1fr}
+    .chart-wrap{overflow:visible;border:none;height:auto}.chart{transform:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style id="skins">
+/* ===== Sample skins: colours, fonts and layout of everything around the tree. The graph itself is unchanged. ===== */
+:root{--card:#fff;--fb:"Segoe UI",system-ui,-apple-system,sans-serif;--fh:Georgia,"Times New Roman",serif}
+body{font-family:var(--fb)} h1,h2,aside h3{font-family:var(--fh)}
+.card{background:var(--card)}
+.s-ghost{color:var(--muted)} .s-ghost .badge{background:var(--line);color:var(--ink)}
+button{color:var(--ink)} button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.lang select{background:var(--panel);color:var(--ink)}
+.zoomctl button{background:var(--panel);color:var(--ink)}
+.zoomhint,.zoomlvl{background:color-mix(in srgb,var(--panel) 90%,transparent)}
+svg text{font-family:var(--fb);fill:var(--muted);stroke:var(--panel)}
+.card.sel{box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 45%,transparent)}
+
+/* Dark mode: country chips */
+[data-theme=dark] .c-ot{color:#dcb8e6;border-color:#6c4a78;background:#2a1f2e}
+[data-theme=dark] .c-ru{color:#b5c9ee;border-color:#3f5a88;background:#1a2433}
+[data-theme=dark] .c-ro{color:#ecd38a;border-color:#7a6524;background:#2c2614}
+[data-theme=dark] .c-br{color:#a6dcb6;border-color:#386b48;background:#17281d}
+[data-theme=dark] .s-probable .badge,[data-theme=dark] .s-proven .badge,[data-theme=dark] .s-hyp .badge,[data-theme=dark] .tag{color:#111}
+
+/* --- 1 Original: today's colours, plus a dark version --- */
+[data-skin=original][data-theme=dark]{--bg:#16130f;--ink:#ece6dc;--muted:#a39a8e;--line:#3a342c;--panel:#1f1b16;--card:#26211b;
+  --proven:#6fbf95;--proven-bg:#1b2a22;--probable:#e0ad55;--probable-bg:#2e2516;--hyp:#a3a9b5;--hyp-bg:#24262b;--ghost:#8f877b;--ghost-bg:#211e19;--accent:#e08a74}
+
+/* --- 2 Bordado: linen and Bulgarian embroidery red --- */
+[data-skin=bordado]{--bg:#f3ecdf;--ink:#231b16;--muted:#6d5f52;--line:#dccfb8;--panel:#fbf7ef;--card:#fffdf8;
+  --proven:#2f6b4f;--proven-bg:#eef4ec;--probable:#b97d1f;--probable-bg:#fbf1dc;--hyp:#7a7f8a;--hyp-bg:#f2f1ee;--ghost:#a69e93;--ghost-bg:#f8f3ea;--accent:#a8231c;
+  --fb:"Alegreya Sans",system-ui,sans-serif;--fh:Alegreya,Georgia,serif}
+[data-skin=bordado][data-theme=dark]{--bg:#1b1512;--ink:#f1e7da;--muted:#b4a594;--line:#3e322a;--panel:#241c18;--card:#2b221d;
+  --proven:#7cc49a;--proven-bg:#1f2b22;--probable:#e0ad55;--probable-bg:#30251a;--hyp:#a9a49c;--hyp-bg:#2a2420;--ghost:#8e8072;--ghost-bg:#231c18;--accent:#e0564b}
+[data-skin=bordado] body{font-size:15px}
+[data-skin=bordado] body::before{content:"";display:block;height:12px;background:repeating-linear-gradient(45deg,var(--accent) 0 6px,transparent 6px 12px),repeating-linear-gradient(-45deg,var(--ink) 0 1.5px,transparent 1.5px 12px)}
+[data-skin=bordado] h1{font-size:34px;font-weight:700}
+[data-skin=bordado] .box,[data-skin=bordado] aside{border:0;border-top:5px solid var(--accent);border-radius:12px;box-shadow:0 1px 0 var(--line)}
+[data-skin=bordado] .box h2{color:var(--accent)}
+
+/* --- 3 Arquivo: a metric book page; paper, brown ink, rubric red --- */
+[data-skin=arquivo]{--bg:#d9ccb0;--ink:#3a2a1a;--muted:#7a6448;--line:#c9b48d;--panel:#f1e6cc;--card:#f8efd9;
+  --proven:#4d6b34;--proven-bg:#ece6c8;--probable:#a86f1c;--probable-bg:#f4e3c0;--hyp:#7d7364;--hyp-bg:#ebe1ca;--ghost:#9a8a70;--ghost-bg:#efe4cc;--accent:#9e2b20;
+  --fb:"EB Garamond",Georgia,serif;--fh:"EB Garamond",Georgia,serif}
+[data-skin=arquivo][data-theme=dark]{--bg:#16110c;--ink:#eadbbf;--muted:#b39c7a;--line:#4a3a28;--panel:#231b13;--card:#2a2117;
+  --proven:#9cbf7a;--proven-bg:#262a1a;--probable:#e0a95a;--probable-bg:#2f2416;--hyp:#b3a68f;--hyp-bg:#2a2219;--ghost:#8f7c62;--ghost-bg:#211a12;--accent:#e0695a}
+[data-skin=arquivo] body{font-size:16px}
+[data-skin=arquivo] header{text-align:center;justify-content:center} [data-skin=arquivo] .sub{margin:0 auto;font-style:italic}
+[data-skin=arquivo] h1{color:var(--accent);font-size:36px}
+[data-skin=arquivo] .box,[data-skin=arquivo] aside,[data-skin=arquivo] .chart-wrap{border-radius:2px;box-shadow:0 2px 0 var(--line),0 12px 28px #0002}
+[data-skin=arquivo] .box h2{color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:4px}
+[data-skin=arquivo] th{color:var(--accent);font-style:italic}
+
+/* --- 4 Jornal: a weekly's leader page; white, ink, red tab, slate --- */
+[data-skin=jornal]{--bg:#fff;--ink:#121212;--muted:#5c5c5c;--line:#d6d6d6;--panel:#fff;--card:#fff;
+  --proven:#2e6f8e;--proven-bg:#e3ecf0;--probable:#c27b00;--probable-bg:#fbf1de;--hyp:#7a7a7a;--hyp-bg:#f2f2f2;--ghost:#a0a0a0;--ghost-bg:#fafafa;--accent:#e3120b;
+  --fb:Inter,system-ui,sans-serif;--fh:"Source Serif 4",Georgia,serif}
+[data-skin=jornal][data-theme=dark]{--bg:#10191e;--ink:#e9eef1;--muted:#9fb0b9;--line:#2a3a43;--panel:#152229;--card:#1a2a32;
+  --proven:#6fb3d2;--proven-bg:#16303c;--probable:#f0a940;--probable-bg:#33270f;--hyp:#9aa7ae;--hyp-bg:#1d2a31;--ghost:#7c8a91;--ghost-bg:#142026;--accent:#ff4d40}
+[data-skin=jornal] h1{font-size:40px;line-height:1.05;font-weight:700}
+[data-skin=jornal] h1::before{content:"";display:block;width:44px;height:8px;background:var(--accent);margin-bottom:12px}
+[data-skin=jornal] .box{background:transparent;border:0;border-top:3px solid var(--ink);border-radius:0;padding:14px 0 0}
+[data-skin=jornal] aside{border:0;border-top:3px solid var(--accent);border-radius:0}
+[data-skin=jornal] .chart-wrap{border-radius:0}
+[data-skin=jornal] section.info{gap:32px}
+
+/* --- Layouts of the page around the tree --- */
+[data-lay=coluna] section.info{grid-template-columns:minmax(0,820px);justify-content:center}
+[data-lay=coluna] footer{max-width:820px;margin:0 auto}
+[data-lay=abas] section.info{display:block}
+[data-lay=abas] .box{display:none;max-width:980px} [data-lay=abas] .box.on{display:block}
+.tabs{display:none}
+[data-lay=abas] .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+@media (min-width:1101px){[data-lay=esquerda] .layout{grid-template-columns:340px minmax(0,1fr)} [data-lay=esquerda] aside{order:-1}}
+
+/* --- The sample's control panel --- */
+.skinbar{position:fixed;right:14px;bottom:14px;z-index:30;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;max-width:calc(100vw - 28px);
+  background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 6px 24px #0003;font:13px/1.3 var(--fb)}
+.skinbar b{font-weight:600}
+.skinbar label{display:flex;align-items:center;gap:6px}
+.skinbar select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 8px;min-height:36px}
+.skinbar button{min-height:36px}
+@media (max-width:760px){.skinbar{position:static;margin:10px;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="skinbar" id="skinbar">
+  <b>Personalizar</b>
+  <label>Estilo <select id="skSel">
+    <option value="original">Original</option><option value="bordado">Bordado búlgaro</option>
+    <option value="arquivo">Arquivo / livro paroquial</option><option value="jornal">Jornal</option></select></label>
+  <label>Layout <select id="lySel">
+    <option value="grade">Grade de caixas (atual)</option><option value="abas">Abas</option>
+    <option value="coluna">Coluna de leitura</option><option value="esquerda">Detalhes à esquerda</option></select></label>
+  <button type="button" id="thBtn"></button>
+</div>
+<script>
+{
+  const root = document.documentElement, KEY = "cholakSkinSample";
+  let st = {skin:"original", lay:"grade", theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"};
+  try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e){}
+  const q = new URLSearchParams(location.search); for (const k of ["skin","lay","theme"]) if (q.get(k)) st[k] = q.get(k);
+  const sk = document.getElementById("skSel"), ly = document.getElementById("lySel"), th = document.getElementById("thBtn");
+  const redraw = () => { if (typeof draw === "function") { draw(); if (document.fonts) document.fonts.ready.then(draw); } };
+  function applySt(){
+    root.dataset.skin = st.skin; root.dataset.lay = st.lay; root.dataset.theme = st.theme;
+    sk.value = st.skin; ly.value = st.lay; th.textContent = st.theme === "dark" ? "☀ Claro" : "☾ Escuro";
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){}
+    tabs(); redraw();
+  }
+  // Tabs layout: one button per info box, built again whenever the language changes the boxes.
+  let active = 0, building = false;
+  function tabs(){
+    const info = document.getElementById("info"); if (!info || building) return;
+    building = true;
+    info.querySelector(".tabs")?.remove();
+    const boxes = [...info.querySelectorAll(".box")];
+    if (st.lay === "abas" && boxes.length){
+      active = Math.min(active, boxes.length - 1);
+      const bar = document.createElement("div"); bar.className = "tabs"; bar.setAttribute("role","tablist");
+      boxes.forEach((b, i) => {
+        const btn = document.createElement("button"); btn.type = "button"; btn.setAttribute("role","tab");
+        btn.textContent = b.querySelector("h2")?.textContent || `#${i+1}`;
+        btn.setAttribute("aria-selected", i === active);
+        btn.addEventListener("click", () => { active = i; tabs(); });
+        bar.appendChild(btn); b.classList.toggle("on", i === active);
+      });
+      info.prepend(bar);
+    } else boxes.forEach(b => b.classList.remove("on"));
+    building = false;
+  }
+  sk.addEventListener("change", () => { st.skin = sk.value; applySt(); });
+  ly.addEventListener("change", () => { st.lay = ly.value; applySt(); });
+  th.addEventListener("click", () => { st.theme = st.theme === "dark" ? "light" : "dark"; applySt(); });
+  addEventListener("DOMContentLoaded", () => {
+    // React only when the page re-renders its boxes (language change), not to the tab bar this script adds.
+    const mo = new MutationObserver(muts => { if (muts.some(m => [...m.addedNodes].some(n => n.classList && n.classList.contains("box")))) tabs(); });
+    mo.observe(document.getElementById("info"), {childList:true});
+    applySt();
+  });
+  root.dataset.skin = st.skin; root.dataset.lay = st.lay; root.dataset.theme = st.theme;
+}
+</script>
+
+<header>
+  <div>
+    <h1 id="h1"></h1>
+    <div class="sub" id="sub"></div>
+  </div>
+  <label class="lang"><span id="langLabel"></span>
+    <select id="langSel">
+      <option value="pt">Português (Brasil)</option>
+      <option value="en">English</option>
+      <option value="uk">Українська</option>
+      <option value="bg">Български</option>
+    </select>
+  </label>
+</header>
+
+<div class="toolbar">
+  <div class="legend">
+    <span class="l-proven"><i></i><em id="lgProven" style="font-style:normal"></em></span>
+    <span class="l-probable"><i></i><em id="lgProbable" style="font-style:normal"></em></span>
+    <span class="l-hyp"><i></i><em id="lgHyp" style="font-style:normal"></em></span>
+    <span class="l-ghost"><i></i><em id="lgGhost" style="font-style:normal"></em></span>
+    <span class="l-mar"><i></i><em id="lgMar" style="font-style:normal"></em></span>
+  </div>
+  <button id="focusBtn" aria-pressed="false"></button>
+  <button id="viewBtn" class="viewBtn"></button>
+</div>
+
+<div class="layout">
+  <div class="chart-wrap" id="chartWrap">
+    <div class="zoomctl">
+      <button type="button" id="zIn">+</button>
+      <button type="button" id="zOut">−</button>
+      <button type="button" id="zFit">⤢</button>
+      <button type="button" id="zCenter">◎</button>
+    </div>
+    <div class="zoomhint" id="zHint"></div>
+    <div class="zoomlvl" id="zLvl"></div>
+    <div class="chart" id="chart"><svg class="links" id="links"></svg></div>
+  </div>
+  <aside id="detail"></aside>
+</div>
+
+<section class="info" id="info"></section>
+<footer><span id="footer"></span><br><span id="build"></span></footer>
+
+<script>
+/* ---------- Interface texts ---------- */
+const UI = {
+  pt:{
+    langLabel:"Idioma",
+    h1:"Árvore genealógica Cholak: João Ciolacov (Ioann Cholak)",
+    sub:"Da colônia búlgara de <b>Glavan</b> (Главань, distrito de Akkerman, Bessarábia; hoje Hlavani, Ucrânia) a São Paulo. A árvore mostra a linha já comprovada por documentos e, acima dela, os ramos Cholak de Glavan que podem ser os ancestrais mais antigos. Clique em uma pessoa para ver as fontes.",
+    lg:["Comprovado","Provável","Hipótese a testar","Deduzido só do patronímico","Casamento"],
+    focus:"Destacar a linha direta",
+    view:["Ver em lista","Ver árvore"], close:"Fechar",
+    z:{in:"Aproximar",out:"Afastar",fit:"Ajustar à tela",center:"Centralizar em João",hint:"Arraste para mover · pinça ou Ctrl + roda para zoom"},
+    ph:"Clique em uma pessoa da árvore para ver datas, evidências e o que ainda falta provar.",
+    f:{dates:"Datas",place:"Lugar",status:"Status",src:"Fonte"},
+    st:{proven:"Comprovado",probable:"Provável",hyp:"Hipótese",ghost:"Deduzido do patronímico"},
+    rows:[["séc. XVIII","deduzidos do patronímico"],["~1756–1810","colonos de Glavan (1830–1845)"],["~1804–1835","avô de Afanasiy"],["~1841–1865","pai de Afanasiy"],["~1885–1895",""],["1910–1929",""],["depois de 1937",""]],
+    links:{a:"(a) mesma pessoa?",b:"(b) pai provável",c:"(c) pai?",d:"(d) pai muito provável",m:"avô?"},
+    ver:["Versão","commit de"],
+    footer:"Baseado em livros paroquiais de Glavan, censos e listas de imigração (pesquisa atualizada em dez 2026). Versão pública: dados de pessoas vivas ou falecidas recentemente foram omitidos. Datas antes de 1918 seguem o calendário juliano, como nos livros paroquiais.",
+    info:`
+<div class="box"><h2>Linha direta</h2><table>
+<tr><th>Ger.</th><th>Pessoa</th><th>Status</th></tr>
+<tr><td>1</td><td><b>João (Ioann) Cholak / Ciolacov</b>, n. 1 mar 1912, Glavan; † 9 jan 1987, São Paulo</td><td><span class="tag p">comprovado</span></td></tr>
+<tr><td>2</td><td><b>Afanasiy (Atanas) Ivanov Cholak</b>, n. 12 ago 1887</td><td><span class="tag p">comprovado</span></td></tr>
+<tr><td>3</td><td><b>Ivan Ivanov Cholak</b>, n. 19 out 1861 (muito provável), e <b>Anna Afanasieva</b>, n. ~1863 (o "Joan Ciolacov, 64" e a "Anna, 63" do navio)</td><td><span class="tag p">comprovado (róis de confissão 1911 e 1916)</span></td></tr>
+<tr><td>4</td><td><b>Yanko (Ioann) Doychev Cholakov</b>, n. ~1823, veio de Staryi Troyan em 1847, e <b>Stoya (Stefanida) Staneva</b>, n. ~1825</td><td><span class="tag q">muito provável (batismo de 1861, censo de 1850)</span></td></tr>
+<tr><td>5</td><td><b>Doycho (Docho) Cholakov</b> (nome pelo patronímico)</td><td><span class="tag q">deduzido</span></td></tr>
+</table></div>
+<div class="box"><h2>A descoberta de dez 2026: os róis de confissão</h2><p>Um morador de Glavan fotografou páginas de dois <b>róis de confissão</b> (исповѣдныя вѣдомости, ispovednye vedomosti), as listas anuais em que o padre registrava a paróquia casa por casa, com as idades. O de 1916 é certificado pelo decano do 4º distrito de Akkerman.</p><table>
+<tr><th>Pessoa</th><th>1911</th><th>1916</th></tr>
+<tr><td><b>Ivan Ivanov Cholak</b></td><td>49</td><td>54</td></tr>
+<tr><td>a esposa <b>Anna Afanasieva</b></td><td>48</td><td>52</td></tr>
+<tr><td>os filhos Damyan / Anna</td><td>8 / 12</td><td>13 / 17</td></tr>
+<tr><td><b>Afanasiy Ivanov Cholak</b></td><td>22</td><td>27</td></tr>
+<tr><td>a esposa <b>Hristina Nikolaeva</b></td><td>22</td><td>27</td></tr>
+<tr><td>o filho Dimitriy / Ioann</td><td>1 (morto)</td><td>— / <b>4</b></td></tr>
+</table><p class="note">Isso prova que Afanasiy era filho de Ivan Ivanov e de Anna, e que Hristina ainda vivia em 1916. As idades batem com o navio de 1926 (Joan 64, Anna 63).</p></div>
+<div class="box"><h2>Quem foi o pai de Ivan Ivanov? Yanko (Ioann) Doychev Cholakov</h2><p>Duas fotos novas do mesmo morador de Glavan (dez 2026) respondem à pergunta:</p><ul>
+<li><b>Batismo, Glavan, out 1861</b> (livro da época moldava, f. 18): <b>Ioann</b>, nascido em <b>19 out</b> e batizado em 29 out 1861, filho do colono \"(Янку) Іоаннъ Дойчевъ Чолаковъ\" (Yanku Ioann Doychev Cholakov) e da esposa legítima <b>Stefanida Konstantinova</b>. Padrinhos: Konstantin Trifonov <b>Arabadzhi</b> e a filha Elena.</li>
+<li><b>Censo de Glavan de 1850</b>, família 92: <b>Яни Дойчевъ Чулаковъ, 27</b> (Yani Doychev Chulakov; n. ~1823), \"transferido de Staryi Troyan em 1847\"; esposa <b>Стоя Станева</b> (Stoya Staneva), 25; filhas Nedelya (4) e Nastasia (2).</li>
+</ul><p><b>Por que é ele:</b> Yanko e Yani são formas búlgaras de Ivan/Ioann, então o filho é Ivan <i>Ivanov</i>. Nascido em out 1861, teria 49 anos em 1911, 54 em 1916 e \"64\" no navio em jan 1926: tudo bate. Os livros de 1850 e 1853 dão a esposa de Yanko como Stefanida Todorova e Stefanida <b>Staneva</b>: a mesma Stoya. E os <b>Arabadzhi</b> eram os padrinhos da família: Mikhail Feodorov Arabadzhi batizou João em 1912.</p><ul>
+<li><b>(d) Yanko Doychev</b>: <b>muito provável</b>. Antes descartado por engano: \"Yankov\" e \"Ivanov\" são o mesmo patronímico.</li>
+<li><b>(b) Ivan Petkov Cholakov</b>, n. ~1829: agora <b>pouco provável</b> como pai de Ivan Ivanov. Mas o Nikolai Ivanov de 67 anos em 1916 (n. ~1849) não pode ser filho de Yanko (que em 1850 só tinha filhas) e combina com Nikolai, filho de Ivan Petkov (n. 1851).</li>
+<li><b>(a) Ivan Nyagulov</b> e <b>(c) filhos de Dobri Gochov</b>: <b>descartados</b>.</li>
+</ul><p class="note">Falta conferir: que não nasceu outro Ioann Cholak em Glavan em 1861–63 (a foto só mostra outubro de 1861). Novo caminho: a colônia búlgara de <b>Staryi Troyan</b>, de onde Yanko veio em 1847; os livros dela e o censo de 1835 devem mostrar a família de Doycho.</p></div>
+<div class="box"><h2>Lacunas abertas</h2><ul>
+<li>Ivan Ivanov = Ioann de 19 out 1861: conferir os nascimentos de Glavan de 1861–63 (mais algum Ioann Cholak?) e procurar os livros de Staryi Troyan (família de Doycho).</li><li>Batismo de Afanasiy (1886–88): não encontrado online (nem em Golitsa, 1887).</li><li>Origem dos róis de confissão de 1911 e 1916: arquivo e número do fundo ainda desconhecidos (perguntar ao morador). Um extrato oficial do rol de 1916 seria uma prova formal.</li>
+<li>2º casamento de Afanasiy com Matrona Morakova (n. 18 mar 1892, filha de Vasile e Fekla Morakov, segundo o registro brasileiro de 1945): não está em Glavan entre 1913 e 1922. Matrona provavelmente era viúva de um Gulov (a filha Eufrosinia Gulova, ~1915, viajou com eles).</li>
+<li>Óbito de Anastasia/Hristina (née Topal): viva em 1916; não está em Glavan entre 1913 e 1922.</li>
+<li>Identificar \"Carbalja\" (nascimento de Sofia em 1922 e de Anna em 1925) e \"Moscovei\" (última residência na Romênia), e o \"Pazarji\" que um certificado brasileiro de 1943 dá como local de nascimento de Afanasiy. Os nascimentos das filhas devem estar nos registros civis romenos de 1922–25.</li>
+</ul><p class="note">Variantes do sobrenome: Чолак (Cholak), Чолаков (Cholakov), Чолакогло (Cholakoglo), Челак (Chelak), Чулаков (Chulakov), Чолакоглу (Cholakoglu); em documentos romenos e brasileiros: Ciolacov, Ciolac, Celac. Nos livros de 1830–1850 as mesmas famílias também aparecem como <i>Pasev</i> (linha de Nyagul) e <i>Yanchev</i> (linha de Petko).</p></div>`
+  },
+  en:{
+    langLabel:"Language",
+    h1:"Cholak family tree: João Ciolacov (Ioann Cholak)",
+    sub:"From the Bulgarian colony of <b>Glavan</b> (Главань, Akkerman uezd, Bessarabia; now Hlavani, Ukraine) to São Paulo. The tree shows the line already proven by documents and, above it, the Glavan Cholak branches that may hold the older ancestors. Click a person to see the sources.",
+    lg:["Proven","Probable","Hypothesis to test","Inferred from the patronymic only","Marriage"],
+    focus:"Highlight the direct line",
+    view:["Show as list","Show tree"], close:"Close",
+    z:{in:"Zoom in",out:"Zoom out",fit:"Fit to screen",center:"Center on João",hint:"Drag to move · pinch or Ctrl + wheel to zoom"},
+    ph:"Click a person in the tree to see dates, evidence and what still needs to be proven.",
+    f:{dates:"Dates",place:"Place",status:"Status",src:"Source"},
+    st:{proven:"Proven",probable:"Probable",hyp:"Hypothesis",ghost:"Inferred from the patronymic"},
+    rows:[["18th c.","inferred from patronymics"],["~1756–1810","Glavan colonists (1830–1845)"],["~1804–1835","Afanasiy's grandfather"],["~1841–1865","Afanasiy's father"],["~1885–1895",""],["1910–1929",""],["after 1937",""]],
+    links:{a:"(a) same person?",b:"(b) probable father",c:"(c) father?",d:"(d) very probable father",m:"grandfather?"},
+    ver:["Version","committed"],
+    footer:"Based on Glavan parish registers, censuses and immigration lists (research updated Dec 2026). Public version: details of living or recently deceased people are left out. Dates before 1918 follow the Julian calendar, as in the parish registers.",
+    info:`
+<div class="box"><h2>Direct line</h2><table>
+<tr><th>Gen.</th><th>Person</th><th>Status</th></tr>
+<tr><td>1</td><td><b>João (Ioann) Cholak / Ciolacov</b>, b. 1 Mar 1912, Glavan; d. 9 Jan 1987, São Paulo</td><td><span class="tag p">proven</span></td></tr>
+<tr><td>2</td><td><b>Afanasiy (Atanas) Ivanov Cholak</b>, b. 12 Aug 1887</td><td><span class="tag p">proven</span></td></tr>
+<tr><td>3</td><td><b>Ivan Ivanov Cholak</b>, b. 19 Oct 1861 (very probable), and <b>Anna Afanasieva</b>, b. ~1863 (the "Joan Ciolacov, 64" and "Anna, 63" of the ship)</td><td><span class="tag p">proven (confession lists 1911 and 1916)</span></td></tr>
+<tr><td>4</td><td><b>Yanko (Ioann) Doychev Cholakov</b>, b. ~1823, came from Staryi Troyan in 1847, and <b>Stoya (Stefanida) Staneva</b>, b. ~1825</td><td><span class="tag q">very probable (1861 baptism, 1850 census)</span></td></tr>
+<tr><td>5</td><td><b>Doycho (Docho) Cholakov</b> (name from the patronymic)</td><td><span class="tag q">inferred</span></td></tr>
+</table></div>
+<div class="box"><h2>The December 2026 find: the confession lists</h2><p>A Glavan villager photographed pages of two <b>confession lists</b> (исповѣдныя вѣдомости, ispovednye vedomosti), the yearly lists in which the priest recorded the parish house by house, with ages. The 1916 one is certified by the dean of the 4th district of Akkerman.</p><table>
+<tr><th>Person</th><th>1911</th><th>1916</th></tr>
+<tr><td><b>Ivan Ivanov Cholak</b></td><td>49</td><td>54</td></tr>
+<tr><td>his wife <b>Anna Afanasieva</b></td><td>48</td><td>52</td></tr>
+<tr><td>their children Damyan / Anna</td><td>8 / 12</td><td>13 / 17</td></tr>
+<tr><td><b>Afanasiy Ivanov Cholak</b></td><td>22</td><td>27</td></tr>
+<tr><td>his wife <b>Hristina Nikolaeva</b></td><td>22</td><td>27</td></tr>
+<tr><td>their son Dimitriy / Ioann</td><td>1 (died)</td><td>— / <b>4</b></td></tr>
+</table><p class="note">This proves that Afanasiy was the son of Ivan Ivanov and Anna, and that Hristina was still alive in 1916. The ages match the 1926 ship (Joan 64, Anna 63).</p></div>
+<div class="box"><h2>Who was Ivan Ivanov's father? Yanko (Ioann) Doychev Cholakov</h2><p>Two new photos from the same Glavan villager (Dec 2026) answer the question:</p><ul>
+<li><b>Baptism, Glavan, Oct 1861</b> (Moldavian-era register, folio 18): <b>Ioann</b>, born <b>19 Oct</b> and baptised 29 Oct 1861, son of the colonist \"(Янку) Іоаннъ Дойчевъ Чолаковъ\" (Yanku Ioann Doychev Cholakov) and his lawful wife <b>Stefanida Konstantinova</b>. Godparents: Konstantin Trifonov <b>Arabadzhi</b> and his daughter Elena.</li>
+<li><b>1850 Glavan census</b>, family 92: <b>Яни Дойчевъ Чулаковъ, 27</b> (Yani Doychev Chulakov; b. ~1823), \"moved from Staryi Troyan in 1847\"; wife <b>Стоя Станева</b> (Stoya Staneva), 25; daughters Nedelya (4) and Nastasia (2).</li>
+</ul><p><b>Why it is him:</b> Yanko and Yani are Bulgarian forms of Ivan/Ioann, so his son is Ivan <i>Ivanov</i>. Born in Oct 1861, he would be 49 in 1911, 54 in 1916 and \"64\" on the ship in Jan 1926: all match. The 1850 and 1853 church books give Yanko's wife as Stefanida Todorova and Stefanida <b>Staneva</b>: the same Stoya. And the <b>Arabadzhi</b> were the family's godparents: Mikhail Feodorov Arabadzhi baptised João in 1912.</p><ul>
+<li><b>(d) Yanko Doychev</b>: <b>very probable</b>. Earlier ruled out by mistake: \"Yankov\" and \"Ivanov\" are the same patronymic.</li>
+<li><b>(b) Ivan Petkov Cholakov</b>, b. ~1829: now <b>unlikely</b> as Ivan Ivanov's father. But Nikolai Ivanov, 67 in 1916 (b. ~1849), cannot be Yanko's son (Yanko had only daughters in 1850) and matches Ivan Petkov's son Nikolai (b. 1851).</li>
+<li><b>(a) Ivan Nyagulov</b> and <b>(c) the sons of Dobri Gochov</b>: <b>ruled out</b>.</li>
+</ul><p class="note">Still to check: that no other Ioann Cholak was born in Glavan in 1861–63 (the photo shows only October 1861). New lead: the Bulgarian colony of <b>Staryi Troyan</b>, which Yanko came from in 1847; its registers and the 1835 census should show Doycho's family.</p></div>
+<div class="box"><h2>Open gaps</h2><ul>
+<li>Ivan Ivanov = the Ioann of 19 Oct 1861: check the Glavan births of 1861–63 (any other Ioann Cholak?) and look for the Staryi Troyan registers (Doycho's family).</li><li>Afanasiy's baptism (1886–88): not found online (nor in Golitsa, 1887).</li><li>Where the 1911 and 1916 confession lists are kept: archive and fond not yet known (ask the villager). A certified extract of the 1916 list would be formal proof.</li>
+<li>Afanasiy's second marriage, to Matrona Morakova (b. 18 Mar 1892, daughter of Vasile and Fekla Morakov per her 1945 Brazilian registration): not in Glavan for 1913–1922. Matrona was probably the widow of a Gulov (her daughter Eufrosinia Gulova, ~1915, travelled with them).</li>
+<li>Death of Anastasia/Hristina (née Topal): alive in 1916; not in Glavan for 1913–1922.</li>
+<li>Identify \"Carbalja\" (births of Sofia in 1922 and Anna in 1925) and \"Moscovei\" (last residence in Romania), and the \"Pazarji\" that a 1943 Brazilian certificate gives as Afanasiy's birthplace. The daughters' births should be in the Romanian civil registers for 1922–25.</li>
+</ul><p class="note">Surname variants: Чолак (Cholak), Чолаков (Cholakov), Чолакогло (Cholakoglo), Челак (Chelak), Чулаков (Chulakov), Чолакоглу (Cholakoglu); in Romanian and Brazilian documents: Ciolacov, Ciolac, Celac. In the 1830s–1850s registers the same families also appear as <i>Pasev</i> (Nyagul's line) and <i>Yanchev</i> (Petko's line).</p></div>`
+  },
+  uk:{
+    langLabel:"Мова",
+    h1:"Родовід Чолаків: Жуан Чолаков (Іоанн Чолак)",
+    sub:"Від болгарської колонії <b>Главань</b> (Аккерманський повіт, Бессарабія; нині Главані Болградського району Одеської області) до Сан-Паулу. Дерево показує лінію, вже доведену документами, а над нею — гілки Чолаків з Главані, серед яких можуть бути давніші предки. Натисніть на особу, щоб побачити джерела.",
+    lg:["Доведено","Ймовірно","Гіпотеза для перевірки","Виведено лише з імені по батькові","Шлюб"],
+    focus:"Виділити пряму лінію",
+    view:["Показати списком","Показати дерево"], close:"Закрити",
+    z:{in:"Збільшити",out:"Зменшити",fit:"Умістити на екрані",center:"Центрувати на Іоанні",hint:"Перетягуйте, щоб рухати · щипок або Ctrl + коліщатко для масштабу"},
+    ph:"Натисніть на особу в дереві, щоб побачити дати, докази і те, що ще треба довести.",
+    f:{dates:"Дати",place:"Місце",status:"Статус",src:"Джерело"},
+    st:{proven:"Доведено",probable:"Ймовірно",hyp:"Гіпотеза",ghost:"Виведено з імені по батькові"},
+    rows:[["XVIII ст.","виведені з імен по батькові"],["~1756–1810","колоністи Главані (1830–1845)"],["~1804–1835","дід Афанасія"],["~1841–1865","батько Афанасія"],["~1885–1895",""],["1910–1929",""],["після 1937",""]],
+    links:{a:"(a) та сама особа?",b:"(b) імовірний батько",c:"(c) батько?",d:"(d) дуже ймовірний батько",m:"дід?"},
+    ver:["Версія","коміт від"],
+    footer:"На основі метричних книг Главані, ревізьких казок і імміграційних списків (дослідження оновлено в грудні 2026 р.). Публічна версія: дані живих і нещодавно померлих людей не наведено. Дати до 1918 р. подано за юліанським календарем, як у метричних книгах.",
+    info:`
+<div class="box"><h2>Пряма лінія</h2><table>
+<tr><th>Пок.</th><th>Особа</th><th>Статус</th></tr>
+<tr><td>1</td><td><b>Іоанн (Жуан) Чолак / Чолаков</b>, нар. 1 березня 1912, Главань; пом. 9 січня 1987, Сан-Паулу</td><td><span class="tag p">доведено</span></td></tr>
+<tr><td>2</td><td><b>Афанасій (Атанас) Іванов Чолак</b>, нар. 12 серпня 1887</td><td><span class="tag p">доведено</span></td></tr>
+<tr><td>3</td><td><b>Іван Іванов Чолак</b>, нар. 19 жовтня 1861 (дуже ймовірно), і <b>Анна Афанасіївна</b>, нар. бл. 1863 («Joan Ciolacov, 64» і «Anna, 63» з корабля)</td><td><span class="tag p">доведено (сповідні відомості 1911 і 1916 рр.)</span></td></tr>
+<tr><td>4</td><td><b>Янко (Іоанн) Дойчев Чолаков</b>, нар. бл. 1823, переселився зі Старого Трояна 1847 р., і <b>Стоя (Стефаніда) Станева</b>, нар. бл. 1825</td><td><span class="tag q">дуже ймовірно (хрещення 1861 р., перепис 1850 р.)</span></td></tr>
+<tr><td>5</td><td><b>Дойчо (Дочо) Чолаков</b> (ім'я з імені по батькові)</td><td><span class="tag q">виведено</span></td></tr>
+</table></div>
+<div class="box"><h2>Знахідка грудня 2026 р.: сповідні відомості</h2><p>Мешканець Главані сфотографував сторінки двох <b>сповідних відомостей</b> (исповѣдныя вѣдомости, ispovednye vedomosti) — щорічних списків, у які священик записував парафію по дворах, з віком. Відомість 1916 р. засвідчена благочинним 4-го округу Акерманського повіту.</p><table>
+<tr><th>Особа</th><th>1911</th><th>1916</th></tr>
+<tr><td><b>Іван Іванов Чолак</b></td><td>49</td><td>54</td></tr>
+<tr><td>дружина <b>Анна Афанасіївна</b></td><td>48</td><td>52</td></tr>
+<tr><td>діти Дам'ян / Анна</td><td>8 / 12</td><td>13 / 17</td></tr>
+<tr><td><b>Афанасій Іванов Чолак</b></td><td>22</td><td>27</td></tr>
+<tr><td>дружина <b>Христина Миколаївна</b></td><td>22</td><td>27</td></tr>
+<tr><td>син Димитрій / Іоанн</td><td>1 (помер)</td><td>— / <b>4</b></td></tr>
+</table><p class="note">Це доводить, що Афанасій був сином Івана Іванова і Анни, а Христина була жива в 1916 р. Вік збігається з корабельним списком 1926 р. (Joan 64, Anna 63).</p></div>
+<div class="box"><h2>Хто був батьком Івана Іванова? Янко (Іоанн) Дойчев Чолаков</h2><p>Дві нові фотографії від того самого мешканця Главані (грудень 2026) відповідають на це питання:</p><ul>
+<li><b>Хрещення, Главань, жовтень 1861 р.</b> (метрична книга молдавського періоду, арк. 18): <b>Іоанн</b>, народжений <b>19 жовтня</b> і хрещений 29 жовтня 1861 р., син колоніста «(Янку) Іоаннъ Дойчевъ Чолаковъ» і законної дружини <b>Стефаніди Костянтинівни</b>. Хрещені: Костянтин Трифонов <b>Арабаджи</b> і його донька Олена.</li>
+<li><b>Перепис Главані 1850 р.</b>, родина 92: <b>Яни Дойчевъ Чулаковъ, 27</b> (нар. бл. 1823), «перечислений зі Старого Трояна 1847 р.»; дружина <b>Стоя Станева</b>, 25; доньки Неделя (4) і Настасія (2).</li>
+</ul><p><b>Чому це він:</b> Янко і Яні — болгарські форми імені Іван/Іоанн, тож його син — Іван <i>Іванов</i>. Народжений у жовтні 1861 р., він мав би 49 років у 1911 р., 54 у 1916 р. і «64» на кораблі в січні 1926 р.: усе збігається. Метричні книги 1850 і 1853 рр. називають дружину Янка Стефанідою Тодоровою і Стефанідою <b>Станевою</b>: це та сама Стоя. А <b>Арабаджи</b> були хрещеними родини: Михайло Федоров Арабаджи хрестив Жуана 1912 р.</p><ul>
+<li><b>(d) Янко Дойчев</b>: <b>дуже ймовірно</b>. Раніше відкинуто помилково: «Янков» і «Іванов» — те саме ім'я по батькові.</li>
+<li><b>(b) Іван Петков Чолаков</b>, нар. бл. 1829: тепер <b>малоймовірний</b> як батько Івана Іванова. Але Микола Іванов, 67 років у 1916 р. (нар. бл. 1849), не може бути сином Янка (у 1850 р. той мав лише доньок) і збігається з Миколою, сином Івана Петкова (нар. 1851).</li>
+<li><b>(a) Іван Нягулов</b> і <b>(c) сини Добрі Гочова</b>: <b>відкинуто</b>.</li>
+</ul><p class="note">Ще перевірити: що в Главані в 1861–63 рр. не народився інший Іоанн Чолак (на фото лише жовтень 1861 р.). Новий напрям: болгарська колонія <b>Старий Троян</b>, звідки Янко прибув 1847 р.; її метричні книги і перепис 1835 р. мають показати родину Дойчо.</p></div>
+<div class="box"><h2>Відкриті питання</h2><ul>
+<li>Іван Іванов = Іоанн від 19 жовтня 1861 р.: перевірити народження в Главані 1861–63 рр. (чи був інший Іоанн Чолак?) і пошукати метричні книги Старого Трояна (родина Дойчо).</li><li>Хрещення Афанасія (1886–88): онлайн не знайдено (і в Голиці за 1887 р. теж).</li><li>Де зберігаються сповідні відомості 1911 і 1916 рр.: архів і фонд ще невідомі (запитати мешканця). Завірений витяг з відомості 1916 р. був би офіційним доказом.</li>
+<li>Другий шлюб Афанасія з Матроною Мораковою (нар. 18 березня 1892 р., донька Василя і Феклі Моракових, за бразильською реєстрацією 1945 р.): у Главані за 1913–1922 рр. запису немає. Матрона, імовірно, була вдовою якогось Гулова (її донька Євфросинія Гулова, бл. 1915, їхала з ними).</li>
+<li>Смерть Анастасії/Христини (уроджена Топал): жива в 1916 р.; у Главані за 1913–1922 рр. запису немає.</li>
+<li>Встановити, що таке «Carbalja» (народження Софії 1922 р. і Анни 1925 р.) і «Moscovei» (Московей, останнє місце проживання в Румунії), а також «Pazarji» (Пазарджи), яке бразильська довідка 1943 р. дає як місце народження Афанасія. Народження доньок мають бути в румунських актах цивільного стану 1922–25 рр.</li>
+</ul><p class="note">Варіанти прізвища: Чолак, Чолаков, Чолакогло, Челак, Чулаков, Чолакоглу; Cholak, Cholakov, Ciolacov, Ciolac, Celac. У книгах 1830–1850-х рр. ті самі родини трапляються також як <i>Пасеви</i> (лінія Нягула) і <i>Янчеви</i> (лінія Петка).</p></div>`
+  },
+  bg:{
+    langLabel:"Език",
+    h1:"Родословие на Чолакови: Жоао Чолаков (Йоан Чолак)",
+    sub:"От българската колония <b>Главан</b> (Акерманска околия, Бесарабия; днес Главани, Болградски район, Одеска област, Украйна) до Сао Пауло. Дървото показва линията, вече доказана с документи, а над нея — родовете Чолак от Главан, сред които може да са по-старите предци. Щракнете върху човек, за да видите източниците.",
+    lg:["Доказано","Вероятно","Хипотеза за проверка","Изведено само от бащиното име","Брак"],
+    focus:"Открои пряката линия",
+    view:["Покажи като списък","Покажи дървото"], close:"Затвори",
+    z:{in:"Увеличи",out:"Намали",fit:"Побери в екрана",center:"Центрирай върху Йоан",hint:"Плъзнете за преместване · щипка или Ctrl + колелце за мащаб"},
+    ph:"Щракнете върху човек в дървото, за да видите дати, доказателства и какво още трябва да се докаже.",
+    f:{dates:"Дати",place:"Място",status:"Статус",src:"Източник"},
+    st:{proven:"Доказано",probable:"Вероятно",hyp:"Хипотеза",ghost:"Изведено от бащиното име"},
+    rows:[["XVIII в.","изведени от бащините имена"],["~1756–1810","колонисти в Главан (1830–1845)"],["~1804–1835","дядото на Атанас"],["~1841–1865","бащата на Атанас"],["~1885–1895",""],["1910–1929",""],["след 1937",""]],
+    links:{a:"(a) същото лице?",b:"(b) вероятен баща",c:"(c) баща?",d:"(d) много вероятен баща",m:"дядо?"},
+    ver:["Версия","къмит от"],
+    footer:"Въз основа на метричните книги на Главан, преброявания и имиграционни списъци (проучването е обновено през декември 2026 г.). Публична версия: данните за живи и наскоро починали хора са пропуснати. Датите преди 1918 г. са по юлианския календар, както в метричните книги.",
+    info:`
+<div class="box"><h2>Пряка линия</h2><table>
+<tr><th>Пок.</th><th>Лице</th><th>Статус</th></tr>
+<tr><td>1</td><td><b>Йоан (Жоао) Чолак / Чолаков</b>, род. 1 март 1912, Главан; поч. 9 януари 1987, Сао Пауло</td><td><span class="tag p">доказано</span></td></tr>
+<tr><td>2</td><td><b>Атанас (Афанасий) Иванов Чолак</b>, род. 12 август 1887</td><td><span class="tag p">доказано</span></td></tr>
+<tr><td>3</td><td><b>Иван Иванов Чолак</b>, род. 19 октомври 1861 (много вероятно), и <b>Анна Афанасиева</b>, род. ок. 1863 („Joan Ciolacov, 64“ и „Anna, 63“ от кораба)</td><td><span class="tag p">доказано (изповедни ведомости 1911 и 1916 г.)</span></td></tr>
+<tr><td>4</td><td><b>Янко (Йоан) Дойчев Чолаков</b>, род. ок. 1823, преселен от Стари Троян през 1847 г., и <b>Стоя (Стефанида) Станева</b>, род. ок. 1825</td><td><span class="tag q">много вероятно (кръщение от 1861 г., преброяване от 1850 г.)</span></td></tr>
+<tr><td>5</td><td><b>Дойчо (Дочо) Чолаков</b> (името е от бащиното име)</td><td><span class="tag q">изведен</span></td></tr>
+</table></div>
+<div class="box"><h2>Откритието от декември 2026 г.: изповедните ведомости</h2><p>Жител на Главан снима страници от две <b>изповедни ведомости</b> (исповѣдныя вѣдомости, ispovednye vedomosti) — годишните списъци, в които свещеникът записва енорията по домове, с възрастта. Ведомостта от 1916 г. е заверена от благочинния на 4-ти окръг на Акерманска околия.</p><table>
+<tr><th>Лице</th><th>1911</th><th>1916</th></tr>
+<tr><td><b>Иван Иванов Чолак</b></td><td>49</td><td>54</td></tr>
+<tr><td>съпругата му <b>Анна Афанасиева</b></td><td>48</td><td>52</td></tr>
+<tr><td>децата им Дамян / Анна</td><td>8 / 12</td><td>13 / 17</td></tr>
+<tr><td><b>Атанас Иванов Чолак</b></td><td>22</td><td>27</td></tr>
+<tr><td>съпругата му <b>Христина Николаева</b></td><td>22</td><td>27</td></tr>
+<tr><td>синът им Димитър / Йоан</td><td>1 (починал)</td><td>— / <b>4</b></td></tr>
+</table><p class="note">Това доказва, че Атанас е син на Иван Иванов и Анна и че Христина е жива през 1916 г. Възрастите съвпадат с кораба от 1926 г. (Joan 64, Anna 63).</p></div>
+<div class="box"><h2>Кой е бащата на Иван Иванов? Янко (Йоан) Дойчев Чолаков</h2><p>Две нови снимки от същия жител на Главан (декември 2026) отговарят на въпроса:</p><ul>
+<li><b>Кръщение, Главан, октомври 1861 г.</b> (метрична книга от молдовския период, л. 18): <b>Йоан</b>, роден на <b>19 октомври</b> и кръстен на 29 октомври 1861 г., син на колониста „(Янку) Іоаннъ Дойчевъ Чолаковъ“ и законната му съпруга <b>Стефанида Константинова</b>. Кръстници: Константин Трифонов <b>Арабаджи</b> и дъщеря му Елена.</li>
+<li><b>Преброяване на Главан от 1850 г.</b>, семейство 92: <b>Яни Дойчевъ Чулаковъ, 27</b> (род. ок. 1823), „преселен от Стари Троян през 1847 г.“; съпруга <b>Стоя Станева</b>, 25; дъщери Неделя (4) и Настасия (2).</li>
+</ul><p><b>Защо е той:</b> Янко и Яни са български форми на Иван/Йоан, така че синът му е Иван <i>Иванов</i>. Роден през октомври 1861 г., той би бил на 49 г. през 1911 г., на 54 през 1916 г. и „64“ на кораба през януари 1926 г.: всичко съвпада. Метричните книги от 1850 и 1853 г. наричат съпругата на Янко Стефанида Тодорова и Стефанида <b>Станева</b>: същата Стоя. А <b>Арабаджи</b> са кумовете на семейството: Михаил Феодоров Арабаджи кръщава Жоао през 1912 г.</p><ul>
+<li><b>(d) Янко Дойчев</b>: <b>много вероятно</b>. По-рано отхвърлен погрешно: „Янков“ и „Иванов“ са едно и също бащино име.</li>
+<li><b>(b) Иван Петков Чолаков</b>, род. ок. 1829: вече <b>малко вероятен</b> като баща на Иван Иванов. Но Никола Иванов, на 67 г. през 1916 г. (род. ок. 1849), не може да е син на Янко (през 1850 г. той има само дъщери) и съвпада с Никола, син на Иван Петков (род. 1851).</li>
+<li><b>(a) Иван Нягулов</b> и <b>(c) синовете на Добри Гочов</b>: <b>отхвърлени</b>.</li>
+</ul><p class="note">Остава да се провери: че в Главан през 1861–63 г. не е роден друг Йоан Чолак (снимката показва само октомври 1861 г.). Нова следа: българската колония <b>Стари Троян</b>, откъдето Янко идва през 1847 г.; нейните метрични книги и преброяването от 1835 г. трябва да покажат семейството на Дойчо.</p></div>
+<div class="box"><h2>Отворени въпроси</h2><ul>
+<li>Иван Иванов = Йоан от 19 октомври 1861 г.: да се проверят ражданията в Главан от 1861–63 г. (има ли друг Йоан Чолак?) и да се потърсят метричните книги на Стари Троян (семейството на Дойчо).</li><li>Кръщението на Атанас (1886–88): не е намерено онлайн (нито в Голица за 1887 г.).</li><li>Къде се пазят изповедните ведомости от 1911 и 1916 г.: архивът и фондът още не са известни (да се попита жителят). Заверено извлечение от ведомостта от 1916 г. би било официално доказателство.</li>
+<li>Вторият брак на Атанас с Матрона Моракова (род. 18 март 1892 г., дъщеря на Васил и Текла Моракови според бразилската регистрация от 1945 г.): няма го в Главан за 1913–1922 г. Матрона вероятно е била вдовица на някой Гулов (дъщеря ѝ Евфросина Гулова, ок. 1915, пътува с тях).</li>
+<li>Смъртта на Анастасия/Христина (родена Топал): жива през 1916 г.; няма я в Главан за 1913–1922 г.</li>
+<li>Да се установи какво е „Carbalja“ (раждането на София през 1922 г. и на Анна през 1925 г.) и „Moscovei“ (Московей, последното местожителство в Румъния), както и „Pazarji“ (Пазарджи), посочено в бразилско удостоверение от 1943 г. като място на раждане на Атанас. Ражданията на дъщерите би трябвало да са в румънските граждански регистри от 1922–25 г.</li>
+</ul><p class="note">Варианти на фамилията: Чолак, Чолаков, Чолакогло, Челак, Чулаков, Чолакоглу; Cholak, Cholakov, Ciolacov, Ciolac, Celac. В книгите от 1830–1850-те години същите семейства се срещат и като <i>Пасеви</i> (линията на Нягул) и <i>Янчеви</i> (линията на Петко).</p></div>`
+  }
+};
+
+/* ---------- Shared localized fragments ---------- */
+const GLAVAN = {pt:"Glavan",en:"Glavan",uk:"Главань",bg:"Главан"};
+const GL_SP  = {pt:"Glavan → São Paulo",en:"Glavan → São Paulo",uk:"Главань → Сан-Паулу",bg:"Главан → Сао Пауло"};
+const GL_SPq = {pt:"Glavan → São Paulo?",en:"Glavan → São Paulo?",uk:"Главань → Сан-Паулу?",bg:"Главан → Сао Пауло?"};
+const SP     = {pt:"São Paulo",en:"São Paulo",uk:"Сан-Паулу",bg:"Сао Пауло"};
+const BESS   = {pt:"Bessarábia",en:"Bessarabia",uk:"Бессарабія",bg:"Бесарабия"};
+const B = { // badges
+  proven:{pt:"comprovado",en:"proven",uk:"доведено",bg:"доказано"},
+  probable:{pt:"provável",en:"probable",uk:"ймовірно",bg:"вероятно"},
+  patr:{pt:"patronímico",en:"patronymic",uk:"по батькові",bg:"бащино име"},
+  half:{pt:"meia-irmã",en:"half-sister",uk:"єдинокровна сестра",bg:"полусестра"},
+  son:{pt:"filho",en:"son",uk:"син",bg:"син"},
+  dau:{pt:"filha de Matrona",en:"Matrona's daughter",uk:"донька Матрони",bg:"дъщеря на Матрона"}
+};
+const born = y => ({pt:`n. ${y}`,en:`b. ${y}`,uk:`нар. ${y}`,bg:`род. ${y}`});
+const bornc = y => ({pt:`n. ~${y}`,en:`b. ~${y}`,uk:`нар. бл. ${y}`,bg:`род. ок. ${y}`});
+const same = s => ({pt:s,en:s,uk:s,bg:s});
+const SRC = {
+  col:(y)=>({pt:`Livros paroquiais das colônias ${y}.`,en:`Colony parish registers ${y}.`,uk:`Метричні книги колоній ${y}.`,bg:`Метрични книги на колониите ${y}.`}),
+  m1909:{pt:"Casamento de 1909 (Odessa f.37 op.8 d.74).",en:"1909 marriage (Odesa f.37 op.8 d.74).",uk:"Запис про шлюб 1909 р. (ДАОО ф.37 оп.8 спр.74).",bg:"Акт за брак от 1909 г. (Одески архив ф.37 оп.8 д.74)."},
+  ship:{pt:"Lista de passageiros do Atlanta, 1926.",en:"Passenger list of the Atlanta, 1926.",uk:"Список пасажирів «Atlanta», 1926.",bg:"Списък на пътниците на „Atlanta“, 1926."},
+  conf:{pt:"Róis de confissão de Glavan de 1911 e 1916 (o de 1916 certificado pelo decano do 4º distrito de Akkerman); fotos de um morador de Glavan, dez 2026.",en:"Glavan confession lists of 1911 and 1916 (the 1916 one certified by the dean of the 4th district of Akkerman); photos from a Glavan villager, Dec 2026.",uk:"Сповідні відомості Главані 1911 і 1916 рр. (відомість 1916 р. засвідчена благочинним 4-го округу Акерманського повіту); фото від мешканця Главані, грудень 2026.",bg:"Изповедни ведомости на Главан от 1911 и 1916 г. (тази от 1916 г. е заверена от благочинния на 4-ти окръг на Акерманска околия); снимки от жител на Главан, декември 2026 г."},
+  b1861:{pt:"Livro de nascimentos de Glavan de 1861 (época moldava), outubro, f. 18, registro 24; foto de um morador de Glavan, dez 2026. Censo de Glavan de 1850, família 92 (ff. 395v–396). Livros das colônias de 1850 e 1853.",en:"Glavan birth register 1861 (Moldavian era), October, folio 18, entry 24; photo from a Glavan villager, Dec 2026. 1850 Glavan census, family 92 (ll. 395v–396). Colony registers 1850 and 1853.",uk:"Метрична книга Главані 1861 р. (молдавський період), жовтень, арк. 18, запис 24; фото від мешканця Главані, грудень 2026. Перепис Главані 1850 р., родина 92 (арк. 395 зв.–396). Метричні книги колоній 1850 і 1853 рр.",bg:"Метрична книга на Главан от 1861 г. (молдовски период), октомври, л. 18, акт 24; снимка от жител на Главан, декември 2026 г. Преброяване на Главан от 1850 г., семейство 92 (л. 395 об.–396). Метрични книги на колониите от 1850 и 1853 г."}
+};
+
+const TH_GL = {pt:"Glavan (Trácia) → Glavan (Bessarábia)",en:"Glavan (Thrace) → Glavan (Bessarabia)",uk:"Главан (Фракія) → Главань (Бессарабія)",bg:"Главан (Тракия) → Главан (Бесарабия)"};
+SRC.cens = {pt:"Censos de Glavan de 1835, 1850 e 1859 (Izmail, f. 624 op. 1); livros paroquiais das colônias, FamilySearch 1943763.",
+  en:"Glavan censuses of 1835, 1850 and 1859 (Izmail, f. 624 op. 1); colony parish registers, FamilySearch 1943763.",
+  uk:"Переписи Главані 1835, 1850 і 1859 рр. (Ізмаїл, ф. 624 оп. 1); метричні книги колоній, FamilySearch 1943763.",
+  bg:"Преброявания на Главан от 1835, 1850 и 1859 г. (Измаил, ф. 624 оп. 1); метрични книги на колониите, FamilySearch 1943763."};
+
+/* ---------- People ---------- */
+const P = {
+  nikolai0:{row:0,col:2,status:"ghost",badge:B.patr,dt:same("~1730–1750?"),
+    name:{pt:"Nikolai",en:"Nikolai",uk:"Микола",bg:"Никола"},
+    alt:{pt:"pai de Prodan",en:"Prodan's father",uk:"батько Продана",bg:"баща на Продан"},
+    notes:{pt:"<p>Conhecido apenas pelo patronímico de Prodan (<i>Nikolaev</i> = filho de Nikolai). Nenhum registro encontrado.</p>",
+      en:"<p>Known only from Prodan's patronymic (<i>Nikolaev</i> = son of Nikolai). No record found.</p>",
+      uk:"<p>Відомий лише з імені по батькові Продана (<i>Ніколаєв</i> = син Миколи). Записів не знайдено.</p>",
+      bg:"<p>Известен само от бащиното име на Продан (<i>Николаев</i> = син на Никола). Не е намерен запис.</p>"}},
+  yanko0:{row:0,col:4,status:"ghost",badge:B.patr,dt:same("~1760?"),
+    name:{pt:"Yanko (Yancho)",en:"Yanko (Yancho)",uk:"Янко (Янчо)",bg:"Янко (Янчо)"},
+    alt:{pt:"pai de Petko",en:"Petko's father",uk:"батько Петка",bg:"баща на Петко"},
+    notes:{pt:"<p>Deduzido do patronímico de Petko (<i>Yanchev</i>). Nos livros de 1830–1850 a linha de Petko também aparece com o sobrenome Yanchev/Yanchov.</p>",
+      en:"<p>Inferred from Petko's patronymic (<i>Yanchev</i>). In the 1830s–1850s registers Petko's line also appears under the surname Yanchev/Yanchov.</p>",
+      uk:"<p>Виведено з імені по батькові Петка (<i>Янчев</i>). У метричних книгах 1830–1850-х рр. лінія Петка трапляється також під прізвищем Янчев/Янчов.</p>",
+      bg:"<p>Изведен от бащиното име на Петко (<i>Янчев</i>). В метричните книги от 1830–1850-те години родът на Петко се среща и с фамилията Янчев/Янчов.</p>"}},
+  gocho0:{row:0,col:6,status:"ghost",badge:B.patr,dt:same("?"),
+    name:{pt:"Gocho",en:"Gocho",uk:"Гочо",bg:"Гочо"},
+    alt:{pt:"pai de Dobri",en:"Dobri's father",uk:"батько Добрі",bg:"баща на Добри"},
+    notes:{pt:"<p>Deduzido do patronímico de Dobri (<i>Gochov</i>, confirmado no censo de 1850). Nenhum registro encontrado.</p>",
+      en:"<p>Inferred from Dobri's patronymic (<i>Gochov</i>, confirmed by the 1850 census). No record found.</p>",
+      uk:"<p>Виведено з імені по батькові Добрі (<i>Гочов</i>, підтверджено переписом 1850 р.). Записів не знайдено.</p>",
+      bg:"<p>Изведен от бащиното име на Добри (<i>Гочов</i>, потвърдено от преброяването от 1850 г.). Не е намерен запис.</p>"}},
+
+  prodan:{row:1,col:2,status:"proven",pl:TH_GL,
+    badge:{pt:"ramo 1",en:"branch 1",uk:"гілка 1",bg:"род 1"},
+    name:{pt:"Prodan Nikolaev",en:"Prodan Nikolaev",uk:"Продан Ніколаєв",bg:"Продан Николаев"},
+    alt:{pt:"Продан Николаев",en:"Продан Николаев",uk:"Prodan Nikolaev",bg:"Prodan Nikolaev"},
+    dt:{pt:"~1756/1772 – 4 jan 1836",en:"~1756/1772 – 4 Jan 1836",uk:"~1756/1772 – 4 січня 1836",bg:"~1756/1772 – 4 януари 1836"},
+    notes:{pt:"<p>Fundador do ramo 1. Nasceu em Glavan, na Trácia (região de Haskovo, Bulgária), e chegou à Bessarábia com os fundadores da colônia em 1830. No censo de 1835 tem 63 anos e uma família de 10 pessoas.</p><p>Morreu em 4 jan 1836: o registro de óbito lhe dá 80 anos (n. ~1756), o censo de 1835 dá n. ~1772, e o censo de 1850 o lista como morto em 1835. Esposa: Zoya (Zoitsa) Ioannova.</p><p>Filhos conhecidos: Nyagul e um Dragan, pai de Mincho Draganov Cholak (n. ~1828), que vive com Nyagul de 1835 a 1859 e se casa com Todora Diordieva (filhos Nikolai 1851, Dimo 1854, Anna). Nos livros da igreja a família aparece como <i>Pasev</i>; como <i>Cholak/Cholakov</i> nos censos e em 1853 e 1857.</p>",
+      en:"<p>Founder of branch 1. Born in Glavan, Thrace (Haskovo region, Bulgaria), he came to Bessarabia with the colony's founders in 1830. In the 1835 census he is 63, with a family of 10.</p><p>Died 4 Jan 1836: the death record gives his age as 80 (b. ~1756), the 1835 census implies b. ~1772, and the 1850 census lists him as died 1835. Wife: Zoya (Zoitsa) Ioannova.</p><p>Known sons: Nyagul and a Dragan, father of Mincho Draganov Cholak (b. ~1828), who lives with Nyagul from 1835 to 1859 and marries Todora Diordieva (children Nikolai 1851, Dimo 1854, Anna). In the church books the family appears as <i>Pasev</i>; as <i>Cholak/Cholakov</i> in the censuses and in 1853 and 1857.</p>",
+      uk:"<p>Засновник гілки 1. Народився в Главані у Фракії (Хасківський край, Болгарія) і прибув до Бессарабії із засновниками колонії 1830 р. У переписі 1835 р. йому 63 роки, родина з 10 осіб.</p><p>Помер 4 січня 1836 р.: у записі про смерть вказано 80 років (нар. бл. 1756), за переписом 1835 р. — нар. бл. 1772, а перепис 1850 р. зазначає його як померлого 1835 р. Дружина: Зоя (Зоїца) Іоаннова.</p><p>Відомі сини: Нягул і Драган, батько Мінчо Драганова Чолака (нар. бл. 1828), який живе з Нягулом з 1835 по 1859 р. і одружується з Тодорою Діордієвою (діти Микола 1851, Димо 1854, Анна). У церковних книгах родина записана як <i>Пасеви</i>, у переписах і в 1853 та 1857 рр. — як <i>Чолак/Чолакови</i>.</p>",
+      bg:"<p>Основател на род 1. Роден в Главан, Тракия (Хасковско, България), пристига в Бесарабия с основателите на колонията през 1830 г. В преброяването от 1835 г. е на 63 години, със семейство от 10 души.</p><p>Умира на 4 януари 1836 г.: актът за смърт му дава 80 години (род. ок. 1756), преброяването от 1835 г. — род. ок. 1772, а преброяването от 1850 г. го отбелязва като починал през 1835 г. Съпруга: Зоя (Зоица) Иоанова.</p><p>Известни синове: Нягул и Драган, баща на Минчо Драганов Чолак (род. ок. 1828), който живее с Нягул от 1835 до 1859 г. и се жени за Тодора Диордиева (деца Никола 1851, Димо 1854, Анна). В църковните книги семейството е записано като <i>Пасеви</i>, а в преброяванията и през 1853 и 1857 г. — като <i>Чолак/Чолакови</i>.</p>"},
+    src:SRC.cens},
+  petko:{row:1,col:4,status:"proven",dt:bornc(1790),
+    pl:{pt:"Taraclia → Glavan (1834)",en:"Taraclia → Glavan (1834)",uk:"Тараклія → Главань (1834)",bg:"Тараклия → Главан (1834)"},
+    badge:{pt:"ramo 2",en:"branch 2",uk:"гілка 2",bg:"род 2"},
+    name:{pt:"Petko Yanchev «Cholak»",en:"Petko Yanchev \"Cholak\"",uk:"Петко Янчев «Чолак»",bg:"Петко Янчев „Чолак“"},
+    alt:{pt:"Петко Янчев Чолакогло",en:"Петко Янчев Чолакогло",uk:"Petko Yanchev Cholakoglu",bg:"Petko Yanchev Cholakoglu"},
+    notes:{pt:"<p>Ramo 2. Nos censos se chama <b>Cholakoglu</b> (Чолакогло). O censo de 1835 diz que veio <b>da colônia de Taraclia em 1834</b>, mas ele já aparece em Glavan num registro de 1832. Nos livros da igreja: \"Petko Yanchev, filho de Cholakov\" (1838), depois Yanchov.</p><p>Esposa: Mitra (Mihaila) Dimitrova. Filhos: <b>Ivan</b> (~1829), Nikolai (~1832, casado com Doyka Diordieva), Yancho († 1836), <b>Vasiliy</b> (n. 17 jan 1838; † 25 jun 1912 como Vasiliy Petrov Cholakoglu), Ilia (n. 10 jul 1840); filhas Milka, Paraskeva e as gêmeas Anna e Maria (15 anos em 1850).</p>",
+      en:"<p>Branch 2. In the censuses he is <b>Cholakoglu</b> (Чолакогло). The 1835 census says he came <b>from the colony of Taraclia in 1834</b>, though he already appears in Glavan in an 1832 record. In the church books: \"Petko Yanchev, son of Cholakov\" (1838), later Yanchov.</p><p>Wife: Mitra (Mihaila) Dimitrova. Children: <b>Ivan</b> (~1829), Nikolai (~1832, married Doyka Diordieva), Yancho (d. 1836), <b>Vasiliy</b> (b. 17 Jan 1838; d. 25 Jun 1912 as Vasiliy Petrov Cholakoglu), Ilia (b. 10 Jul 1840); daughters Milka, Paraskeva and the twins Anna and Maria (aged 15 in 1850).</p>",
+      uk:"<p>Гілка 2. У переписах — <b>Чолакогло</b>. Перепис 1835 р. зазначає, що він прибув <b>з колонії Тараклія 1834 р.</b>, хоча вже трапляється в Главані в записі 1832 р. У церковних книгах: «Петко Янчев, син Чолакова» (1838), пізніше Янчов.</p><p>Дружина: Митра (Михаїла) Димитрова. Діти: <b>Іван</b> (бл. 1829), Микола (бл. 1832, дружина Дойка Діордієва), Янчо (пом. 1836), <b>Василь</b> (нар. 17 січня 1838; пом. 25 червня 1912 як Василь Петров Чолакоглу), Ілля (нар. 10 липня 1840); доньки Мілка, Параскева і близнючки Анна та Марія (15 років у 1850 р.).</p>",
+      bg:"<p>Род 2. В преброяванията е <b>Чолакогло</b>. Преброяването от 1835 г. отбелязва, че е дошъл <b>от колонията Тараклия през 1834 г.</b>, макар че вече се среща в Главан в запис от 1832 г. В църковните книги: „Петко Янчев, син на Чолаков“ (1838), по-късно Янчов.</p><p>Съпруга: Митра (Михаила) Димитрова. Деца: <b>Иван</b> (ок. 1829), Никола (ок. 1832, женен за Дойка Диордиева), Янчо (поч. 1836), <b>Васил</b> (род. 17 януари 1838; поч. 25 юни 1912 като Васил Петров Чолакоглу), Илия (род. 10 юли 1840); дъщери Милка, Параскева и близначките Анна и Мария (на 15 г. през 1850).</p>"},
+    src:SRC.cens},
+  dobri:{row:1,col:6,status:"proven",pl:GLAVAN,src:SRC.cens,
+    badge:{pt:"ramo 3",en:"branch 3",uk:"гілка 3",bg:"род 3"},
+    name:{pt:"Dobri Gochov Cholakov",en:"Dobri Gochov Cholakov",uk:"Добрі Гочов Чолаков",bg:"Добри Гочов Чолаков"},
+    alt:{pt:"Добри Гочов Чолаков / Чулаков",en:"Добри Гочов Чолаков / Чулаков",uk:"Dobri Gochov Cholakov / Chulakov",bg:"Dobri Gochov Cholakov / Chulakov"},
+    dt:{pt:"n. ~1809 · em Glavan desde 1845",en:"b. ~1809 · in Glavan from 1845",uk:"нар. бл. 1809 · у Главані з 1845",bg:"род. ок. 1809 · в Главан от 1845"},
+    notes:{pt:"<p>Ramo 3. Veio de outra colônia em 1845 (o nome está ilegível na margem do censo de 1850). Viúvo em 1850, com 41 anos. Escrito <i>Чулаков</i> (Chulakov) em 1850 e <i>Чолаков</i> (Cholakov) em 1859.</p><p>Filhos: Dimitriy (~1834), Filip (1837), Panteleimon (1841) e Irina (~1833), que se casou em 5 nov 1850 com Stoyan Dobrev Tutov.</p><p>Outro Cholak de Glavan, sem ligação conhecida: Stoyan Raykov Cholakov (filho Nikita, n. 13 set 1853).</p>",
+      en:"<p>Branch 3. Came from another colony in 1845 (the name is illegible in the margin of the 1850 census). A widower in 1850, aged 41. Written <i>Чулаков</i> (Chulakov) in 1850 and <i>Чолаков</i> (Cholakov) in 1859.</p><p>Children: Dimitriy (~1834), Filip (1837), Panteleimon (1841) and Irina (~1833), who married Stoyan Dobrev Tutov on 5 Nov 1850.</p><p>Another Glavan Cholak with no known link: Stoyan Raykov Cholakov (son Nikita, b. 13 Sep 1853).</p>",
+      uk:"<p>Гілка 3. Прибув з іншої колонії 1845 р. (назва нерозбірлива на полі перепису 1850 р.). У 1850 р. вдівець, 41 рік. Записаний як <i>Чулаков</i> у 1850 р. і <i>Чолаков</i> у 1859 р.</p><p>Діти: Димитрій (бл. 1834), Пилип (1837), Пантелеймон (1841) та Ірина (бл. 1833), яка 5 листопада 1850 р. вийшла заміж за Стояна Добрева Тутова.</p><p>Ще один Чолак з Главані без відомого зв'язку: Стоян Райков Чолаков (син Микита, нар. 13 вересня 1853).</p>",
+      bg:"<p>Род 3. Идва от друга колония през 1845 г. (името е нечетливо в полето на преброяването от 1850 г.). Вдовец през 1850 г., на 41 години. Записан като <i>Чулаков</i> през 1850 г. и <i>Чолаков</i> през 1859 г.</p><p>Деца: Димитър (ок. 1834), Филип (1837), Пантелеймон (1841) и Ирина (ок. 1833), омъжена на 5 ноември 1850 г. за Стоян Добрев Тутов.</p><p>Друг Чолак от Главан без известна връзка: Стоян Райков Чолаков (син Никита, род. 13 септември 1853).</p>"}},
+
+  zoya:{row:1,col:3,status:"proven",pl:TH_GL,src:{pt:"Censo de 1835; livro paroquial de 1836 (Colônias, dossiê 44).",en:"1835 census; 1836 parish register (Colonies, file 44).",uk:"Перепис 1835 р.; метрична книга 1836 р. (Колонії, справа 44).",bg:"Преброяване от 1835 г.; метрична книга от 1836 г. (Колонии, дело 44)."},
+    badge:{pt:"esposa",en:"wife",uk:"дружина",bg:"съпруга"},
+    name:{pt:"Zoya (Zoitsa) Ioannova",en:"Zoya (Zoitsa) Ioannova",uk:"Зоя (Зоїца) Іоаннова",bg:"Зоя (Зоица) Иоанова"},
+    alt:{pt:"esposa de Prodan",en:"Prodan's wife",uk:"дружина Продана",bg:"съпруга на Продан"},
+    dt:{pt:"~1766/1774 – 17 abr 1836",en:"~1766/1774 – 17 Apr 1836",uk:"~1766/1774 – 17 квітня 1836",bg:"~1766/1774 – 17 април 1836"},
+    notes:{pt:"<p>Esposa de Prodan Nikolaev. No censo de 1835 tem 61 anos (n. ~1774). Morreu de febre em 17 abr 1836, com 70 anos segundo o registro de óbito.</p><p>Provavelmente é a mãe de Nyagul, mas nenhum registro diz isso.</p>",
+      en:"<p>Wife of Prodan Nikolaev. In the 1835 census she is 61 (b. ~1774). Died of fever on 17 Apr 1836, aged 70 according to the death record.</p><p>Probably Nyagul's mother, but no record says so.</p>",
+      uk:"<p>Дружина Продана Ніколаєва. У переписі 1835 р. їй 61 рік (нар. бл. 1774). Померла від гарячки 17 квітня 1836 р., за записом про смерть — у 70 років.</p><p>Імовірно, мати Нягула, але жоден запис цього не підтверджує.</p>",
+      bg:"<p>Съпруга на Продан Николаев. В преброяването от 1835 г. е на 61 години (род. ок. 1774). Умира от треска на 17 април 1836 г., на 70 години според акта за смърт.</p><p>Вероятно майка на Нягул, но никой запис не го потвърждава.</p>"}},
+  mitra:{row:1,col:5,status:"proven",dt:bornc(1805),src:SRC.cens,
+    pl:{pt:"Taraclia → Glavan",en:"Taraclia → Glavan",uk:"Тараклія → Главань",bg:"Тараклия → Главан"},
+    badge:{pt:"esposa",en:"wife",uk:"дружина",bg:"съпруга"},
+    name:{pt:"Mitra (Mihaila) Dimitrova",en:"Mitra (Mihaila) Dimitrova",uk:"Митра (Михаїла) Димитрова",bg:"Митра (Михаила) Димитрова"},
+    alt:{pt:"esposa de Petko",en:"Petko's wife",uk:"дружина Петка",bg:"съпруга на Петко"},
+    notes:{pt:"<p>Esposa de Petko Yanchev. Idades nos censos: 30 (1835), 45 (1850), 54 (1859). Nos livros da igreja de 1838 e 1840 aparece como Mihaila Dimitrova.</p>",
+      en:"<p>Wife of Petko Yanchev. Ages in the censuses: 30 (1835), 45 (1850), 54 (1859). In the 1838 and 1840 church books she appears as Mihaila Dimitrova.</p>",
+      uk:"<p>Дружина Петка Янчева. Вік за переписами: 30 (1835), 45 (1850), 54 (1859). У церковних книгах 1838 і 1840 рр. записана як Михаїла Димитрова.</p>",
+      bg:"<p>Съпруга на Петко Янчев. Възраст в преброяванията: 30 (1835), 45 (1850), 54 (1859). В църковните книги от 1838 и 1840 г. е записана като Михаила Димитрова.</p>"}},
+  docho0:{row:1,col:7,status:"ghost",badge:B.patr,dt:same("~1800?"),
+    name:{pt:"Doycho (Docho) Cholakov",en:"Doycho (Docho) Cholakov",uk:"Дойчо (Дочо) Чолаков",bg:"Дойчо (Дочо) Чолаков"},
+    alt:{pt:"pai de Yanko e Mito · bisavô de Afanasiy?",en:"father of Yanko and Mito · Afanasiy's great-grandfather?",uk:"батько Янка і Міто · прадід Афанасія?",bg:"баща на Янко и Мито · прадядо на Атанас?"},
+    pl:{pt:"Staryi Troyan?",en:"Staryi Troyan?",uk:"Старий Троян?",bg:"Стари Троян?"},
+    notes:{pt:"<p>Deduzido do patronímico de Yanko e Mito (<i>Dochov/Doychev</i>). Não pode ser Dobri Gochov: no censo de 1850 os filhos de Dobri tinham de 9 a 16 anos, e Yanko e Mito já tinham filhos em 1846–1853. É outra família Cholakov.</p><p>Se Yanko (Ioann) Doychev é o pai de Ivan Ivanov, como indicam o batismo de 1861 e o censo de 1850, Doycho é o <b>bisavô de Afanasiy</b>. Yanko veio da colônia búlgara de <b>Staryi Troyan</b> em 1847: os livros e o censo de 1835 dessa colônia devem mostrar a família de Doycho.</p>",
+      en:"<p>Inferred from the patronymic of Yanko and Mito (<i>Dochov/Doychev</i>). He cannot be Dobri Gochov: in the 1850 census Dobri's sons were 9 to 16, while Yanko and Mito already had children in 1846–1853. This is another Cholakov family.</p><p>If Yanko (Ioann) Doychev is Ivan Ivanov's father, as the 1861 baptism and the 1850 census indicate, Doycho is <b>Afanasiy's great-grandfather</b>. Yanko came from the Bulgarian colony of <b>Staryi Troyan</b> in 1847: that colony's registers and 1835 census should show Doycho's family.</p>",
+      uk:"<p>Виведено з імені по батькові Янка і Міто (<i>Дочов/Дойчев</i>). Це не може бути Добрі Гочов: за переписом 1850 р. синам Добрі було від 9 до 16 років, а Янко і Міто мали дітей уже в 1846–1853 рр. Це інша родина Чолакових.</p><p>Якщо Янко (Іоанн) Дойчев — батько Івана Іванова, як свідчать хрещення 1861 р. і перепис 1850 р., то Дойчо — <b>прадід Афанасія</b>. Янко прибув з болгарської колонії <b>Старий Троян</b> 1847 р.: метричні книги і перепис 1835 р. цієї колонії мають показати родину Дойчо.</p>",
+      bg:"<p>Изведен от бащиното име на Янко и Мито (<i>Дочов/Дойчев</i>). Не може да е Добри Гочов: в преброяването от 1850 г. синовете на Добри са на 9 до 16 години, а Янко и Мито вече имат деца през 1846–1853 г. Това е друго семейство Чолакови.</p><p>Ако Янко (Йоан) Дойчев е бащата на Иван Иванов, както показват кръщението от 1861 г. и преброяването от 1850 г., Дойчо е <b>прадядо на Атанас</b>. Янко идва от българската колония <b>Стари Троян</b> през 1847 г.: метричните книги и преброяването от 1835 г. на тази колония трябва да покажат семейството на Дойчо.</p>"}},
+  dobrisons:{row:2,col:6,status:"proven",pl:GLAVAN,src:SRC.cens,
+    badge:{pt:"(c) descartados",en:"(c) ruled out",uk:"(c) відкинуто",bg:"(c) отхвърлени"},
+    name:{pt:"Dimitriy, Filip e Panteleimon Dobrev Cholakov",en:"Dimitriy, Filip and Panteleimon Dobrev Cholakov",uk:"Димитрій, Пилип і Пантелеймон Добреві Чолакови",bg:"Димитър, Филип и Пантелеймон Добреви Чолакови"},
+    alt:{pt:"filhos de Dobri",en:"Dobri's sons",uk:"сини Добрі",bg:"синове на Добри"},
+    dt:{pt:"n. ~1834, 1837, 1841",en:"b. ~1834, 1837, 1841",uk:"нар. бл. 1834, 1837, 1841",bg:"род. ок. 1834, 1837, 1841"},
+    notes:{pt:"<p>Filhos de Dobri Gochov nos censos de 1850 e 1859. Dimitriy já aparece com 1 ano no censo de 1835 (noutra colônia) e teria saído do registro em 1856 (leitura incerta).</p><p><b>Hipótese (c), descartada em 6 dez 2026:</b> o pai de Afanasiy era Ivan <i>Ivanov</i>, filho de um Ivan, e nenhum filho de Dobri se chama Ivan.</p>",
+      en:"<p>Sons of Dobri Gochov in the 1850 and 1859 censuses. Dimitriy already appears aged 1 in the 1835 census (in another colony) and seems to have left the register in 1856 (uncertain reading).</p><p><b>Hypothesis (c), ruled out on 6 Dec 2026:</b> Afanasiy's father was Ivan <i>Ivanov</i>, son of an Ivan, and none of Dobri's sons is called Ivan.</p>",
+      uk:"<p>Сини Добрі Гочова за переписами 1850 і 1859 рр. Димитрій трапляється у віці 1 року вже в переписі 1835 р. (в іншій колонії) і, схоже, вибув з реєстру 1856 р. (читання непевне).</p><p><b>Гіпотезу (c) відкинуто 6 грудня 2026 р.:</b> батьком Афанасія був Іван <i>Іванов</i>, син Івана, а жоден із синів Добрі не має імені Іван.</p>",
+      bg:"<p>Синове на Добри Гочов в преброяванията от 1850 и 1859 г. Димитър се среща на 1 година още в преброяването от 1835 г. (в друга колония) и изглежда е напуснал регистъра през 1856 г. (несигурно четене).</p><p><b>Хипотеза (c), отхвърлена на 6 декември 2026 г.:</b> бащата на Атанас е Иван <i>Иванов</i>, син на Иван, а никой от синовете на Добри не се казва Иван.</p>"}},
+  moraksr:{row:2,col:1,status:"proven",pl:GLAVAN,dt:bornc(1804),src:SRC.cens,
+    badge:{pt:"família Morak",en:"Morak family",uk:"родина Морак",bg:"семейство Морак"},
+    name:{pt:"Georgi Draganov Morak",en:"Georgi Draganov Morak",uk:"Георгій Драганов Морак",bg:"Георги Драганов Морак"},
+    alt:{pt:"Георги Драганов Морак",en:"Георги Драганов Морак",uk:"Georgi Draganov Morak",bg:"Georgi Draganov Morak"},
+    notes:{pt:"<p>Vizinho dos Cholak em Glavan nos censos de 1835, 1850 e 1859. Em 1835 o nome foi lido \"Морала\" (Morala; Pelivan: \"Морила\", Morila), mas o censo de 1850 escreve claramente <b>Морака / Мораки</b> (Moraka / Moraki).</p><p>Em 1850 (família 19): 46 anos; esposa Irina Dokova (40); filhas Matrona (9, n. ~1841), Todora (5), Dyna (3); filhos Lambo († 1835) e <b>Georgi (n. 1849)</b>.</p><p>Possível antepassado de Matrona Morakova, a segunda esposa de Afanasiy (não comprovado).</p>",
+      en:"<p>Neighbour of the Cholaks in Glavan in the 1835, 1850 and 1859 censuses. In 1835 the name was read \"Морала\" (Morala; Pelivan: \"Морила\", Morila), but the 1850 census clearly writes <b>Морака / Мораки</b> (Moraka / Moraki).</p><p>In 1850 (family 19): aged 46; wife Irina Dokova (40); daughters Matrona (9, b. ~1841), Todora (5), Dyna (3); sons Lambo (d. 1835) and <b>Georgi (b. 1849)</b>.</p><p>Possible ancestor of Matrona Morakova, Afanasiy's second wife (not proven).</p>",
+      uk:"<p>Сусід Чолаків у Главані за переписами 1835, 1850 і 1859 рр. У 1835 р. прізвище прочитано як «Морала» (Пеливан: «Морила»), але перепис 1850 р. чітко пише <b>Морака / Мораки</b> (Moraka / Moraki).</p><p>У 1850 р. (родина 19): 46 років; дружина Ірина Докова (40); доньки Матрона (9, нар. бл. 1841), Тодора (5), Дина (3); сини Ламбо (пом. 1835) і <b>Георгій (нар. 1849)</b>.</p><p>Можливий предок Матрони Моракової, другої дружини Афанасія (не доведено).</p>",
+      bg:"<p>Съсед на Чолакови в Главан в преброяванията от 1835, 1850 и 1859 г. През 1835 г. името е прочетено „Морала“ (Пеливан: „Морила“), но преброяването от 1850 г. ясно пише <b>Морака / Мораки</b> (Moraka / Moraki).</p><p>През 1850 г. (семейство 19): на 46 години; съпруга Ирина Докова (40); дъщери Матрона (9, род. ок. 1841), Тодора (5), Дина (3); синове Ламбо (поч. 1835) и <b>Георги (род. 1849)</b>.</p><p>Възможен прародител на Матрона Моракова, втората съпруга на Атанас (не е доказано).</p>"}},
+  morakjr:{row:3,col:1,status:"proven",pl:GLAVAN,dt:born(1849),src:SRC.cens,
+    badge:{pt:"família Morak",en:"Morak family",uk:"родина Морак",bg:"семейство Морак"},
+    name:{pt:"Georgi Georgiev Morak",en:"Georgi Georgiev Morak",uk:"Георгій Георгієв Морак",bg:"Георги Георгиев Морак"},
+    alt:{pt:"filho de Georgi Draganov",en:"son of Georgi Draganov",uk:"син Георгія Драганова",bg:"син на Георги Драганов"},
+    notes:{pt:"<p>Filho de Georgi Draganov Morak, com 1 ano no censo de 1850. O patronímico <i>Georgiev</i> é deduzido do nome do pai.</p><p><b>Hipótese:</b> avô de Matrona Morakova (n. 1892). O pai dela se chamava Vasile (Vasiliy) Morakov (registro brasileiro de 1945); se Vasiliy era filho de Georgi, a ligação se fecha.</p>",
+      en:"<p>Son of Georgi Draganov Morak, aged 1 in the 1850 census. The patronymic <i>Georgiev</i> is inferred from his father's name.</p><p><b>Hypothesis:</b> grandfather of Matrona Morakova (b. 1892). Her father was Vasile (Vasiliy) Morakov (Brazilian registration, 1945); if Vasiliy was Georgi's son, the link is made.</p>",
+      uk:"<p>Син Георгія Драганова Морака, 1 рік за переписом 1850 р. Ім'я по батькові <i>Георгієв</i> виведене з імені батька.</p><p><b>Гіпотеза:</b> дід Матрони Моракової (нар. 1892). Її батька звали Василь Мораков («Vasile Moracov», бразильська реєстрація 1945 р.); якщо Василь був сином Георгія, зв'язок підтвердиться.</p>",
+      bg:"<p>Син на Георги Драганов Морак, на 1 година в преброяването от 1850 г. Бащиното име <i>Георгиев</i> е изведено от името на баща му.</p><p><b>Хипотеза:</b> дядо на Матрона Моракова (род. 1892). Баща ѝ се е казвал Васил Мораков („Vasile Moracov“, бразилска регистрация от 1945 г.); ако Васил е син на Георги, връзката се затваря.</p>"}},
+
+  nyagul:{row:2,col:2,status:"proven",pl:TH_GL,badge:B.proven,dt:bornc(1814),src:SRC.cens,
+    name:{pt:"Nyagul Prodanov «Cholakov»",en:"Nyagul Prodanov \"Cholakov\"",uk:"Нягул Проданов «Чолаков»",bg:"Нягул Проданов „Чолаков“"},
+    alt:{pt:"Нягул Проданов · ∞ 1832 Dragana Koeva",en:"Нягул Проданов · ∞ 1832 Dragana Koeva",uk:"∞ 1832 Драгана Коєва",bg:"∞ 1832 Драгана Коева"},
+    notes:{pt:"<p>Casou em 1 mai 1832 com Dragana Koeva. Chamado <i>Pasev</i> nos livros da igreja, mas <b>Cholak/Cholakov</b> nos censos e em 1853 e 1857 (comprovado).</p><p>Censos: 21 anos em 1835; família de 18 pessoas em 1850 e de 26 em 1859, incluindo o sobrinho Mincho Draganov Cholak. Filhos: Irina (~1834), Anna (~1839), Elena, Georgi (1841), <b>Ivan</b> (n. 6 fev 1847), Panteleimon (n. 1 ago 1851). Neto: Stefan Panteleev Cholak, casado em 1909.</p><p>Se a hipótese (a) estiver certa, Marko Georgiev Cholak, padrinho do casamento de Afanasiy em 1909, seria filho de Georgi Nyagulov e primo de Afanasiy.</p>",
+      en:"<p>Married Dragana Koeva on 1 May 1832. Called <i>Pasev</i> in the church books, but <b>Cholak/Cholakov</b> in the censuses and in 1853 and 1857 (proven).</p><p>Censuses: aged 21 in 1835; a family of 18 in 1850 and 26 in 1859, including his nephew Mincho Draganov Cholak. Children: Irina (~1834), Anna (~1839), Elena, Georgi (1841), <b>Ivan</b> (b. 6 Feb 1847), Panteleimon (b. 1 Aug 1851). Grandson: Stefan Panteleev Cholak, married 1909.</p><p>If hypothesis (a) is right, Marko Georgiev Cholak, a witness at Afanasiy's 1909 wedding, would be a son of Georgi Nyagulov and Afanasiy's first cousin.</p>",
+      uk:"<p>Одружився з Драганою Коєвою 1 травня 1832 р. У церковних книгах — <i>Пасев</i>, але в переписах і в 1853 та 1857 рр. — <b>Чолак/Чолаков</b> (доведено).</p><p>Переписи: 21 рік у 1835 р.; родина з 18 осіб у 1850 р. і з 26 у 1859 р., разом з племінником Мінчо Драгановим Чолаком. Діти: Ірина (бл. 1834), Анна (бл. 1839), Олена, Георгій (1841), <b>Іван</b> (нар. 6 лютого 1847), Пантелеймон (нар. 1 серпня 1851). Онук: Стефан Пантелеєв Чолак, одружений 1909 р.</p><p>Якщо гіпотеза (a) правильна, Марко Георгієв Чолак, поручитель на весіллі Афанасія 1909 р., був би сином Георгія Нягулова і двоюрідним братом Афанасія.</p>",
+      bg:"<p>Женен за Драгана Коева на 1 май 1832 г. В църковните книги е <i>Пасев</i>, но в преброяванията и през 1853 и 1857 г. — <b>Чолак/Чолаков</b> (доказано).</p><p>Преброявания: на 21 години през 1835 г.; семейство от 18 души през 1850 г. и от 26 през 1859 г., заедно с племенника Минчо Драганов Чолак. Деца: Ирина (ок. 1834), Анна (ок. 1839), Елена, Георги (1841), <b>Иван</b> (род. 6 февруари 1847), Пантелеймон (род. 1 август 1851). Внук: Стефан Пантелеев Чолак, женен 1909 г.</p><p>Ако хипотеза (a) е вярна, Марко Георгиев Чолак, поръчител на сватбата на Атанас през 1909 г., би бил син на Георги Нягулов и братовчед на Атанас.</p>"}},
+  ivanpetkov:{row:2,col:3,status:"proven",pl:GLAVAN,badge:{pt:"(b) pouco provável",en:"(b) unlikely",uk:"(b) малоймовірно",bg:"(b) малко вероятно"},dt:bornc(1829),src:SRC.cens,
+    name:{pt:"Ivan Petkov Cholakov",en:"Ivan Petkov Cholakov",uk:"Іван Петков Чолаков",bg:"Иван Петков Чолаков"},
+    alt:{pt:"Иван Петков Чолаков",en:"Иван Петков Чолаков",uk:"Ivan Petkov Cholakov",bg:"Ivan Petkov Cholakov"},
+    notes:{pt:"<p>Casou em 1850 com Zhelya Dimitrieva, que morreu de parto em nov 1853. Filhos: Nikolai (1851) e Petr (n. 5 nov 1853). No censo de 1859 está <b>viúvo</b>, com 30 anos, e só com o filho Nikolai (8).</p><p><b>Atualização (dez 2026): agora pouco provável.</b> O batismo de 19 out 1861 e o censo de 1850 indicam como pai de Ivan Ivanov <b>Yanko (Ioann) Doychev Cholakov</b>. Ivan Petkov continua sendo o provável pai de <b>Nikolai Ivanov</b> (67 anos em 1916, n. ~1849), que não pode ser filho de Yanko. Talvez outros \"Ivanov Cholak\" dos róis também sejam filhos dele.</p><p><b>Hipótese (b), como estava em 6 dez 2026:</b> Os róis de confissão de 1911 e 1916 provam que o pai de Afanasiy era <b>Ivan Ivanov</b> (n. ~1862), filho de um Ivan, com prováveis irmãos Feodor (~1860), Mikhail (~1861), Petr (~1863), Georgiy (~1869) e talvez Nikolai (~1849). Ivan Petkov é o único Cholak de Glavan chamado Ivan com a idade certa. O <b>Nikolai Ivanov de 67 anos em 1916</b> (n. ~1849) combina com o filho Nikolai (n. 1851), e um segundo casamento depois de 1859 daria os filhos dos anos 1860.</p><p>A verificar: em 1909–1912 este ramo ainda se escrevia <i>Cholakoglu</i>, e o Petr de 1853 precisaria ter morrido criança (o Petr Ivanov dos róis nasceu ~1863). Prova: os batismos de 1860–1869 com \"filho de Ivan Petkov/Petrov Cholak\".</p><p>A ideia antiga de que o próprio Ivan Petkov era o pai de Afanasiy foi descartada: ele é velho demais.</p>",
+      en:"<p>Married Zhelya Dimitrieva in 1850; she died in childbirth in Nov 1853. Children: Nikolai (1851) and Petr (b. 5 Nov 1853). In the 1859 census he is a <b>widower</b>, aged 30, with only his son Nikolai (8).</p><p><b>Update (Dec 2026): now unlikely.</b> The 19 Oct 1861 baptism and the 1850 census point to <b>Yanko (Ioann) Doychev Cholakov</b> as Ivan Ivanov's father. Ivan Petkov is still the probable father of <b>Nikolai Ivanov</b> (67 in 1916, b. ~1849), who cannot be Yanko's son. Some other \"Ivanov Cholak\" men in the lists may be his sons too.</p><p><b>Hypothesis (b), as it stood on 6 Dec 2026:</b> The 1911 and 1916 confession lists prove that Afanasiy's father was <b>Ivan Ivanov</b> (b. ~1862), son of an Ivan, with probable brothers Feodor (~1860), Mikhail (~1861), Petr (~1863), Georgiy (~1869) and perhaps Nikolai (~1849). Ivan Petkov is the only Glavan Cholak named Ivan of the right age. <b>Nikolai Ivanov, 67 in 1916</b> (b. ~1849), matches his son Nikolai (b. 1851), and a second marriage after 1859 would give the sons of the 1860s.</p><p>To check: in 1909–1912 this branch was still written <i>Cholakoglu</i>, and the Petr of 1853 would have to have died young (the Petr Ivanov of the lists was born ~1863). Proof: the 1860–1869 baptisms naming \"son of Ivan Petkov/Petrov Cholak\".</p><p>The earlier idea that Ivan Petkov himself was Afanasiy's father was dropped: he is too old.</p>",
+      uk:"<p>Одружився 1850 р. з Желею Димитрієвою, яка померла під час пологів у листопаді 1853 р. Діти: Микола (1851) і Петро (нар. 5 листопада 1853). У переписі 1859 р. він <b>вдівець</b>, 30 років, лише із сином Миколою (8).</p><p><b>Оновлення (грудень 2026): тепер малоймовірно.</b> Хрещення 19 жовтня 1861 р. і перепис 1850 р. вказують, що батьком Івана Іванова був <b>Янко (Іоанн) Дойчев Чолаков</b>. Іван Петков лишається ймовірним батьком <b>Миколи Іванова</b> (67 років у 1916 р., нар. бл. 1849), який не може бути сином Янка. Можливо, й інші «Іванови Чолаки» з відомостей — його сини.</p><p><b>Гіпотеза (b), як вона стояла 6 грудня 2026 р.:</b> Сповідні відомості 1911 і 1916 рр. доводять, що батьком Афанасія був <b>Іван Іванов</b> (нар. бл. 1862), син Івана, з імовірними братами Федором (бл. 1860), Михайлом (бл. 1861), Петром (бл. 1863), Георгієм (бл. 1869) і, можливо, Миколою (бл. 1849). Іван Петков — єдиний Чолак з Главані на ім'я Іван відповідного віку. <b>Микола Іванов, 67 років у 1916 р.</b> (нар. бл. 1849), збігається з його сином Миколою (нар. 1851), а другий шлюб після 1859 р. дав би синів 1860-х рр.</p><p>Перевірити: у 1909–1912 рр. ця гілка ще писалася <i>Чолакогло</i>, а Петро 1853 р. мав би померти малим (Петро Іванов з відомостей народився бл. 1863). Доказ: записи про хрещення 1860–1869 рр. «сина Івана Петкова/Петрова Чолака».</p><p>Давнє припущення, що сам Іван Петков був батьком Афанасія, відкинуто: він надто старий.</p>",
+      bg:"<p>Женен през 1850 г. за Желя Димитриева, която умира при раждане през ноември 1853 г. Деца: Никола (1851) и Петър (род. 5 ноември 1853). В преброяването от 1859 г. е <b>вдовец</b>, на 30 години, само със сина си Никола (8).</p><p><b>Актуализация (декември 2026): вече малко вероятно.</b> Кръщението от 19 октомври 1861 г. и преброяването от 1850 г. сочат за баща на Иван Иванов <b>Янко (Йоан) Дойчев Чолаков</b>. Иван Петков остава вероятният баща на <b>Никола Иванов</b> (на 67 г. през 1916 г., род. ок. 1849), който не може да е син на Янко. Може би и други „Иванови Чолакови“ от ведомостите са негови синове.</p><p><b>Хипотеза (b), както беше на 6 декември 2026 г.:</b> Изповедните ведомости от 1911 и 1916 г. доказват, че бащата на Атанас е <b>Иван Иванов</b> (род. ок. 1862), син на Иван, с вероятни братя Тодор (Феодор, ок. 1860), Михаил (ок. 1861), Петър (ок. 1863), Георги (ок. 1869) и може би Никола (ок. 1849). Иван Петков е единственият Чолак от Главан на име Иван на подходяща възраст. <b>Никола Иванов, на 67 г. през 1916 г.</b> (род. ок. 1849), съвпада със сина му Никола (род. 1851), а втори брак след 1859 г. би дал синовете от 1860-те.</p><p>За проверка: през 1909–1912 г. този род още се пише <i>Чолакогло</i>, а Петър от 1853 г. би трябвало да е починал малък (Петър Иванов от ведомостите е роден ок. 1863). Доказателство: актовете за кръщение от 1860–1869 г. „син на Иван Петков/Петров Чолак“.</p><p>По-старата идея, че самият Иван Петков е бащата на Атанас, е отхвърлена: той е твърде възрастен.</p>"}},
+  mito:{row:2,col:7,status:"proven",pl:GLAVAN,src:SRC.col("1847–1851"),
+    badge:{pt:"irmão de Yanko",en:"Yanko's brother",uk:"брат Янка",bg:"брат на Янко"},
+    name:{pt:"Mito (Dimitriy) Dochov Cholakov",en:"Mito (Dimitriy) Dochov Cholakov",uk:"Міто (Димитрій) Дочов Чолаков",bg:"Мито (Димитър) Дочов Чолаков"},
+    alt:{pt:"Мито Дочов Чолаков · ∞ Minka Atanasova",en:"Мито Дочов Чолаков · ∞ Minka Atanasova",uk:"∞ Мінка Атанасова",bg:"∞ Минка Атанасова"},
+    dt:{pt:"filhos de 1847–1850",en:"children 1847–1850",uk:"діти 1847–1850",bg:"деца 1847–1850"},
+    notes:{pt:"<p>Irmão de Yanko Doychev, filho de um Docho/Doycho (não de Dobri Gochov: veja Doycho). Casado com Minka Atanasova; filhos Stefan (1847–1850) e Efim (1850–1851).</p><p>Nos livros da igreja de 1847–1850, ele e Yanko eram os únicos chamados Cholakov. Se Yanko é o avô de Afanasiy, Mito é tio-avô dele.</p>",
+      en:"<p>Brother of Yanko Doychev, son of a Docho/Doycho (not of Dobri Gochov: see Doycho). Married to Minka Atanasova; children Stefan (1847–1850) and Efim (1850–1851).</p><p>In the 1847–1850 church books he and Yanko were the only ones called Cholakov. If Yanko is Afanasiy's grandfather, Mito is his great-uncle.</p>",
+      uk:"<p>Брат Янка Дойчева, син Дочо/Дойчо (не Добрі Гочова: див. Дойчо). Дружина Мінка Атанасова; діти Стефан (1847–1850) і Юхим (1850–1851).</p><p>У церковних книгах 1847–1850 рр. лише він і Янко записані як Чолакови. Якщо Янко — дід Афанасія, то Міто — його двоюрідний дід.</p>",
+      bg:"<p>Брат на Янко Дойчев, син на Дочо/Дойчо (не на Добри Гочов: вижте Дойчо). Женен за Минка Атанасова; деца Стефан (1847–1850) и Ефим (1850–1851).</p><p>В църковните книги от 1847–1850 г. само той и Янко са записани като Чолакови. Ако Янко е дядото на Атанас, Мито е негов прачичо.</p>"}},
+  yanko:{row:2,col:4,status:"probable",dt:bornc(1823),src:SRC.b1861,
+    pl:{pt:"Staryi Troyan → Glavan (1847)",en:"Staryi Troyan → Glavan (1847)",uk:"Старий Троян → Главань (1847)",bg:"Стари Троян → Главан (1847)"},
+    badge:{pt:"(d) muito provável",en:"(d) very probable",uk:"(d) дуже ймовірно",bg:"(d) много вероятно"},
+    name:{pt:"Yanko (Ioann) Doychev Cholakov",en:"Yanko (Ioann) Doychev Cholakov",uk:"Янко (Іоанн) Дойчев Чолаков",bg:"Янко (Йоан) Дойчев Чолаков"},
+    alt:{pt:"Яни / Іоаннъ Дойчевъ Чолаковъ · avô de Afanasiy",en:"Яни / Іоаннъ Дойчевъ Чолаковъ · Afanasiy's grandfather",uk:"Yani / Ioann Doychev Cholakov · дід Афанасія",bg:"Yani / Ioann Doychev Cholakov · дядо на Атанас"},
+    notes:{pt:"<p><b>Pai muito provável de Ivan Ivanov Cholak</b> (fotos de um morador de Glavan, dez 2026):</p><ul><li><b>Batismo de 1861</b>, Glavan, livro da época moldava, outubro, registro 24: <b>Ioann</b>, nascido em 19 out e batizado em 29 out 1861, filho do colono \"(Янку) Іоаннъ Дойчевъ Чолаковъ\" (Yanku Ioann Doychev Cholakov) e da esposa legítima Stefanida Konstantinova. Padrinhos: Konstantin Trifonov Arabadzhi e a filha, a donzela Elena.</li><li><b>Censo de 1850</b>, família 92: \"Яни Дойчевъ Чулаковъ\" (Yani Doychev Chulakov), 27 anos, <b>transferido da colônia de Staryi Troyan em 1847</b>; esposa Stoya Staneva, 25; filhas Nedelya (4) e Nastasia (2).</li></ul><p>Yanko e Yani são formas búlgaras de Ivan/Ioann: por isso o filho é Ivan <i>Ivanov</i>. As idades de Ivan Ivanov (49 em 1911, 54 em 1916, 64 em 1926) batem com out 1861, e os Arabadzhi eram os padrinhos da família (Mikhail Feodorov Arabadzhi batizou João em 1912).</p><p>Outros filhos conhecidos: Nedelya (~1846), Nastasia (~1848), Dimitriy (n. 18 out 1850, † 20 jul 1851) e Zinoviya (n. 3 jan 1853). Irmão: Mito (Dimitriy) Dochov Cholakov.</p><p>A hipótese (d) tinha sido descartada por engano em 6 dez 2026, por se pensar que o filho de Yanko seria \"Yankov\" e não \"Ivanov\". Falta conferir que não nasceu outro Ioann Cholak em Glavan em 1861–63.</p>",
+      en:"<p><b>Very probably the father of Ivan Ivanov Cholak</b> (photos from a Glavan villager, Dec 2026):</p><ul><li><b>1861 baptism</b>, Glavan, Moldavian-era register, October, entry 24: <b>Ioann</b>, born 19 Oct and baptised 29 Oct 1861, son of the colonist \"(Янку) Іоаннъ Дойчевъ Чолаковъ\" (Yanku Ioann Doychev Cholakov) and his lawful wife Stefanida Konstantinova. Godparents: Konstantin Trifonov Arabadzhi and his daughter, the maiden Elena.</li><li><b>1850 census</b>, family 92: \"Яни Дойчевъ Чулаковъ\" (Yani Doychev Chulakov), aged 27, <b>moved from the colony of Staryi Troyan in 1847</b>; wife Stoya Staneva, 25; daughters Nedelya (4) and Nastasia (2).</li></ul><p>Yanko and Yani are Bulgarian forms of Ivan/Ioann, which is why his son is Ivan <i>Ivanov</i>. Ivan Ivanov's ages (49 in 1911, 54 in 1916, 64 in 1926) fit Oct 1861, and the Arabadzhi were the family's godparents (Mikhail Feodorov Arabadzhi baptised João in 1912).</p><p>Other known children: Nedelya (~1846), Nastasia (~1848), Dimitriy (b. 18 Oct 1850, d. 20 Jul 1851) and Zinoviya (b. 3 Jan 1853). Brother: Mito (Dimitriy) Dochov Cholakov.</p><p>Hypothesis (d) had been ruled out by mistake on 6 Dec 2026, on the idea that Yanko's son would be \"Yankov\", not \"Ivanov\". Still to check: that no other Ioann Cholak was born in Glavan in 1861–63.</p>",
+      uk:"<p><b>Дуже ймовірно, батько Івана Іванова Чолака</b> (фото від мешканця Главані, грудень 2026):</p><ul><li><b>Хрещення 1861 р.</b>, Главань, метрична книга молдавського періоду, жовтень, запис 24: <b>Іоанн</b>, народжений 19 жовтня і хрещений 29 жовтня 1861 р., син колоніста «(Янку) Іоаннъ Дойчевъ Чолаковъ» і законної дружини Стефаніди Костянтинівни. Хрещені: Костянтин Трифонов Арабаджи і його донька, дівиця Олена.</li><li><b>Перепис 1850 р.</b>, родина 92: «Яни Дойчевъ Чулаковъ», 27 років, <b>перечислений з колонії Старий Троян 1847 р.</b>; дружина Стоя Станева, 25; доньки Неделя (4) і Настасія (2).</li></ul><p>Янко і Яні — болгарські форми імені Іван/Іоанн, тому його син — Іван <i>Іванов</i>. Вік Івана Іванова (49 у 1911 р., 54 у 1916 р., 64 у 1926 р.) відповідає жовтню 1861 р., а Арабаджи були хрещеними родини (Михайло Федоров Арабаджи хрестив Жуана 1912 р.).</p><p>Інші відомі діти: Неделя (бл. 1846), Настасія (бл. 1848), Димитрій (нар. 18 жовтня 1850, пом. 20 липня 1851) і Зиновія (нар. 3 січня 1853). Брат: Міто (Димитрій) Дочов Чолаков.</p><p>Гіпотезу (d) 6 грудня 2026 р. помилково відкинули, вважаючи, що син Янка був би «Янковим», а не «Івановим». Ще перевірити: що в Главані в 1861–63 рр. не народився інший Іоанн Чолак.</p>",
+      bg:"<p><b>Много вероятно бащата на Иван Иванов Чолак</b> (снимки от жител на Главан, декември 2026):</p><ul><li><b>Кръщение от 1861 г.</b>, Главан, метрична книга от молдовския период, октомври, акт 24: <b>Йоан</b>, роден на 19 октомври и кръстен на 29 октомври 1861 г., син на колониста „(Янку) Іоаннъ Дойчевъ Чолаковъ“ и законната му съпруга Стефанида Константинова. Кръстници: Константин Трифонов Арабаджи и дъщеря му, девицата Елена.</li><li><b>Преброяване от 1850 г.</b>, семейство 92: „Яни Дойчевъ Чулаковъ“, на 27 години, <b>преселен от колонията Стари Троян през 1847 г.</b>; съпруга Стоя Станева, 25; дъщери Неделя (4) и Настасия (2).</li></ul><p>Янко и Яни са български форми на Иван/Йоан, затова синът му е Иван <i>Иванов</i>. Възрастта на Иван Иванов (49 през 1911 г., 54 през 1916 г., 64 през 1926 г.) отговаря на октомври 1861 г., а Арабаджи са кумовете на семейството (Михаил Феодоров Арабаджи кръщава Жоао през 1912 г.).</p><p>Други известни деца: Неделя (ок. 1846), Настасия (ок. 1848), Димитър (род. 18 октомври 1850, поч. 20 юли 1851) и Зиновия (род. 3 януари 1853). Брат: Мито (Димитър) Дочов Чолаков.</p><p>Хипотеза (d) беше погрешно отхвърлена на 6 декември 2026 г., понеже се смяташе, че синът на Янко би бил „Янков“, а не „Иванов“. Остава да се провери: че в Главан през 1861–63 г. не е роден друг Йоан Чолак.</p>"}},
+  stoya:{row:2,col:5,status:"probable",pl:GLAVAN,dt:bornc(1825),src:SRC.b1861,
+    badge:{pt:"muito provável",en:"very probable",uk:"дуже ймовірно",bg:"много вероятно"},
+    name:{pt:"Stoya (Stefanida) Staneva",en:"Stoya (Stefanida) Staneva",uk:"Стоя (Стефаніда) Станева",bg:"Стоя (Стефанида) Станева"},
+    alt:{pt:"Стоя Станева · avó de Afanasiy",en:"Стоя Станева · Afanasiy's grandmother",uk:"бабуся Афанасія",bg:"баба на Атанас"},
+    notes:{pt:"<p>Esposa de Yanko Doychev Cholakov e muito provável mãe de Ivan Ivanov. Aparece como <b>Stoya Staneva</b>, 25 anos, no censo de 1850; como Stefanida Todorova (1850) e <b>Stefanida Staneva</b> (1853) nos batismos dos filhos; e como <b>Stefanida Konstantinova</b> no batismo de Ioann em 1861. Stoya/Stefanida e Stan/Konstantin eram usados como o mesmo nome.</p>",
+      en:"<p>Wife of Yanko Doychev Cholakov and very probably the mother of Ivan Ivanov. She appears as <b>Stoya Staneva</b>, aged 25, in the 1850 census; as Stefanida Todorova (1850) and <b>Stefanida Staneva</b> (1853) at her children's baptisms; and as <b>Stefanida Konstantinova</b> at Ioann's baptism in 1861. Stoya/Stefanida and Stan/Konstantin were used as the same name.</p>",
+      uk:"<p>Дружина Янка Дойчева Чолакова і, дуже ймовірно, мати Івана Іванова. У переписі 1850 р. — <b>Стоя Станева</b>, 25 років; при хрещенні дітей — Стефаніда Тодорова (1850) і <b>Стефаніда Станева</b> (1853); при хрещенні Іоанна 1861 р. — <b>Стефаніда Костянтинівна</b>. Стоя/Стефаніда і Стан/Костянтин уживалися як те саме ім'я.</p>",
+      bg:"<p>Съпруга на Янко Дойчев Чолаков и много вероятно майка на Иван Иванов. В преброяването от 1850 г. е <b>Стоя Станева</b>, на 25 години; при кръщението на децата — Стефанида Тодорова (1850) и <b>Стефанида Станева</b> (1853); при кръщението на Йоан през 1861 г. — <b>Стефанида Константинова</b>. Стоя/Стефанида и Стан/Константин се използват като едно и също име.</p>"}},
+
+  ivannyag:{row:3,col:2,status:"proven",pl:GLAVAN,src:SRC.cens,
+    badge:{pt:"(a) descartado",en:"(a) ruled out",uk:"(a) відкинуто",bg:"(a) отхвърлен"},
+    name:{pt:"Ivan Nyagulov",en:"Ivan Nyagulov",uk:"Іван Нягулов",bg:"Иван Нягулов"},
+    alt:{pt:"Иван Нягулов",en:"Иван Нягулов",uk:"Ivan Nyagulov",bg:"Ivan Nyagulov"},
+    dt:{pt:"n. 6 fev 1847",en:"b. 6 Feb 1847",uk:"нар. 6 лютого 1847",bg:"род. 6 февруари 1847"},
+    notes:{pt:"<p><b>Hipótese (a), descartada em 6 dez 2026.</b> Os róis de confissão de 1911 e 1916 mostram que o pai de Afanasiy era Ivan <i>Ivanov</i> (n. ~1862), não Ivan <i>Nyagulov</i>. Ele também não pode ser o avô: teria 2 a 16 anos quando nasceram os prováveis filhos (1849–1863).</p><p>Argumentos antigos, a favor: este ramo se escreve <i>Чолак</i> (Cholak) desde 1859, a mesma forma usada para Afanasiy; e Marko Georgiev Cholak, padrinho do casamento de 1909, seria primo de Afanasiy (filho de Georgi Nyagulov).</p><p>Contra: em 1926 teria 78–79 anos, e a lista do navio diz 64. Mas as idades eram muitas vezes rebaixadas nas listas de imigração subsidiada.</p><p>Batismo: 6 fev 1847, filho de Nyagul Prodanov Pasev e Dragana; 3 anos no censo de 1850 e 12 no de 1859.</p>",
+      en:"<p><b>Hypothesis (a), ruled out on 6 Dec 2026.</b> The 1911 and 1916 confession lists show that Afanasiy's father was Ivan <i>Ivanov</i> (b. ~1862), not Ivan <i>Nyagulov</i>. Nor can he be the grandfather: he would have been 2–16 when the probable sons were born (1849–1863).</p><p>Earlier arguments, for: this branch is written <i>Чолак</i> (Cholak) from 1859, the same form used for Afanasiy; and Marko Georgiev Cholak, a witness at the 1909 wedding, would be Afanasiy's first cousin (son of Georgi Nyagulov).</p><p>Against: in 1926 he would have been 78–79, while the ship list says 64. But ages were often lowered on subsidized-immigration lists.</p><p>Baptism: 6 Feb 1847, son of Nyagul Prodanov Pasev and Dragana; aged 3 in the 1850 census and 12 in 1859.</p>",
+      uk:"<p><b>Гіпотезу (a) відкинуто 6 грудня 2026 р.</b> Сповідні відомості 1911 і 1916 рр. показують, що батьком Афанасія був Іван <i>Іванов</i> (нар. бл. 1862), а не Іван <i>Нягулов</i>. Дідом він теж бути не може: йому було б 2–16 років, коли народилися ймовірні сини (1849–1863).</p><p>Давні аргументи, за: ця гілка пишеться <i>Чолак</i> з 1859 р., так само як Афанасій; а Марко Георгієв Чолак, поручитель на весіллі 1909 р., був би двоюрідним братом Афанасія (сином Георгія Нягулова).</p><p>Проти: у 1926 р. йому було б 78–79 років, а в списку пасажирів зазначено 64. Але в списках субсидованої еміграції вік часто занижували.</p><p>Хрещення: 6 лютого 1847 р., син Нягула Проданова Пасева і Драгани; 3 роки за переписом 1850 р. і 12 — за переписом 1859 р.</p>",
+      bg:"<p><b>Хипотеза (a), отхвърлена на 6 декември 2026 г.</b> Изповедните ведомости от 1911 и 1916 г. показват, че бащата на Атанас е Иван <i>Иванов</i> (род. ок. 1862), а не Иван <i>Нягулов</i>. Не може да е и дядото: би бил на 2–16 години, когато се раждат вероятните синове (1849–1863).</p><p>Стари аргументи, за: този род се пише <i>Чолак</i> от 1859 г., както Атанас; а Марко Георгиев Чолак, поръчител на сватбата през 1909 г., би бил братовчед на Атанас (син на Георги Нягулов).</p><p>Против: през 1926 г. би бил на 78–79 години, а в корабния списък пише 64. Но в списъците на субсидираната емиграция възрастта често е занижавана.</p><p>Кръщение: 6 февруари 1847 г., син на Нягул Проданов Пасев и Драгана; на 3 години в преброяването от 1850 г. и на 12 през 1859 г.</p>"}},
+  ivan:{row:3,col:4,status:"proven",dt:{pt:"n. 19 out 1861 (muito provável)",en:"b. 19 Oct 1861 (very probable)",uk:"нар. 19 жовтня 1861 (дуже ймовірно)",bg:"род. 19 октомври 1861 (много вероятно)"},
+    pl:{pt:"Glavan → Nova Bessarábia, SP?",en:"Glavan → Nova Bessarábia, SP?",uk:"Главань → Нова Бессарабія, Сан-Паулу?",bg:"Главан → Нова Бесарабия, Сао Пауло?"},
+    badge:B.proven,
+    name:{pt:"Ivan Ivanov Cholak",en:"Ivan Ivanov Cholak",uk:"Іван Іванов Чолак",bg:"Иван Иванов Чолак"},
+    alt:{pt:"Иванъ Ивановъ Чолакъ · \"Joan Ciolacov\"",en:"Иванъ Ивановъ Чолакъ · \"Joan Ciolacov\"",uk:"Ivan Ivanov Cholak · «Joan Ciolacov»",bg:"Ivan Ivanov Cholak · „Joan Ciolacov“"},
+    notes:{pt:"<p><b>Pai de Afanasiy, comprovado (dez 2026)</b> por dois róis de confissão de Glavan, que listam a família casa por casa, com as idades:</p><ul><li><b>1911:</b> \"Чолакъ Иванъ Ивановъ 49, жена его Анна Афанасiева 48, дѣти ихъ Дамьянъ 8, Анна 12\" (Cholak Ivan Ivanov 49, sua esposa Anna Afanasieva 48, seus filhos Damyan 8, Anna 12), e logo depois Afanasiy Ivanov 22, a esposa Hristina Nikolaeva 22 e o filho Dimitriy (1 ano, morto).</li><li><b>1916:</b> Ivan Ivanov 54, Anna 52, Damyan 13, Anna 17; Afanasiy Ivanov 27, Hristina 27 e o filho <b>Ioann (João), 4</b>.</li></ul><p>As idades batem com o <b>\"Joan Ciolacov, 64\"</b> e a \"Anna, 63\" do vapor <i>Atlanta</i> (linha Cosulich), Trieste → Santos, chegado em 5 jan 1926, 3ª classe, nacionalidade \"Rumenia\": Ivan e Anna emigraram com o filho Afanasiy. Na lista são os nº 30 e 31, logo antes de \"Atanas, 38\" (nº 32). O registro de estrangeiros de Afanasiy (São Paulo, 1939) confirma: filho de \"João Ciolacov e Ana Ciolacov\".</p><p><b>Nascimento muito provável: 19 out 1861</b>, Glavan, filho de <b>Yanko (Ioann) Doychev Cholakov</b> e de Stefanida (Stoya) Staneva/Konstantinova; batizado em 29 out 1861, padrinhos Konstantin Trifonov Arabadzhi e a filha Elena (foto do livro de 1861, dez 2026). O patronímico <i>Ivanov</i> vem de Yanko = Ivan.</p><p>Outros \"Ivanov Cholak\" listados ao lado dele (irmãos ou primos): Feodor (~1860), Mikhail (~1861), Petr (~1863) e Georgiy (~1869) Ivanov Cholak. O agrimensor \"Ivan Ivanovich Chelak\", contratado pela aldeia em 1906 (Pelivan), provavelmente é ele.</p><p>Um <b>Ivan Cholak</b> aparece na colônia Nova Bessarábia, Santo Anastácio (SP): colono registrado em 1928 e comprador de lote até 18 jul 1929, ao lado de famílias de Glavan (Kralchev, Kambur, Topalov, Choban, Avramov, Boshnyak). Provavelmente é a mesma pessoa.</p>",
+      en:"<p><b>Afanasiy's father, proven (Dec 2026)</b> by two Glavan confession lists, which list the parish house by house, with ages:</p><ul><li><b>1911:</b> \"Чолакъ Иванъ Ивановъ 49, жена его Анна Афанасiева 48, дѣти ихъ Дамьянъ 8, Анна 12\" (Cholak Ivan Ivanov 49, his wife Anna Afanasieva 48, their children Damyan 8, Anna 12), followed by Afanasiy Ivanov 22, his wife Hristina Nikolaeva 22 and their son Dimitriy (aged 1, died).</li><li><b>1916:</b> Ivan Ivanov 54, Anna 52, Damyan 13, Anna 17; Afanasiy Ivanov 27, Hristina 27 and their son <b>Ioann (João), 4</b>.</li></ul><p>The ages match the <b>\"Joan Ciolacov, 64\"</b> and \"Anna, 63\" of the steamer <i>Atlanta</i> (Cosulich line), Trieste → Santos, arrived 5 Jan 1926, 3rd class, nationality \"Rumenia\": Ivan and Anna emigrated with their son Afanasiy. They are nos. 30 and 31 on the list, just before \"Atanas, 38\" (no. 32). Afanasiy's registration of foreigners (São Paulo, 1939) confirms it: son of \"João Ciolacov and Ana Ciolacov\".</p><p><b>Very probably born 19 Oct 1861</b> in Glavan, son of <b>Yanko (Ioann) Doychev Cholakov</b> and Stefanida (Stoya) Staneva/Konstantinova; baptised 29 Oct 1861, godparents Konstantin Trifonov Arabadzhi and his daughter Elena (photo of the 1861 register, Dec 2026). His patronymic <i>Ivanov</i> comes from Yanko = Ivan.</p><p>Other \"Ivanov Cholak\" men listed next to him (brothers or cousins): Feodor (~1860), Mikhail (~1861), Petr (~1863) and Georgiy (~1869) Ivanov Cholak. The surveyor \"Ivan Ivanovich Chelak\", hired by the village in 1906 (Pelivan), is probably him.</p><p>An <b>Ivan Cholak</b> appears in the Nova Bessarábia colony, Santo Anastácio (SP): a settler registered in 1928 and a buyer of a lot by 18 Jul 1929, next to Glavan families (Kralchev, Kambur, Topalov, Choban, Avramov, Boshnyak). Probably the same man.</p>",
+      uk:"<p><b>Батько Афанасія, доведено (грудень 2026)</b> двома сповідними відомостями Главані, де парафіяни записані по дворах, з віком:</p><ul><li><b>1911:</b> «Чолакъ Иванъ Ивановъ 49, жена его Анна Афанасiева 48, дѣти ихъ Дамьянъ 8, Анна 12», а одразу за ними Афанасій Іванов 22, його дружина Христина Миколаївна 22 і син Димитрій (1 рік, помер).</li><li><b>1916:</b> Іван Іванов 54, Анна 52, Дам'ян 13, Анна 17; Афанасій Іванов 27, Христина 27 і їхній син <b>Іоанн (Жуан), 4</b>.</li></ul><p>Вік збігається з <b>«Joan Ciolacov, 64»</b> і «Anna, 63» з пароплава <i>Atlanta</i> (лінія Cosulich), Трієст → Сантус, прибуття 5 січня 1926 р., 3-й клас, громадянство «Rumenia»: Іван і Анна емігрували разом із сином Афанасієм. У списку вони під № 30 і 31, одразу перед «Atanas, 38» (№ 32). Реєстрація іноземців Афанасія (Сан-Паулу, 1939) це підтверджує: син «João Ciolacov e Ana Ciolacov» (Івана і Анни Чолакових).</p><p><b>Дуже ймовірно, народився 19 жовтня 1861 р.</b> у Главані, син <b>Янка (Іоанна) Дойчева Чолакова</b> і Стефаніди (Стої) Станевої/Костянтинівни; хрещений 29 жовтня 1861 р., хрещені Костянтин Трифонов Арабаджи і його донька Олена (фото метричної книги 1861 р., грудень 2026). Ім'я по батькові <i>Іванов</i> — від Янко = Іван.</p><p>Інші «Іванови Чолаки», записані поруч (брати або двоюрідні брати): Федір (бл. 1860), Михайло (бл. 1861), Петро (бл. 1863) і Георгій (бл. 1869) Іванови Чолаки. Землемір «Іван Іванович Челак», найнятий селом 1906 р. (Пеливан), імовірно, він сам.</p><p><b>Іван Чолак</b> трапляється в колонії Нова Бессарабія, Санту-Анастасіу (Сан-Паулу): поселенець, зареєстрований 1928 р., і покупець ділянки до 18 липня 1929 р., поруч з родинами з Главані (Кралчев, Камбур, Топалов, Чобан, Аврамов, Бошняк). Імовірно, та сама особа.</p>",
+      bg:"<p><b>Бащата на Атанас, доказано (декември 2026)</b> от две изповедни ведомости на Главан, където енориашите са записани по домове, с възрастта им:</p><ul><li><b>1911:</b> „Чолакъ Иванъ Ивановъ 49, жена его Анна Афанасiева 48, дѣти ихъ Дамьянъ 8, Анна 12“, а веднага след тях Атанас Иванов 22, съпругата му Христина Николаева 22 и синът им Димитър (на 1 г., починал).</li><li><b>1916:</b> Иван Иванов 54, Анна 52, Дамян 13, Анна 17; Атанас Иванов 27, Христина 27 и синът им <b>Йоан (Жоао), 4</b>.</li></ul><p>Възрастите съвпадат с <b>„Joan Ciolacov, 64“</b> и „Anna, 63“ от парахода <i>Atlanta</i> (линия Cosulich), Триест → Сантос, пристигнал на 5 януари 1926 г., трета класа, националност „Rumenia“: Иван и Анна емигрират заедно със сина си Атанас. В списъка са под № 30 и 31, точно преди „Atanas, 38“ (№ 32). Регистрацията на чужденци на Атанас (Сао Пауло, 1939) потвърждава: син на „João Ciolacov e Ana Ciolacov“ (Иван и Анна Чолакови).</p><p><b>Много вероятно роден на 19 октомври 1861 г.</b> в Главан, син на <b>Янко (Йоан) Дойчев Чолаков</b> и Стефанида (Стоя) Станева/Константинова; кръстен на 29 октомври 1861 г., кръстници Константин Трифонов Арабаджи и дъщеря му Елена (снимка на метричната книга от 1861 г., декември 2026). Бащиното име <i>Иванов</i> идва от Янко = Иван.</p><p>Други „Иванови Чолакови“, записани до него (братя или братовчеди): Тодор (Феодор, ок. 1860), Михаил (ок. 1861), Петър (ок. 1863) и Георги (ок. 1869) Иванови Чолакови. Землемерът „Иван Иванович Челак“, нает от селото през 1906 г. (Пеливан), вероятно е самият той.</p><p><b>Иван Чолак</b> се среща в колонията Нова Бесарабия, Санто Анастасио (Сао Пауло): заселник, регистриран през 1928 г., и купувач на парцел до 18 юли 1929 г., до семейства от Главан (Кралчев, Камбур, Топалов, Чобан, Аврамов, Бошняк). Вероятно същият човек.</p>"},
+    src:{pt:"Batismo de Glavan de 19/29 out 1861 (foto); róis de confissão de Glavan, 1911 e 1916; casamento de 1909 (Odessa f.37 op.8 d.74); lista do Atlanta, Polícia do Porto de Santos, 1926; J. Cocicov, Imigração no Brasil e no Uruguai, pp. 66–67.",en:"Glavan baptism of 19/29 Oct 1861 (photo); Glavan confession lists, 1911 and 1916; 1909 marriage (Odesa f.37 op.8 d.74); Atlanta entry list, Santos Port Police, 1926; J. Cocicov, Imigração no Brasil e no Uruguai, pp. 66–67.",uk:"Хрещення в Главані 19/29 жовтня 1861 р. (фото); сповідні відомості Главані 1911 і 1916 рр.; запис про шлюб 1909 р. (ДАОО ф.37 оп.8 спр.74); список прибулих «Atlanta», поліція порту Сантус, 1926; Ж. Кочіков, Imigração no Brasil e no Uruguai, с. 66–67.",bg:"Кръщение в Главан от 19/29 октомври 1861 г. (снимка); изповедни ведомости на Главан от 1911 и 1916 г.; акт за брак от 1909 г. (Одески архив ф.37 оп.8 д.74); списък на пристигналите с „Atlanta“, пристанищна полиция на Сантос, 1926; Ж. Кочиков, Imigração no Brasil e no Uruguai, с. 66–67."}},
+  anna1:{row:3,col:5,status:"proven",pl:GL_SPq,badge:B.proven,dt:bornc(1863),
+    src:{pt:"Róis de confissão de Glavan, 1911 e 1916; lista do Atlanta, 1926.",en:"Glavan confession lists, 1911 and 1916; Atlanta passenger list, 1926.",uk:"Сповідні відомості Главані 1911 і 1916 рр.; список пасажирів «Atlanta», 1926.",bg:"Изповедни ведомости на Главан от 1911 и 1916 г.; списък на пътниците на „Atlanta“, 1926 г."},
+    name:{pt:"Anna Afanasieva",en:"Anna Afanasieva",uk:"Анна Афанасіївна",bg:"Анна Атанасова (Афанасиева)"},
+    alt:{pt:"Анна Афанасiева · mãe de Afanasiy",en:"Анна Афанасiева · Afanasiy's mother",uk:"мати Афанасія",bg:"майка на Атанас"},
+    notes:{pt:"<p><b>Mãe de Afanasiy, comprovado</b> pelos róis de confissão de Glavan: \"жена его Анна Афанасiева\" (sua esposa Anna Afanasieva), 48 anos em 1911 e 52 em 1916, esposa de Ivan Ivanov Cholak, na mesma casa que Afanasiy. O patronímico mostra que o pai dela se chamava Afanasiy (Atanas): talvez daí o nome do filho.</p><p>Filhos conhecidos: <b>Afanasiy</b> (12 ago 1887), <b>Anna</b> (~1899) e <b>Damyan</b> (~1903).</p><p>É a \"Anna, 63\" que viaja ao lado de \"Joan Ciolacov, 64\" no navio <i>Atlanta</i> (1926). O sobrenome de solteira ainda não é conhecido.</p>",
+      en:"<p><b>Afanasiy's mother, proven</b> by the Glavan confession lists: \"жена его Анна Афанасiева\" (his wife Anna Afanasieva), aged 48 in 1911 and 52 in 1916, wife of Ivan Ivanov Cholak, in the same household as Afanasiy. Her patronymic shows her father was called Afanasiy (Atanas), which may be where her son's name came from.</p><p>Known children: <b>Afanasiy</b> (12 Aug 1887), <b>Anna</b> (~1899) and <b>Damyan</b> (~1903).</p><p>She is the \"Anna, 63\" travelling next to \"Joan Ciolacov, 64\" on the <i>Atlanta</i> (1926). Her maiden surname is not yet known.</p>",
+      uk:"<p><b>Мати Афанасія, доведено</b> сповідними відомостями Главані: «жена его Анна Афанасiева», 48 років у 1911 р. і 52 у 1916 р., дружина Івана Іванова Чолака, в одному дворі з Афанасієм. Ім'я по батькові показує, що її батька звали Афанасій (Атанас): можливо, звідси й ім'я сина.</p><p>Відомі діти: <b>Афанасій</b> (12 серпня 1887), <b>Анна</b> (бл. 1899) і <b>Дам'ян</b> (бл. 1903).</p><p>Це «Anna, 63», яка їде поруч з «Joan Ciolacov, 64» на пароплаві <i>Atlanta</i> (1926). Її дівоче прізвище ще не відоме.</p>",
+      bg:"<p><b>Майка на Атанас, доказано</b> от изповедните ведомости на Главан: „жена его Анна Афанасiева“, на 48 години през 1911 г. и на 52 през 1916 г., съпруга на Иван Иванов Чолак, в един дом с Атанас. Бащиното ѝ име показва, че баща ѝ се е казвал Атанас (Афанасий): може би оттам и името на сина.</p><p>Известни деца: <b>Атанас</b> (12 август 1887), <b>Анна</b> (ок. 1899) и <b>Дамян</b> (ок. 1903).</p><p>Тя е „Anna, 63“, която пътува до „Joan Ciolacov, 64“ с парахода <i>Atlanta</i> (1926). Моминската ѝ фамилия още не е известна.</p>"}},
+  topal:{row:3,col:6,status:"proven",pl:GLAVAN,badge:B.patr,dt:same("?"),src:SRC.m1909,
+    name:{pt:"Nikolai Topal",en:"Nikolai Topal",uk:"Микола Топал",bg:"Никола Топал"},
+    alt:{pt:"Николай Топал",en:"Николай Топал",uk:"Nikolai Topal",bg:"Nikolai Topal"},
+    notes:{pt:"<p>Pai de Anastasia/Hristina, conhecido pelo patronímico dela (<i>Nikolaeva</i>) e pelo sobrenome Topal no casamento de 1909.</p><p>Há famílias Topal em Glavan desde 1830: Yani Gospodinov Topal e Kristo Topal no censo de 1835. A família do próprio Nikolai ainda não foi identificada.</p>",
+      en:"<p>Father of Anastasia/Hristina, known from her patronymic (<i>Nikolaeva</i>) and the surname Topal in the 1909 marriage.</p><p>Topal families lived in Glavan from 1830: Yani Gospodinov Topal and Kristo Topal in the 1835 census. Nikolai's own family is not yet identified.</p>",
+      uk:"<p>Батько Анастасії/Христини, відомий з її імені по батькові (<i>Миколаївна</i>) і прізвища Топал у записі про шлюб 1909 р.</p><p>Родини Топалів жили в Главані з 1830 р.: Яні Господінов Топал і Христо Топал у переписі 1835 р. Родину самого Миколи ще не встановлено.</p>",
+      bg:"<p>Баща на Анастасия/Христина, известен от бащиното ѝ име (<i>Николаева</i>) и фамилията Топал в акта за брак от 1909 г.</p><p>Семейства Топал живеят в Главан от 1830 г.: Яни Господинов Топал и Кристо Топал в преброяването от 1835 г. Семейството на самия Никола още не е установено.</p>"}},
+
+  bros:{row:4,col:2,status:"proven",pl:GLAVAN,badge:B.proven,src:SRC.conf,
+    name:{pt:"Anna e Damyan Ivanov Cholak",en:"Anna and Damyan Ivanov Cholak",uk:"Анна і Дам'ян Іванови Чолаки",bg:"Анна и Дамян Иванови Чолакови"},
+    alt:{pt:"irmãos de Afanasiy",en:"Afanasiy's siblings",uk:"сестра і брат Афанасія",bg:"сестра и брат на Атанас"},
+    dt:{pt:"n. ~1899 · ~1903",en:"b. ~1899 · ~1903",uk:"нар. бл. 1899 · бл. 1903",bg:"род. ок. 1899 · ок. 1903"},
+    notes:{pt:"<p>Irmã e irmão de Afanasiy: \"дѣти ихъ\" (deti ikh, \"os filhos deles\") de Ivan Ivanov Cholak e Anna Afanasieva nos róis de confissão de Glavan. <b>Anna</b>: 12 anos em 1911 e 17 em 1916 (n. ~1899). <b>Damyan (Дамьянъ)</b>: 8 anos em 1911 e 13 em 1916 (n. ~1903).</p><p>Não estão na lista do navio de 1926: provavelmente ficaram na Bessárabia (Anna talvez já casada).</p>",
+      en:"<p>Afanasiy's sister and brother: \"дѣти ихъ\" (deti ikh, \"their children\") of Ivan Ivanov Cholak and Anna Afanasieva in the Glavan confession lists. <b>Anna</b>: 12 in 1911 and 17 in 1916 (b. ~1899). <b>Damyan (Дамьянъ)</b>: 8 in 1911 and 13 in 1916 (b. ~1903).</p><p>They are not on the 1926 ship list: they probably stayed in Bessarabia (Anna perhaps already married).</p>",
+      uk:"<p>Сестра і брат Афанасія: «дѣти ихъ» (їхні діти) Івана Іванова Чолака і Анни Афанасіївни у сповідних відомостях Главані. <b>Анна</b>: 12 років у 1911 р. і 17 у 1916 р. (нар. бл. 1899). <b>Дам'ян (Дамьянъ)</b>: 8 років у 1911 р. і 13 у 1916 р. (нар. бл. 1903).</p><p>Їх немає в списку пасажирів 1926 р.: імовірно, лишилися в Бессарабії (Анна, можливо, вже заміжня).</p>",
+      bg:"<p>Сестра и брат на Атанас: „дѣти ихъ“ (техните деца) на Иван Иванов Чолак и Анна Афанасиева в изповедните ведомости на Главан. <b>Анна</b>: на 12 години през 1911 г. и на 17 през 1916 г. (род. ок. 1899). <b>Дамян (Дамьянъ)</b>: на 8 години през 1911 г. и на 13 през 1916 г. (род. ок. 1903).</p><p>Не са в корабния списък от 1926 г.: вероятно остават в Бесарабия (Анна може би вече омъжена).</p>"}},
+  uncles:{row:3,col:3,status:"hyp",pl:GLAVAN,
+    badge:{pt:"irmãos ou primos?",en:"brothers or cousins?",uk:"брати чи двоюрідні?",bg:"братя или братовчеди?"},
+    name:{pt:"Irmãos de Ivan Ivanov?",en:"Ivan Ivanov's brothers?",uk:"Брати Івана Іванова?",bg:"Братя на Иван Иванов?"},
+    alt:{pt:"tios de Afanasiy",en:"Afanasiy's uncles",uk:"дядьки Афанасія",bg:"чичовци на Атанас"},
+    dt:{pt:"Feodor ~1860, Mikhail ~1861, Petr ~1863, Georgiy ~1869",en:"Feodor ~1860, Mikhail ~1861, Petr ~1863, Georgiy ~1869",uk:"Федір ~1860, Михайло ~1861, Петро ~1863, Георгій ~1869",bg:"Тодор ~1860, Михаил ~1861, Петър ~1863, Георги ~1869"},
+    src:{pt:"Róis de confissão de Glavan, 1911 e 1916; livros de Glavan 1909–1918 (Odessa); K. Pelivan, Краткая история села Главаны (Kratkaya istoriya sela Glavany), pp. 73–90.",en:"Glavan confession lists, 1911 and 1916; Glavan registers 1909–1918 (Odesa); K. Pelivan, Краткая история села Главаны (Kratkaya istoriya sela Glavany), pp. 73–90.",uk:"Сповідні відомості Главані 1911 і 1916 рр.; метричні книги Главані 1909–1918 (Одеса); К. Пеливан, Краткая история села Главаны, с. 73–90.",bg:"Изповедни ведомости на Главан от 1911 и 1916 г.; метрични книги на Главан 1909–1918 (Одеса); К. Пеливан, Краткая история села Главаны, с. 73–90."},
+    notes:{pt:"<p>Nos róis de confissão de 1911 e 1916 aparecem, junto da casa de Ivan Ivanov, outros homens com o patronímico <i>Ivanov</i>: <b>Feodor</b> (51 em 1911, viúvo; filho Feodor Feodorov 28), <b>Mikhail</b> (50 em 1911, 55 em 1916; esposa Akilina Vasilieva; filhos Dimitriy e Anna), <b>Petr</b> (48 em 1911, 53 em 1916; esposa Vasilisa Mincheva) e <b>Georgiy</b> (42 em 1911; esposa Marina Dimitrieva; sete filhos). Em 1916 há também <b>Nikolai Ivanov</b>, 67 (n. ~1849).</p><p>Podem ser irmãos de Ivan Ivanov (filhos de Yanko Doychev) ou primos (filhos de Ivan Petkov Cholakov): os dois pais possíveis se chamavam Ivan. Nikolai (~1849) não pode ser filho de Yanko, que em 1850 só tinha filhas. A conferir nos batismos de 1855–1870. Mikhail Ivanov Cholak morreu em 9 mar 1918, aos 58.</p><p>Os \"Ivanov Cholak\" dos livros de 1909–1918 (Feodor, Ioann, Nikolai, Dimitriy, Simeon, Andrei, Georgiy) são, portanto, em boa parte <b>tios</b> de Afanasiy, e não irmãos. Pelivan cita ainda Dmitriy Ivanovich Chelak (revisor de contas em 1908) e Georgi Chelak (Port Arthur, 1904–05).</p>",
+      en:"<p>In the 1911 and 1916 confession lists, next to Ivan Ivanov's household, there are other men with the patronymic <i>Ivanov</i>: <b>Feodor</b> (51 in 1911, widower; son Feodor Feodorov 28), <b>Mikhail</b> (50 in 1911, 55 in 1916; wife Akilina Vasilieva; children Dimitriy and Anna), <b>Petr</b> (48 in 1911, 53 in 1916; wife Vasilisa Mincheva) and <b>Georgiy</b> (42 in 1911; wife Marina Dimitrieva; seven children). In 1916 there is also <b>Nikolai Ivanov</b>, 67 (b. ~1849).</p><p>They may be Ivan Ivanov's brothers (sons of Yanko Doychev) or cousins (sons of Ivan Petkov Cholakov): both possible fathers were called Ivan. Nikolai (~1849) cannot be Yanko's son, since Yanko had only daughters in 1850. To check in the 1855–1870 baptisms. Mikhail Ivanov Cholak died on 9 Mar 1918, aged 58.</p><p>So the \"Ivanov Cholak\" men in the 1909–1918 registers (Feodor, Ioann, Nikolai, Dimitriy, Simeon, Andrei, Georgiy) are mostly Afanasiy's <b>uncles</b>, not his brothers. Pelivan also mentions Dmitriy Ivanovich Chelak (auditor in 1908) and Georgi Chelak (Port Arthur, 1904–05).</p>",
+      uk:"<p>У сповідних відомостях 1911 і 1916 рр. поруч із двором Івана Іванова записані інші чоловіки з іменем по батькові <i>Іванов</i>: <b>Федір</b> (51 рік у 1911 р., вдівець; син Федір Федоров 28), <b>Михайло</b> (50 у 1911 р., 55 у 1916 р.; дружина Акилина Василівна; діти Димитрій і Анна), <b>Петро</b> (48 у 1911 р., 53 у 1916 р.; дружина Василиса Мінчева) і <b>Георгій</b> (42 у 1911 р.; дружина Марина Димитрієва; семеро дітей). У 1916 р. є також <b>Микола Іванов</b>, 67 (нар. бл. 1849).</p><p>Це можуть бути брати Івана Іванова (сини Янка Дойчева) або двоюрідні брати (сини Івана Петкова Чолакова): обидва можливі батьки звалися Іванами. Микола (бл. 1849) не може бути сином Янка, який у 1850 р. мав лише доньок. Перевірити за записами про хрещення 1855–1870 рр. Михайло Іванов Чолак помер 9 березня 1918 р. у віці 58 років.</p><p>Отже, «Іванови Чолаки» з метричних книг 1909–1918 рр. (Федір, Іоанн, Микола, Димитрій, Симеон, Андрій, Георгій) переважно <b>дядьки</b> Афанасія, а не брати. Пеливан згадує також Дмитра Івановича Челака (ревізор рахунків 1908 р.) і Георгія Челака (Порт-Артур, 1904–05).</p>",
+      bg:"<p>В изповедните ведомости от 1911 и 1916 г., до дома на Иван Иванов, са записани и други мъже с бащино име <i>Иванов</i>: <b>Тодор (Феодор)</b> (51 г. през 1911 г., вдовец; син Феодор Феодоров 28), <b>Михаил</b> (50 г. през 1911 г., 55 през 1916 г.; съпруга Акилина Василиева; деца Димитър и Анна), <b>Петър</b> (48 г. през 1911 г., 53 през 1916 г.; съпруга Василиса Минчева) и <b>Георги</b> (42 г. през 1911 г.; съпруга Марина Димитриева; седем деца). През 1916 г. има и <b>Никола Иванов</b>, 67 (род. ок. 1849).</p><p>Може да са братя на Иван Иванов (синове на Янко Дойчев) или братовчеди (синове на Иван Петков Чолаков): и двамата възможни бащи се казват Иван. Никола (ок. 1849) не може да е син на Янко, който през 1850 г. има само дъщери. За проверка в актовете за кръщение от 1855–1870 г. Михаил Иванов Чолак умира на 9 март 1918 г., на 58 години.</p><p>Така „Ивановите Чолакови“ от метричните книги от 1909–1918 г. (Тодор, Йоан, Никола, Димитър, Симеон, Андрей, Георги) са предимно <b>чичовци</b> на Атанас, а не братя. Пеливан споменава и Дмитрий Иванович Челак (ревизор на сметките през 1908 г.) и Георги Челак (Порт Артур, 1904–05).</p>"}},
+  matrona:{row:4,col:3,status:"proven",dt:{pt:"n. 18 mar 1892",en:"b. 18 Mar 1892",uk:"нар. 18 березня 1892",bg:"род. 18 март 1892"},
+    pl:{pt:"Bessarábia → São Paulo",en:"Bessarabia → São Paulo",uk:"Бессарабія → Сан-Паулу",bg:"Бесарабия → Сао Пауло"},
+    badge:{pt:"2ª esposa",en:"2nd wife",uk:"2-га дружина",bg:"2-ра съпруга"},
+    name:{pt:"Matrona Morakova",en:"Matrona Morakova",uk:"Матрона Моракова",bg:"Матрона Моракова"},
+    alt:{pt:"\"Matrona Ciolac\" · madrasta de João",en:"\"Matrona Ciolac\" · João's stepmother",uk:"Matrona Morakova · мачуха Іоанна",bg:"Matrona Morakova · мащеха на Йоан"},
+    notes:{pt:"<p>Segunda esposa de Afanasiy e madrasta de João. <b>Sobrenome de solteira comprovado:</b> no registro de estrangeiros de São Paulo (1945) ela declara ter nascido em <b>18 mar 1892</b> na Romênia, filha de <b>Vasile Moracov e Fekla Moracov</b> (Vasiliy e Fekla Morakov). Era analfabeta (outra pessoa assinou por ela); morava na Rua Ibitirama, Vila Prudente, e a testemunha foi o marido Atanas Ciolac.</p><p>No navio <i>Atlanta</i> (1926) tem 31 anos e viaja com <b>\"Eufrosinia Gulov, 10\"</b>; o desembarque de Sofia (1941) lista entre os irmãos \"Gulev Rosina, 10\". Então Matrona provavelmente era <b>viúva de um Gulov</b> e Eufrosinia (Rosina) Gulova, n. ~1915, era filha desse primeiro casamento. O casamento com Afanasiy foi entre 1916 e 1922, talvez fora de Glavan: as filhas nasceram em \"Carbalja\", e a última residência da família foi \"Moscovei\".</p><p>Havia uma família <b>Morak</b> em Glavan, vizinha dos Cholak em 1835, 1850 e 1859 (Morakova = Morak + -ova): veja Georgi Georgiev Morak (n. 1849), que pode ser o avô dela.</p><p>Obs.: a Family Tree do FamilySearch (GNTR-4YL) a mostra como mãe de João, e a carteira de identidade dele de 1934 também diz \"filho de Atanas e Matrona\"; mas o registro de batismo de 1912 dá como mãe Hristina Nikolaeva.</p>",
+      en:"<p>Afanasiy's second wife and João's stepmother. <b>Maiden name proven:</b> in her São Paulo registration of foreigners (1945) she states she was born on <b>18 Mar 1892</b> in Romania, daughter of <b>Vasile Moracov and Fekla Moracov</b> (Vasiliy and Fekla Morakov). She could not read or write (someone signed for her); she lived on Rua Ibitirama, Vila Prudente, and her witness was her husband Atanas Ciolac.</p><p>On the <i>Atlanta</i> (1926) she is 31 and travels with <b>\"Eufrosinia Gulov, 10\"</b>; Sofia's landing certificate (1941) lists \"Gulev Rosina, 10\" among her siblings. So Matrona was probably <b>the widow of a Gulov</b>, and Eufrosinia (Rosina) Gulova, b. ~1915, was her daughter from that first marriage. Her marriage to Afanasiy took place between 1916 and 1922, perhaps outside Glavan: the daughters were born in \"Carbalja\", and the family's last residence was \"Moscovei\".</p><p>There was a <b>Morak</b> family in Glavan, next door to the Cholaks in 1835, 1850 and 1859 (Morakova = Morak + -ova): see Georgi Georgiev Morak (b. 1849), who may be her grandfather.</p><p>Note: the FamilySearch Family Tree (GNTR-4YL) shows her as João's mother, and so does his 1934 identity card (\"son of Atanas and Matrona\"); but his 1912 baptism names his mother as Hristina Nikolaeva.</p>",
+      uk:"<p>Друга дружина Афанасія і мачуха Іоанна. <b>Дівоче прізвище доведено:</b> у реєстрації іноземців Сан-Паулу (1945) вона вказує, що народилася <b>18 березня 1892 р.</b> у Румунії, донька <b>Василя і Феклі Моракових</b> («Vasile Moracov e Fekla Moracov»). Була неписьменна (за неї підписався інший); жила на вулиці Ібітірама у Віла-Пруденті, свідком був чоловік Атанас Чолак («Atanas Ciolac»).</p><p>На пароплаві <i>Atlanta</i> (1926) їй 31 рік, і вона їде з <b>Євфросинією Гуловою («Eufrosinia Gulov, 10»)</b>; у посвідченні про висадку Софії (1941) серед братів і сестер є «Gulev Rosina, 10». Отже, Матрона, імовірно, була <b>вдовою якогось Гулова</b>, а Євфросинія (Розіна) Гулова, нар. бл. 1915, — її донькою від першого шлюбу. Шлюб з Афанасієм був між 1916 і 1922 рр., можливо, не в Главані: доньки народилися в «Carbalja», а останнім місцем проживання родини була «Moscovei» (Московей).</p><p>У Главані жила родина <b>Морак</b>, сусіди Чолаків у 1835, 1850 і 1859 рр. (Моракова = Морак + -ова): див. Георгій Георгієв Морак (нар. 1849), який може бути її дідом.</p><p>Примітка: у Family Tree на FamilySearch (GNTR-4YL) її вказано матір'ю Іоанна, і так само в його посвідченні особи 1934 р. («син Атанаса і Матрони»); але в записі про хрещення 1912 р. мати — Христина Миколаївна.</p>",
+      bg:"<p>Втора съпруга на Атанас и мащеха на Йоан. <b>Моминското име е доказано:</b> в регистрацията на чужденци в Сао Пауло (1945) тя заявява, че е родена на <b>18 март 1892 г.</b> в Румъния, дъщеря на <b>Васил и Текла Моракови</b> („Vasile Moracov e Fekla Moracov“). Била е неграмотна (друг е подписал вместо нея); живяла на улица Ибитирама във Вила Пруденте, а свидетел е съпругът ѝ Атанас Чолак („Atanas Ciolac“).</p><p>На парахода <i>Atlanta</i> (1926) е на 31 години и пътува с <b>Евфросина Гулова („Eufrosinia Gulov, 10“)</b>; в удостоверението за слизане на София (1941) сред братята и сестрите ѝ е „Gulev Rosina, 10“. Значи Матрона вероятно е била <b>вдовица на някой Гулов</b>, а Евфросина (Розина) Гулова, род. ок. 1915, е дъщеря ѝ от първия брак. Бракът с Атанас е между 1916 и 1922 г., може би извън Главан: дъщерите са родени в „Carbalja“, а последното местожителство на семейството е „Moscovei“ (Московей).</p><p>В Главан е живяло семейство <b>Морак</b>, съседи на Чолакови през 1835, 1850 и 1859 г. (Моракова = Морак + -ова): вижте Георги Георгиев Морак (род. 1849), който може да е неин дядо.</p><p>Бележка: във Family Tree на FamilySearch (GNTR-4YL) тя е посочена като майка на Йоан, както и в личната му карта от 1934 г. („син на Атанас и Матрона“); но в акта за кръщение от 1912 г. майката е Христина Николаева.</p>"},
+    src:{pt:"Registro de estrangeiros de Matrona Ciolac, SP, 1945 (Arquivo Nacional); lista do Atlanta, 1926; certificado de desembarque de Sofia, 1941.",en:"Matrona Ciolac's registration of foreigners, São Paulo, 1945 (Arquivo Nacional); Atlanta passenger list, 1926; Sofia's landing certificate, 1941.",uk:"Реєстрація іноземки Матрони Чолак, Сан-Паулу, 1945 (Національний архів Бразилії); список пасажирів «Atlanta», 1926; посвідчення про висадку Софії, 1941.",bg:"Регистрация на чужденка на Матрона Чолак, Сао Пауло, 1945 (Национален архив на Бразилия); списък на пътниците на „Atlanta“, 1926; удостоверение за слизане на София, 1941."}},
+  afanasiy:{row:4,col:4,status:"proven",badge:B.proven,dt:{pt:"n. 12 ago 1887",en:"b. 12 Aug 1887",uk:"нар. 12 серпня 1887",bg:"род. 12 август 1887"},
+    pl:{pt:"Glavan → Vila Prudente, SP",en:"Glavan → Vila Prudente, SP",uk:"Главань → Віла-Пруденті, Сан-Паулу",bg:"Главан → Вила Пруденте, Сао Пауло"},
+    name:{pt:"Afanasiy (Atanas) Ivanov Cholak",en:"Afanasiy (Atanas) Ivanov Cholak",uk:"Афанасій (Атанас) Іванов Чолак",bg:"Атанас (Афанасий) Иванов Чолак"},
+    alt:{pt:"Афанасий Иванов Чолак · \"Atanas Ciolacov\"",en:"Афанасий Иванов Чолак · \"Atanas Ciolacov\"",uk:"Afanasiy (Atanas) Ivanov Cholak · «Atanas Ciolacov»",bg:"Afanasiy (Atanas) Ivanov Cholak · „Atanas Ciolacov“"},
+    notes:{pt:"<p>Casou em <b>26 out 1909</b> em Glavan, aos 22 anos (primeiro casamento dos dois), com Anastasia (Hristina) Nikolaeva Topal. Padrinhos: Ivan Mutafchi e Mark Georgiev Cholak; da noiva, Georgiy Prodanov e Kirill N. Boz. Padre: Nikolai Stoykov.</p><p><b>Pais comprovados (dez 2026)</b> pelos róis de confissão de Glavan: ele vive na casa de <b>Ivan Ivanov Cholak e Anna Afanasieva</b>. Em 1911 tem 22 anos, com a esposa Hristina Nikolaeva (22) e o filho Dimitriy (1 ano, morto); em 1916 tem 27, com Hristina (27) e o filho Ioann (4). Irmãos: Anna (~1899) e Damyan (~1903). O registro de estrangeiros de São Paulo (1939) confirma: <b>filho de \"João Ciolacov e Ana Ciolacov\"</b> (Ivan e Anna), nascido em <b>12 ago 1887</b> na \"Rumania\".</p><p><b>Emigração:</b> passaporte romeno nº 2962, emitido pela polícia de Bucareste em 25 nov 1925, para \"Atanas Ciolac\", operário, casado, nascido em 1887 em \"Glorani\" (= Glavani), distrito de Cetatea Albă (Akkerman); nele também a esposa Matrona (n. 1892). Visto brasileiro gratuito do consulado em Viena (9 dez 1925). Saiu de Trieste no <i>Atlanta</i> em 12 dez 1925 e chegou a Santos em 5 jan 1926 (\"Atanas, 38\"), com os pais, Matrona, João, a enteada Eufrosinia e as filhas Sofia e Anna.</p><p>No Brasil foi operário do <b>Frigorífico Anglo</b>, na Mooca, e morou na Rua Ibitirama, Vila Prudente. Um certificado de 1943 diz que nasceu em \"Pazarji (Rumania)\", o que contradiz o passaporte e ainda não tem explicação.</p><p>O batismo (1886–88) não está online: é o documento a pedir ao arquivo de Odessa.</p><p>Obs.: a Family Tree (GNTR-D5Y) o dá como nascido em 1896 em Vila Prudente, o que está errado.</p>",
+      en:"<p>Married on <b>26 Oct 1909</b> in Glavan, aged 22 (first marriage for both), Anastasia (Hristina) Nikolaeva Topal. Groom's sureties: Ivan Mutafchi and Mark Georgiev Cholak; bride's: Georgiy Prodanov and Kirill N. Boz. Priest: Nikolai Stoykov.</p><p><b>Parents proven (Dec 2026)</b> by the Glavan confession lists: he lives in the household of <b>Ivan Ivanov Cholak and Anna Afanasieva</b>. In 1911 he is 22, with his wife Hristina Nikolaeva (22) and their son Dimitriy (aged 1, died); in 1916 he is 27, with Hristina (27) and their son Ioann (4). Siblings: Anna (~1899) and Damyan (~1903). His São Paulo registration of foreigners (1939) agrees: <b>son of \"João Ciolacov and Ana Ciolacov\"</b> (Ivan and Anna), born on <b>12 Aug 1887</b> in \"Rumania\".</p><p><b>Emigration:</b> Romanian passport no. 2962, issued by the Bucharest police on 25 Nov 1925 to \"Atanas Ciolac\", labourer, married, born 1887 in \"Glorani\" (= Glavani), Cetatea Albă (Akkerman) county; his wife Matrona (b. 1892) is on it too. Free Brazilian visa from the consulate in Vienna (9 Dec 1925). Sailed from Trieste on the <i>Atlanta</i> on 12 Dec 1925 and reached Santos on 5 Jan 1926 (\"Atanas, 38\"), with his parents, Matrona, João, his stepdaughter Eufrosinia and his daughters Sofia and Anna.</p><p>In Brazil he worked at the <b>Frigorífico Anglo</b> meat-packing plant in Mooca and lived on Rua Ibitirama, Vila Prudente. A 1943 certificate gives his birthplace as \"Pazarji (Rumania)\", which contradicts the passport and is still unexplained.</p><p>His baptism (1886–88) is not online: it is the record to request from the Odesa archive.</p><p>Note: the Family Tree (GNTR-D5Y) gives his birth as 1896 in Vila Prudente, which is wrong.</p>",
+      uk:"<p>Одружився <b>26 жовтня 1909 р.</b> у Главані у віці 22 років (перший шлюб для обох) з Анастасією (Христиною) Миколаївною Топал. Поручителі нареченого: Іван Мутафчі та Марк Георгієв Чолак; нареченої — Георгій Проданов і Кирило Н. Боз. Священик: Микола Стойков.</p><p><b>Батьків доведено (грудень 2026)</b> сповідними відомостями Главані: він живе в дворі <b>Івана Іванова Чолака і Анни Афанасіївни</b>. У 1911 р. йому 22 роки, з ним дружина Христина Миколаївна (22) і син Димитрій (1 рік, помер); у 1916 р. — 27, з Христиною (27) і сином Іоанном (4). Сестра і брат: Анна (бл. 1899) і Дам'ян (бл. 1903). Реєстрація іноземців Сан-Паулу (1939) це підтверджує: <b>син «João Ciolacov e Ana Ciolacov»</b> (Івана і Анни), народився <b>12 серпня 1887 р.</b> у «Rumania».</p><p><b>Еміграція:</b> румунський паспорт № 2962, виданий поліцією Бухареста 25 листопада 1925 р. на ім'я «Atanas Ciolac» (Атанас Чолак), робітник, одружений, нар. 1887 р. у «Glorani» (= Главані), повіт Четатя-Албе (Акерман); у паспорті й дружина Матрона (нар. 1892). Безкоштовна бразильська віза від консульства у Відні (9 грудня 1925 р.). Відплив з Трієста на «Atlanta» 12 грудня 1925 р. і прибув до Сантуса 5 січня 1926 р. («Atanas, 38») з батьками, Матроною, Іоанном, падчеркою Євфросинією і доньками Софією та Анною.</p><p>У Бразилії працював робітником на м'ясокомбінаті <b>Frigorífico Anglo</b> у Мооці й жив на вулиці Ібітірама у Віла-Пруденті. У довідці 1943 р. місцем народження вказано «Pazarji (Rumania)» (Пазарджи), що суперечить паспорту і поки не пояснено.</p><p>Запису про його хрещення (1886–88) немає онлайн: саме його треба запитати в Державному архіві Одеської області.</p><p>Примітка: у Family Tree (GNTR-D5Y) помилково вказано народження 1896 р. у Віла-Пруденті.</p>",
+      bg:"<p>Женен на <b>26 октомври 1909 г.</b> в Главан, на 22 години (първи брак и за двамата), за Анастасия (Христина) Николаева Топал. Поръчители на младоженеца: Иван Мутафчи и Марко Георгиев Чолак; на булката — Георги Проданов и Кирил Н. Боз. Свещеник: Никола Стойков.</p><p><b>Родителите са доказани (декември 2026)</b> от изповедните ведомости на Главан: той живее в дома на <b>Иван Иванов Чолак и Анна Афанасиева</b>. През 1911 г. е на 22 години, със съпругата си Христина Николаева (22) и сина си Димитър (на 1 г., починал); през 1916 г. е на 27, с Христина (27) и сина си Йоан (4). Сестра и брат: Анна (ок. 1899) и Дамян (ок. 1903). Регистрацията на чужденци в Сао Пауло (1939) потвърждава: <b>син на „João Ciolacov e Ana Ciolacov“</b> (Иван и Анна), роден на <b>12 август 1887 г.</b> в „Rumania“.</p><p><b>Емиграция:</b> румънски паспорт № 2962, издаден от полицията в Букурещ на 25 ноември 1925 г. на „Atanas Ciolac“ (Атанас Чолак), работник, женен, роден през 1887 г. в „Glorani“ (= Главани), окръг Четатя Албъ (Акерман); в паспорта е и съпругата му Матрона (род. 1892). Безплатна бразилска виза от консулството във Виена (9 декември 1925 г.). Отплава от Триест с „Atlanta“ на 12 декември 1925 г. и пристига в Сантос на 5 януари 1926 г. („Atanas, 38“) с родителите си, Матрона, Йоан, заварената си дъщеря Евфросина и дъщерите си София и Анна.</p><p>В Бразилия работи в месокомбината <b>Frigorífico Anglo</b> в Мока и живее на улица Ибитирама във Вила Пруденте. В удостоверение от 1943 г. за място на раждане е посочено „Pazarji (Rumania)“ (Пазарджи), което противоречи на паспорта и още не е обяснено.</p><p>Актът за кръщението му (1886–88) не е онлайн: него трябва да се поиска от Държавния архив на Одеска област.</p><p>Бележка: във Family Tree (GNTR-D5Y) погрешно е посочено раждане през 1896 г. във Вила Пруденте.</p>"},
+    src:{pt:"Casamento de 1909, scan 250 (Odessa f.37 op.8 d.74); róis de confissão de Glavan, 1911 e 1916; lista do Atlanta, 1926; registro de estrangeiros de SP, 1939, e tradução do passaporte, 1945 (Arquivo Nacional).",en:"1909 marriage, scan 250 (Odesa f.37 op.8 d.74); Glavan confession lists, 1911 and 1916; Atlanta passenger list, 1926; São Paulo registration of foreigners, 1939, and passport translation, 1945 (Arquivo Nacional).",uk:"Запис про шлюб 1909 р., скан 250 (ДАОО ф.37 оп.8 спр.74); сповідні відомості Главані 1911 і 1916 рр.; список пасажирів «Atlanta», 1926; реєстрація іноземців Сан-Паулу, 1939, і переклад паспорта, 1945 (Національний архів Бразилії).",bg:"Акт за брак от 1909 г., скан 250 (Одески архив ф.37 оп.8 д.74); изповедни ведомости на Главан от 1911 и 1916 г.; списък на пътниците на „Atlanta“, 1926; регистрация на чужденци в Сао Пауло, 1939, и превод на паспорта, 1945 (Национален архив на Бразилия)."}},
+  anastasia:{row:4,col:5,status:"proven",pl:GLAVAN,dt:bornc(1887),
+    badge:{pt:"1ª esposa",en:"1st wife",uk:"1-ша дружина",bg:"1-ва съпруга"},
+    name:{pt:"Anastasia (Hristina) Nikolaeva Topal",en:"Anastasia (Hristina) Nikolaeva Topal",uk:"Анастасія (Христина) Миколаївна Топал",bg:"Анастасия (Христина) Николаева Топал"},
+    alt:{pt:"Анастасия Николаева Топал",en:"Анастасия Николаева Топал",uk:"Anastasia (Hristina) Nikolaeva Topal",bg:"Anastasia (Hristina) Nikolaeva Topal"},
+    notes:{pt:"<p>Mãe de João. Chamada \"Anastasia Nikolaeva Topal\", 22 anos, no casamento de 1909, e \"Hristina Nikolaeva\" nos batismos de 1910 e 1912. As três vezes o registro diz primeiro casamento, então é a mesma mulher.</p><p><b>Estava viva na primavera de 1916</b>: \"Христина Ник.\" (Hristina Nik[olaeva]), 27 anos, no rol de confissão (e 22 no de 1911). Não está na lista do navio de 1926, então morreu entre 1916 e 1925. O óbito não está nos livros de Glavan de 1913–1922.</p>",
+      en:"<p>João's mother. Called \"Anastasia Nikolaeva Topal\", 22, at the 1909 marriage, and \"Hristina Nikolaeva\" in the 1910 and 1912 baptisms. Each record says first marriage, so she is the same woman.</p><p><b>She was alive in spring 1916</b>: \"Христина Ник.\" (Hristina Nik[olaeva]), aged 27, in the confession list (and 22 in 1911). She is not on the 1926 ship list, so she died between 1916 and 1925. Her death is not in the Glavan books for 1913–1922.</p>",
+      uk:"<p>Мати Іоанна. У записі про шлюб 1909 р. — «Анастасія Миколаївна Топал», 22 роки, а в записах про хрещення 1910 і 1912 рр. — «Христина Миколаївна». Щоразу вказано перший шлюб, тож це та сама жінка.</p><p><b>Навесні 1916 р. була жива</b>: «Христина Ник.», 27 років, у сповідній відомості (і 22 у 1911 р.). Її немає в списку пасажирів 1926 р., тож вона померла між 1916 і 1925 рр. Запису про смерть немає в книгах Главані за 1913–1922 рр.</p>",
+      bg:"<p>Майка на Йоан. В акта за брак от 1909 г. е „Анастасия Николаева Топал“, на 22 години, а в актовете за кръщение от 1910 и 1912 г. — „Христина Николаева“. Всеки път е отбелязан първи брак, значи е същата жена.</p><p><b>През пролетта на 1916 г. е жива</b>: „Христина Ник.“, на 27 години, в изповедната ведомост (и на 22 през 1911 г.). Не е в корабния списък от 1926 г., значи е починала между 1916 и 1925 г. Смъртта ѝ не е в книгите на Главан за 1913–1922 г.</p>"},
+    src:{pt:"Casamento de 1909; batismo de João, 1912.",en:"1909 marriage; João's 1912 baptism.",uk:"Запис про шлюб 1909 р.; запис про хрещення Іоанна 1912 р.",bg:"Акт за брак от 1909 г.; акт за кръщение на Йоан от 1912 г."}},
+
+  sofia:{row:5,col:1,status:"proven",badge:B.half,alt:B.dau,
+    pl:{pt:"\"Carbalja\" → São Paulo",en:"\"Carbalja\" → São Paulo",uk:"«Carbalja» → Сан-Паулу",bg:"„Carbalja“ → Сао Пауло"},
+    dt:{pt:"n. 22 out 1922",en:"b. 22 Oct 1922",uk:"нар. 22 жовтня 1922",bg:"род. 22 октомври 1922"},
+    name:{pt:"Sofia Ciolac (Chiose)",en:"Sofia Ciolac (Chiose)",uk:"Софія Чолак (Кіосе)",bg:"София Чолак (Киосе)"},
+    notes:{pt:"<p>Meia-irmã de João, filha de Afanasiy e Matrona; \"Sofia Ciolac, 3\" na lista do <i>Atlanta</i> (1926). Nasceu em <b>\"Carbalja\"</b> (lugar ainda não identificado) em 22 out 1922, segundo o certificado de desembarque (1941) e a ficha de 1973; a ficha de 1943 diz 10 mar 1922. A última residência na Romênia foi \"Moscovei\". Depois de casada, Sofia Chiose.</p>",
+      en:"<p>João's half-sister, daughter of Afanasiy and Matrona; \"Sofia Ciolac, 3\" on the <i>Atlanta</i> list (1926). Born in <b>\"Carbalja\"</b> (place not yet identified) on 22 Oct 1922, according to her landing certificate (1941) and her 1973 card; the 1943 card says 10 Mar 1922. The family's last residence in Romania was \"Moscovei\". Married name Sofia Chiose.</p>",
+      uk:"<p>Єдинокровна сестра Іоанна, донька Афанасія і Матрони; «Sofia Ciolac, 3» у списку «Atlanta» (1926). Народилася в <b>«Carbalja»</b> (місце ще не встановлене) 22 жовтня 1922 р., за посвідченням про висадку (1941) і карткою 1973 р.; у картці 1943 р. — 10 березня 1922 р. Останнє місце проживання в Румунії — «Moscovei» (Московей). У шлюбі Софія Кіосе (Chiose).</p>",
+      bg:"<p>Полусестра на Йоан, дъщеря на Атанас и Матрона; „Sofia Ciolac, 3“ в списъка на „Atlanta“ (1926). Родена в <b>„Carbalja“</b> (мястото още не е установено) на 22 октомври 1922 г. според удостоверението за слизане (1941) и картата от 1973 г.; в картата от 1943 г. — 10 март 1922 г. Последното местожителство в Румъния е „Moscovei“ (Московей). Омъжена: София Киосе (Chiose).</p>"},
+    src:{pt:"Registro de estrangeiros de SP, 1943 e 1973; certificado de desembarque, 1941; lista do Atlanta, 1926 (Arquivo Nacional).",en:"São Paulo registration of foreigners, 1943 and 1973; landing certificate, 1941; Atlanta passenger list, 1926 (Arquivo Nacional).",uk:"Реєстрація іноземців Сан-Паулу, 1943 і 1973; посвідчення про висадку, 1941; список пасажирів «Atlanta», 1926 (Національний архів Бразилії).",bg:"Регистрация на чужденци в Сао Пауло, 1943 и 1973; удостоверение за слизане, 1941; списък на пътниците на „Atlanta“, 1926 (Национален архив на Бразилия)."}},
+  annab:{row:5,col:2,status:"proven",badge:B.half,alt:B.dau,
+    pl:{pt:"\"Carbalja\" → São Paulo",en:"\"Carbalja\" → São Paulo",uk:"«Carbalja» → Сан-Паулу",bg:"„Carbalja“ → Сао Пауло"},
+    dt:{pt:"n. 20 mar 1925",en:"b. 20 Mar 1925",uk:"нар. 20 березня 1925",bg:"род. 20 март 1925"},
+    name:{pt:"Anna Ciolac Sarac",en:"Anna Ciolac Sarac",uk:"Анна Чолак Сарач",bg:"Анна Чолак Сарач"},
+    notes:{pt:"<p>Meia-irmã de João, filha de Afanasiy e Matrona; \"Anna Ciolac, 1\" na lista do <i>Atlanta</i> (1926). Nasceu em 20 mar 1925 em \"Carbalja\", \"Rumania – Cetatea Alba\". Casou em 11 out 1947 no registro civil de Vila Prudente com <b>Joan Sarac</b> (n. 1 jan 1915 em \"Dilmene\", Romênia, marceneiro, filho de Stefan Sarac e Stefanida) e passou a assinar Anna Ciolac Sarac.</p>",
+      en:"<p>João's half-sister, daughter of Afanasiy and Matrona; \"Anna Ciolac, 1\" on the <i>Atlanta</i> list (1926). Born on 20 Mar 1925 in \"Carbalja\", \"Rumania – Cetatea Alba\". Married on 11 Oct 1947 at the Vila Prudente civil registry <b>Joan Sarac</b> (b. 1 Jan 1915 in \"Dilmene\", Romania, carpenter, son of Stefan Sarac and Stefanida), becoming Anna Ciolac Sarac.</p>",
+      uk:"<p>Єдинокровна сестра Іоанна, донька Афанасія і Матрони; «Anna Ciolac, 1» у списку «Atlanta» (1926). Народилася 20 березня 1925 р. в «Carbalja», «Rumania – Cetatea Alba» (повіт Четатя-Албе). 11 жовтня 1947 р. у відділі РАЦС Віла-Пруденті одружилася з <b>Іоанном Сарачем (Joan Sarac)</b> (нар. 1 січня 1915 р. у «Dilmene» (Дільмене), Румунія, столяр, син Стефана Сарача і Стефаніди) і стала Анною Чолак Сарач.</p>",
+      bg:"<p>Полусестра на Йоан, дъщеря на Атанас и Матрона; „Anna Ciolac, 1“ в списъка на „Atlanta“ (1926). Родена на 20 март 1925 г. в „Carbalja“, „Rumania – Cetatea Alba“ (окръг Четатя Албъ). На 11 октомври 1947 г. в гражданския регистър на Вила Пруденте се омъжва за <b>Йоан Сарач (Joan Sarac)</b> (род. 1 януари 1915 г. в „Dilmene“ (Дилмене), Румъния, дърводелец, син на Стефан Сарач и Стефанида) и става Анна Чолак Сарач.</p>"},
+    src:{pt:"Registro de estrangeiros de SP (Arquivo Nacional); lista do Atlanta, 1926.",en:"São Paulo registration of foreigners (Arquivo Nacional); Atlanta passenger list, 1926.",uk:"Реєстрація іноземців Сан-Паулу (Національний архів Бразилії); список пасажирів «Atlanta», 1926.",bg:"Регистрация на чужденци в Сао Пауло (Национален архив на Бразилия); списък на пътниците на „Atlanta“, 1926."}},
+  maria:{row:5,col:3,status:"proven",pl:SP,badge:B.half,alt:B.dau,
+    name:{pt:"Maria",en:"Maria",uk:"Марія",bg:"Мария"},
+    dt:{pt:"n. 1929",en:"b. 1929",uk:"нар. 1929",bg:"род. 1929"},
+    notes:{pt:"<p>Meia-irmã de João, nascida já no Brasil.</p>",en:"<p>João's half-sister, born in Brazil.</p>",
+      uk:"<p>Єдинокровна сестра Іоанна, народжена вже в Бразилії.</p>",bg:"<p>Полусестра на Йоан, родена вече в Бразилия.</p>"}},
+  dimitriy:{row:5,col:4,status:"proven",pl:GLAVAN,
+    dt:{pt:"30 jul 1910 – 20 ago 1911",en:"30 Jul 1910 – 20 Aug 1911",uk:"30 липня 1910 – 20 серпня 1911",bg:"30 юли 1910 – 20 август 1911"},
+    badge:{pt:"irmão",en:"brother",uk:"брат",bg:"брат"},
+    name:{pt:"Dimitriy",en:"Dimitriy",uk:"Димитрій",bg:"Димитър"},
+    alt:{pt:"Димитрий",en:"Димитрий",uk:"Dimitriy",bg:"Dimitriy"},
+    notes:{pt:"<p>Primeiro filho de Afanasiy e Hristina. Nasceu em 30 jul 1910 e foi batizado no dia seguinte (registro nº 64); madrinha Maria Mikhailova Arabadzhi. Morreu de disenteria em 20 ago 1911 e foi enterrado em 21 ago (nº 29).</p>",
+      en:"<p>First child of Afanasiy and Hristina. Born 30 Jul 1910 and baptised the next day (record no. 64); godmother Maria Mikhailova Arabadzhi. Died of dysentery on 20 Aug 1911, buried 21 Aug (no. 29).</p>",
+      uk:"<p>Перша дитина Афанасія і Христини. Народився 30 липня 1910 р., охрещений наступного дня (запис № 64); хрещена мати Марія Михайлівна Арабаджі. Помер від дизентерії 20 серпня 1911 р., похований 21 серпня (№ 29).</p>",
+      bg:"<p>Първо дете на Атанас и Христина. Роден на 30 юли 1910 г. и кръстен на следващия ден (запис № 64); кръстница Мария Михайлова Арабаджи. Умира от дизентерия на 20 август 1911 г., погребан на 21 август (№ 29).</p>"},
+    src:{pt:"FamilySearch, volumes 897_1_130 (nascimento) e 897_1_139 (óbito).",en:"FamilySearch volumes 897_1_130 (birth) and 897_1_139 (death).",uk:"FamilySearch, томи 897_1_130 (народження) і 897_1_139 (смерть).",bg:"FamilySearch, томове 897_1_130 (раждане) и 897_1_139 (смърт)."}},
+  joao:{row:5,col:5,status:"proven",key:true,pl:GL_SP,badge:B.proven,
+    name:{pt:"João (Ioann) Cholak / Ciolacov",en:"João (Ioann) Cholak / Ciolacov",uk:"Іоанн (Жуан) Чолак / Чолаков",bg:"Йоан (Жоао) Чолак / Чолаков"},
+    alt:{pt:"Иоанн Чолак",en:"Иоанн Чолак",uk:"João Ciolacov",bg:"João Ciolacov"},
+    dt:{pt:"1 mar 1912 – 9 jan 1987",en:"1 Mar 1912 – 9 Jan 1987",uk:"1 березня 1912 – 9 січня 1987",bg:"1 март 1912 – 9 януари 1987"},
+    notes:{pt:"<p>Nascido em Glavan em 1 mar 1912 pelo calendário juliano (14 mar 1912 no calendário atual), filho de Afanasiy Ivanov Cholak e Hristina Nikolaeva. Batizado em 2 mar 1912 pelo padre Nikolai Stoykov (registro nº 25); padrinhos Mikhail Feodorov Arabadzhi e a filha Marina. Os Arabadzhi eram os padrinhos tradicionais (kumove) da família.</p><p>No rol de confissão de Glavan de 1916 aparece como \"Iоаннъ, 4\" (Ioann, 4), na casa do avô Ivan Ivanov Cholak.</p><p>Chegou a Santos em 5 jan 1926 (\"Joan, 13\"). Ele foi decisivo para a viagem: a emigração subsidiada exigia que a família levasse um filho solteiro de 10 a 14 anos.</p><p><b>No Brasil:</b> carteira de identidade de 1934, já com o nome \"João Cholakov\" na assinatura (nascido em 1 mar 1912 em Glavan, solteiro, comerciário), e carteira de motorista no mesmo ano. Por volta de 1942–44 era motorista da José Fonseca & Cia e morava na Vila Independência. Mudou-se para Santos em 1955; em 1971 trabalhava na Granja Santa Fé, em Parelheiros. Os documentos brasileiros o dão como filho de \"Atanas e Matrona\": Matrona era a madrasta, que o criou.</p><p>Casou com Carmen Sanchez em 18 dez 1937. Morreu em São Paulo em 9 jan 1987.</p>",
+      en:"<p>Born in Glavan on 1 Mar 1912, Julian calendar (14 Mar 1912 in today's calendar), son of Afanasiy Ivanov Cholak and Hristina Nikolaeva. Baptised 2 Mar 1912 by priest Nikolai Stoykov (record no. 25); godparents Mikhail Feodorov Arabadzhi and his daughter Marina. The Arabadzhi were the family's hereditary godparents (kumove).</p><p>In the 1916 Glavan confession list he appears as \"Iоаннъ, 4\" (Ioann, 4), in the household of his grandfather Ivan Ivanov Cholak.</p><p>Arrived in Santos on 5 Jan 1926 (\"Joan, 13\"). He was the key to the journey: subsidised emigration required each family to bring an unmarried son aged 10 to 14.</p><p><b>In Brazil:</b> identity card of 1934, already signed \"João Cholakov\" (born 1 Mar 1912 in Glavan, single, shop worker), and a driving licence the same year. Around 1942–44 he was a driver for José Fonseca & Cia and lived in Vila Independência. He moved to Santos in 1955; in 1971 he worked at Granja Santa Fé in Parelheiros. Brazilian documents call him the son of \"Atanas and Matrona\": Matrona was the stepmother who raised him.</p><p>Married Carmen Sanchez on 18 Dec 1937. Died in São Paulo on 9 Jan 1987.</p>",
+      uk:"<p>Народився в Главані 1 березня 1912 р. за юліанським календарем (14 березня 1912 р. за сучасним), син Афанасія Іванова Чолака і Христини Миколаївни. Охрещений 2 березня 1912 р. священиком Миколою Стойковим (запис № 25); хрещені Михайло Федорович Арабаджі та його донька Марина. Арабаджі були родинними хрещеними (кумами).</p><p>У сповідній відомості Главані 1916 р. записаний як «Iоаннъ, 4», у дворі діда Івана Іванова Чолака.</p><p>Прибув до Сантуса 5 січня 1926 р. («Joan, 13»). Саме він зробив подорож можливою: субсидована еміграція вимагала, щоб родина мала неодруженого сина 10–14 років.</p><p><b>У Бразилії:</b> посвідчення особи 1934 р., уже з підписом «João Cholakov» (Жуан Чолаков; нар. 1 березня 1912 р. у Главані, неодружений, торговий службовець), і водійське посвідчення того ж року. Близько 1942–44 рр. був водієм у фірмі José Fonseca & Cia і жив у Віла-Індепенденсія. 1955 р. переїхав до Сантуса; 1971 р. працював на фермі Granja Santa Fé у Парелейрусі. У бразильських документах він син «Atanas e Matrona» (Атанаса і Матрони): Матрона була мачухою, яка його виростила.</p><p>Одружився з Кармен Санчес 18 грудня 1937 р. Помер у Сан-Паулу 9 січня 1987 р.</p>",
+      bg:"<p>Роден в Главан на 1 март 1912 г. по юлианския календар (14 март 1912 г. по днешния), син на Атанас Иванов Чолак и Христина Николаева. Кръстен на 2 март 1912 г. от свещеник Никола Стойков (запис № 25); кръстници Михаил Феодоров Арабаджи и дъщеря му Марина. Арабаджи са наследствените кумове на семейството.</p><p>В изповедната ведомост на Главан от 1916 г. е записан като „Iоаннъ, 4“, в дома на дядо си Иван Иванов Чолак.</p><p>Пристига в Сантос на 5 януари 1926 г. („Joan, 13“). Именно той прави пътуването възможно: субсидираната емиграция изисква семейството да има неженен син на 10–14 години.</p><p><b>В Бразилия:</b> лична карта от 1934 г., вече с подпис „João Cholakov“ (Жоао Чолаков; роден на 1 март 1912 г. в Главан, неженен, търговски служител), и шофьорска книжка от същата година. Около 1942–44 г. е шофьор във фирмата José Fonseca & Cia и живее във Вила Индепенденсия. През 1955 г. се мести в Сантос; през 1971 г. работи във фермата Granja Santa Fé в Парелейрос. В бразилските документи е син на „Atanas e Matrona“ (Атанас и Матрона): Матрона е мащехата, която го отглежда.</p><p>Жени се за Кармен Санчес на 18 декември 1937 г. Умира в Сао Пауло на 9 януари 1987 г.</p>"},
+    src:{pt:"Registro de nascimento de 1912, scan 149 (Odessa f.897 op.1 d.146; também f.897 op.1 d.139 l.110v); ficha de imigração de SP; carteira de identidade e carteira de motorista de 1934 e registro de estrangeiros (Arquivo Nacional); FamilySearch GNT5-6XS.",
+      en:"1912 birth register, scan 149 (Odesa f.897 op.1 d.146; also f.897 op.1 d.139 l.110v); São Paulo immigration card; 1934 identity card and driving licence, registration of foreigners (Arquivo Nacional); FamilySearch GNT5-6XS.",
+      uk:"Метрична книга 1912 р., скан 149 (ДАОО ф.897 оп.1 спр.146; також ф.897 оп.1 спр.139 арк.110 зв.); імміграційна картка Сан-Паулу; посвідчення особи і водійське посвідчення 1934 р., реєстрація іноземців (Національний архів Бразилії); FamilySearch GNT5-6XS.",
+      bg:"Метрична книга от 1912 г., скан 149 (Одески архив ф.897 оп.1 д.146; също ф.897 оп.1 д.139 л.110 об.); имиграционна карта от Сао Пауло; лична карта и шофьорска книжка от 1934 г., регистрация на чужденци (Национален архив на Бразилия); FamilySearch GNT5-6XS."}},
+  carmen:{row:5,col:6,status:"proven",pl:SP,
+    badge:{pt:"esposa",en:"wife",uk:"дружина",bg:"съпруга"},
+    name:{pt:"Carmen Sanchez",en:"Carmen Sanchez",uk:"Кармен Санчес",bg:"Кармен Санчес"},
+    alt:{pt:"∞ 18 dez 1937",en:"∞ 18 Dec 1937",uk:"∞ 18 грудня 1937",bg:"∞ 18 декември 1937"},
+    notes:{pt:"<p>Casou com João em 18 dez 1937, em São Paulo.</p>",en:"<p>Married João on 18 Dec 1937 in São Paulo.</p>",
+      uk:"<p>Одружилася з Іоанном 18 грудня 1937 р. у Сан-Паулу.</p>",bg:"<p>Омъжва се за Йоан на 18 декември 1937 г. в Сао Пауло.</p>"}},
+
+  desc:{row:6,col:5,span:2,status:"proven",pl:{pt:"Brasil",en:"Brazil",uk:"Бразилія",bg:"Бразилия"},
+    badge:{pt:"privado",en:"private",uk:"приватно",bg:"лична информация"},
+    name:{pt:"Descendentes de João e Carmen",en:"Descendants of João and Carmen",uk:"Нащадки Іоанна і Кармен",bg:"Потомци на Йоан и Кармен"},
+    dt:{pt:"omitidos nesta versão pública",en:"left out of this public version",uk:"не наведено в публічній версії",bg:"пропуснати в публичната версия"},
+    notes:{pt:"<p>Nomes e datas de pessoas vivas ou falecidas recentemente não aparecem nesta versão pública da árvore.</p>",
+      en:"<p>Names and dates of living or recently deceased people are not shown in this public version of the tree.</p>",
+      uk:"<p>Імена й дати живих і нещодавно померлих людей у цій публічній версії дерева не наведено.</p>",
+      bg:"<p>Имената и датите на живи и наскоро починали хора не са показани в тази публична версия на дървото.</p>"}}
+};
+
+const MARRIAGES = [
+  ["prodan","zoya","proven",""],
+  ["petko","mitra","proven",""],
+  ["yanko","stoya","proven",""],
+  ["ivan","anna1","proven",""],
+  ["matrona","afanasiy","proven","∞2"],
+  ["afanasiy","anastasia","proven","∞1"],
+  ["joao","carmen","proven","∞"]
+];
+
+const LINKS = [
+  {f:"nikolai0",t:"prodan",type:"ghost"},
+  {f:"yanko0",t:"petko",type:"ghost"},
+  {f:"gocho0",t:"dobri",type:"ghost"},
+  {f:"prodan",t:"nyagul",type:"proven"},
+  {f:"petko",t:"ivanpetkov",type:"proven"},
+  {f:"docho0",t:"mito",type:"ghost"},
+  {f:"docho0",t:"yanko",type:"ghost"},
+  {f:"dobri",t:"dobrisons",type:"proven"},
+  {f:"moraksr",t:"morakjr",type:"proven"},
+  {f:"morakjr",t:"matrona",type:"hyp",label:"m",myOff:-14},
+  {f:"nyagul",t:"ivannyag",type:"proven"},
+  {f:"yanko",t:"ivan",type:"probable",label:"d"},
+  {f:"ivanpetkov",t:"uncles",type:"hyp"},
+  {f:"yanko",t:"uncles",type:"hyp"},
+  {f:"ivan",t:"afanasiy",type:"proven"},
+  {f:"ivan",t:"bros",type:"proven"},
+  {f:"topal",t:"anastasia",type:"proven"},
+  {u:["afanasiy","anastasia"],t:"dimitriy",type:"proven"},
+  {u:["afanasiy","anastasia"],t:"joao",type:"proven"},
+  {u:["matrona","afanasiy"],t:"sofia",type:"proven"},
+  {u:["matrona","afanasiy"],t:"annab",type:"proven"},
+  {u:["matrona","afanasiy"],t:"maria",type:"proven"},
+  {u:["joao","carmen"],t:"desc",type:"proven"}
+];
+
+const DIRECT = new Set(["desc","carmen","joao","afanasiy","anastasia","ivan","topal","yanko","stoya"]);
+const HTML_LANG = {pt:"pt-BR",en:"en",uk:"uk",bg:"bg"};
+const BUILD = {v:4, date:"2026-12-08T19:35:32-03:00"};  // version stamp: written by .githooks/pre-commit at each commit
+
+/* ---------- Countries / colony per person ----------
+   Codes: ot = Ottoman Empire (Bulgarian lands), ru = Russian Empire (Bessarabia), ro = Kingdom of Romania (Bessarabia),
+   br = Brazil. "?" = probable, ":1926" = from that year. Living in Glavan in 1918 means the country
+   changed around them (Bessarabia joined Romania) without them moving. */
+const CTRY = {
+  nikolai0:["ot?"], yanko0:["ot?"], gocho0:["ot?"], docho0:["ot?"],
+  prodan:["ot","ru:1830"], zoya:["ot?","ru:1830"], petko:["ot?","ru*"], mitra:["ot?","ru*"], dobri:["ot?","ru"],
+  nyagul:["ot?","ru:1830"], ivanpetkov:["ru"], dobrisons:["ru"], mito:["ru"], yanko:["ru"], stoya:["ru"],
+  moraksr:["ot?","ru"], morakjr:["ru"],
+  ivannyag:["ru"], ivan:["ru","ro:1918","br:1926?"], anna1:["ru","ro:1918","br:1926?"], topal:["ru"],
+  bros:["ru","ro:1918"], matrona:["ru*","ro*:1918","br:1926"], afanasiy:["ru","ro:1918","br:1926"], anastasia:["ru"],
+  sofia:["ro*","br:1926"], annab:["ro*","br:1926"], maria:["br"], dimitriy:["ru"],
+  joao:["ru","ro:1918","br:1926"], carmen:["br"], desc:["br"]
+};
+const CT = {
+  pt:{field:"País / colônia", prob:"provável", since:"desde",
+      place:{ot:"Bulgária",ru:"Bessarábia",ro:"Bessarábia",br:"Brasil"},
+      state:{ot:"Império Otomano",ru:"Império Russo",ro:"Romênia"},
+      today:"hoje Ucrânia", todayAlt:"hoje Ucrânia ou Moldávia",
+      tlTitle:"Glavan ao longo do tempo",
+      tl:[["até 1830","Os antepassados vivem em <b>Glavan, na Trácia</b> (região de Haskovo; hoje município de Galabovo, província de Stara Zagora, Bulgária), sob o Império Otomano."],
+          ["1812","A Rússia anexa a Bessarábia. Colonos búlgaros se instalam ali fugindo das guerras russo-turcas (1806–12, 1828–29)."],
+          ["1830","Cerca de 800 famílias deixam o Glavan da Trácia; só 167 chegam à Bessarábia e fundam <b>Glavan(i)</b>. Em 1835 restam 30–33 famílias (157 pessoas); outras chegam de outras colônias em 1834–1847 (Petko Yanchev vem de Taraclia; Dobri Gochov chega em 1845; Yanko Doychev Cholakov, provável avô de Afanasiy, vem da colônia búlgara de Staryi Troyan em 1847). Famílias que voltaram a partir de 1834 fundaram um terceiro Glavan, perto de Silistra."],
+          ["1830–1917","<b>Império Russo</b> (exceto 1856–1878): Glavan é uma colônia búlgara (\"colonos transdanubianos\"), primeiro do distrito colonial do Baixo Budjak, depois do distrito de Akkerman. Igreja da Ascensão desde 1838. Registros em russo; censos (revizskie skazki) de 1835, 1850 e 1859."],
+          ["1856–1878","Pelo Tratado de Paris, o sul da Bessarábia, com Glavan, passa ao <b>Principado da Moldávia</b> (depois Romênia). Os registros têm cabeçalhos em romeno no alfabeto cirílico, como o batismo de Ivan Ivanov em 1861. Em 1878 a região volta à Rússia."],
+          ["1861","19 out: nasce <b>Ioann (Ivan Ivanov Cholak)</b>, filho de Yanko Doychev Cholakov e Stefanida; padrinhos da família Arabadzhi, que também batizará João em 1912. O livro tem cabeçalhos em romeno no alfabeto cirílico (\"Акондичий де метрик пе анул 1861\", Akondichii de metrik pe anul 1861: \"registro de batismos do ano 1861\")."],
+          ["1909–1916","Afanasiy casa com Anastasia (Hristina) Nikolaeva Topal (26 out 1909); o filho <b>Ioann (João)</b> nasce em 1 mar 1912. Os róis de confissão de 1911 e 1916 mostram três gerações na mesma casa: Ivan Ivanov e Anna, Afanasiy e Hristina, e o pequeno Ioann."],
+          ["1918–1940","<b>Reino da Romênia</b>: a Bessarábia se une à Romênia (distrito de Cetatea Albă). Por isso os registros de 1919–1922 estão em romeno."],
+          ["1926","A família de Afanasiy, com os pais Ivan e Anna, emigra para o <b>Brasil</b>: passaporte romeno emitido em Bucareste (25 nov 1925), visto brasileiro em Viena (9 dez), saída de Trieste no navio <i>Atlanta</i> (12 dez 1925) e chegada a Santos em 5 jan 1926. São oito pessoas: Ivan (\"Joan, 64\"), Anna (63), Afanasiy (38), Matrona (31), João (13), a enteada Eufrosinia Gulova (10), Sofia (3) e Anna (1). Na emigração subsidiada de 1925–26 (cerca de 10 mil búlgaros e gagaúzes da Bessarábia), cada família tinha de levar um filho solteiro de 10 a 14 anos; com passaportes romenos, foram registrados como \"romenos\". A família se instala em Vila Prudente, São Paulo. Um Ivan Cholak está na colônia Nova Bessarábia, Santo Anastácio, em 1928–29."],
+          ["1940–1991","<b>União Soviética</b> (RSS da Ucrânia), com ocupação romena em 1941–44."],
+          ["desde 1991","<b>Ucrânia</b>: a aldeia se chama Hlavani, hoje no raion de Bolhrad (até 2020, raion de Artsyz), oblast de Odessa."]],
+      tlNote:"As etiquetas coloridas em cada pessoa mostram por quais países ela passou. Etiqueta tracejada = provável."},
+  en:{field:"Country / colony", prob:"probable", since:"from",
+      place:{ot:"Bulgaria",ru:"Bessarabia",ro:"Bessarabia",br:"Brazil"},
+      state:{ot:"Ottoman Empire",ru:"Russian Empire",ro:"Romania"},
+      today:"today Ukraine", todayAlt:"today Ukraine or Moldova",
+      tlTitle:"Glavan through time",
+      tl:[["until 1830","The ancestors live in <b>Glavan, Thrace</b> (Haskovo region; today Galabovo municipality, Stara Zagora province, Bulgaria), under the Ottoman Empire."],
+          ["1812","Russia annexes Bessarabia. Bulgarian colonists settle there, fleeing the Russo-Turkish wars (1806–12, 1828–29)."],
+          ["1830","About 800 families leave Thracian Glavan; only 167 reach Bessarabia and found <b>Glavan(i)</b>. By 1835 about 30–33 families (157 people) remain; others arrive from other colonies in 1834–1847 (Petko Yanchev from Taraclia; Dobri Gochov in 1845; Yanko Doychev Cholakov, Afanasiy's probable grandfather, from the Bulgarian colony of Staryi Troyan in 1847). Families who went back from 1834 on founded a third Glavan near Silistra."],
+          ["1830–1917","<b>Russian Empire</b> (except 1856–1878): Glavan is a Bulgarian colony (\"Transdanubian settlers\"), first in the Lower Budjak colonial district, later in Akkerman uezd. Church of the Ascension from 1838. Records in Russian; revision censuses (revizskie skazki) in 1835, 1850 and 1859."],
+          ["1856–1878","By the Treaty of Paris, southern Bessarabia, including Glavan, passes to the <b>Principality of Moldavia</b> (later Romania). Registers have Romanian headings in Cyrillic script, like Ivan Ivanov's 1861 baptism. In 1878 the area returns to Russia."],
+          ["1861","19 Oct: birth of <b>Ioann (Ivan Ivanov Cholak)</b>, son of Yanko Doychev Cholakov and Stefanida; godparents from the Arabadzhi family, who would also baptise João in 1912. The register has Romanian headings in Cyrillic script (\"Акондичий де метрик пе анул 1861\", Akondichii de metrik pe anul 1861: \"register of baptisms for the year 1861\")."],
+          ["1909–1916","Afanasiy marries Anastasia (Hristina) Nikolaeva Topal (26 Oct 1909); their son <b>Ioann (João)</b> is born on 1 Mar 1912. The 1911 and 1916 confession lists show three generations in one household: Ivan Ivanov and Anna, Afanasiy and Hristina, and little Ioann."],
+          ["1918–1940","<b>Kingdom of Romania</b>: Bessarabia unites with Romania (Cetatea Albă county). That is why the 1919–1922 records are in Romanian."],
+          ["1926","Afanasiy's family, with his parents Ivan and Anna, emigrates to <b>Brazil</b>: Romanian passport issued in Bucharest (25 Nov 1925), Brazilian visa in Vienna (9 Dec), sailing from Trieste on the <i>Atlanta</i> (12 Dec 1925) and arrival in Santos on 5 Jan 1926. Eight people travel: Ivan (\"Joan, 64\"), Anna (63), Afanasiy (38), Matrona (31), João (13), the stepdaughter Eufrosinia Gulova (10), Sofia (3) and Anna (1). In the subsidised emigration of 1925–26 (about 10,000 Bulgarians and Gagauz from Bessarabia), each family had to bring an unmarried son aged 10 to 14; with Romanian passports, they were recorded as \"Romanians\". The family settles in Vila Prudente, São Paulo. An Ivan Cholak is in the Nova Bessarábia colony, Santo Anastácio, in 1928–29."],
+          ["1940–1991","<b>Soviet Union</b> (Ukrainian SSR), with Romanian occupation in 1941–44."],
+          ["since 1991","<b>Ukraine</b>: the village is called Hlavani, today in Bolhrad raion (Artsyz raion until 2020), Odesa oblast."]],
+      tlNote:"The coloured tags on each person show the countries they lived in. A dashed tag means probable."},
+  uk:{field:"Країна / колонія", prob:"ймовірно", since:"з",
+      place:{ot:"Болгарія",ru:"Бессарабія",ro:"Бессарабія",br:"Бразилія"},
+      state:{ot:"Османська імперія",ru:"Російська імперія",ro:"Румунія"},
+      today:"нині Україна", todayAlt:"нині Україна або Молдова",
+      tlTitle:"Главань у часі",
+      tl:[["до 1830","Предки живуть у <b>Главані у Фракії</b> (Хасківський край; нині община Гилибово, Старозагорська область, Болгарія), під владою Османської імперії."],
+          ["1812","Росія приєднує Бессарабію. Болгарські колоністи оселяються там, рятуючись від російсько-турецьких воєн (1806–12, 1828–29)."],
+          ["1830","Близько 800 родин залишають фракійський Главан; до Бессарабії доходять лише 167 і засновують <b>Главань</b>. У 1835 р. лишається 30–33 родини (157 осіб); інші прибувають з інших колоній у 1834–1847 рр. (Петко Янчев з Тараклії; Добрі Гочов 1845 р.; Янко Дойчев Чолаков, імовірний дід Афанасія, з болгарської колонії Старий Троян 1847 р.). Родини, що повернулися після 1834 р., заснували третій Главан біля Силістри."],
+          ["1830–1917","<b>Російська імперія</b> (крім 1856–1878 рр.): Главань — болгарська колонія («задунайські переселенці»), спершу в Нижньобуджацькому колоніальному окрузі, згодом в Аккерманському повіті. Вознесенська церква з 1838 р. Записи російською; ревізькі казки 1835, 1850 і 1859 рр."],
+          ["1856–1878","За Паризьким миром південна Бессарабія разом з Главанню відходить до <b>Молдавського князівства</b> (згодом Румунії). Метричні книги мають румунські заголовки кирилицею, як запис про хрещення Івана Іванова 1861 р. 1878 р. край повертається до Росії."],
+          ["1861","19 жовтня: народжується <b>Іоанн (Іван Іванов Чолак)</b>, син Янка Дойчева Чолакова і Стефаніди; хрещені з родини Арабаджи, яка 1912 р. хреститиме й Жуана. Книга має румунські заголовки кирилицею («Акондичий де метрик пе анул 1861», Akondichii de metrik pe anul 1861 — «метрична книга за 1861 рік»)."],
+          ["1909–1916","Афанасій одружується з Анастасією (Христиною) Миколаївною Топал (26 жовтня 1909 р.); їхній син <b>Іоанн (Жуан)</b> народжується 1 березня 1912 р. Сповідні відомості 1911 і 1916 рр. показують три покоління в одному дворі: Іван Іванов і Анна, Афанасій і Христина та малий Іоанн."],
+          ["1918–1940","<b>Королівство Румунія</b>: Бессарабія об'єднується з Румунією (повіт Четатя-Албе). Тому записи 1919–1922 рр. румунською."],
+          ["1926","Родина Афанасія разом з його батьками Іваном і Анною емігрує до <b>Бразилії</b>: румунський паспорт, виданий у Бухаресті (25 листопада 1925 р.), бразильська віза у Відні (9 грудня), відплиття з Трієста на кораблі «Atlanta» (12 грудня 1925 р.) і прибуття до Сантуса 5 січня 1926 р. Їде вісім осіб: Іван («Joan, 64»), Анна (63), Афанасій (38), Матрона (31), Іоанн (13), падчерка Євфросинія Гулова (10), Софія (3) і Анна (1). Під час субсидованої еміграції 1925–26 рр. (близько 10 тисяч болгар і гагаузів з Бессарабії) кожна родина мала взяти неодруженого сина 10–14 років; з румунськими паспортами їх записували як «румунів». Родина оселяється у Віла-Пруденті, Сан-Паулу. Іван Чолак живе в колонії Нова Бессарабія, Санту-Анастасіу, у 1928–29 рр."],
+          ["1940–1991","<b>Радянський Союз</b> (Українська РСР), з румунською окупацією 1941–44 рр."],
+          ["з 1991","<b>Україна</b>: село Главані, нині Болградський район (до 2020 р. — Арцизький), Одеська область."]],
+      tlNote:"Кольорові позначки на кожній особі показують країни, в яких вона жила. Пунктирна позначка — ймовірно."},
+  bg:{field:"Държава / колония", prob:"вероятно", since:"от",
+      place:{ot:"България",ru:"Бесарабия",ro:"Бесарабия",br:"Бразилия"},
+      state:{ot:"Османска империя",ru:"Руска империя",ro:"Румъния"},
+      today:"днес Украйна", todayAlt:"днес Украйна или Молдова",
+      tlTitle:"Главан във времето",
+      tl:[["до 1830","Предците живеят в <b>Главан, Тракия</b> (Хасковско; днес община Гълъбово, област Стара Загора, България), под властта на Османската империя."],
+          ["1812","Русия присъединява Бесарабия. Български колонисти се заселват там, бягайки от руско-турските войни (1806–12, 1828–29)."],
+          ["1830","Около 800 семейства напускат тракийския Главан; само 167 стигат до Бесарабия и основават <b>Главан(и)</b>. През 1835 г. остават 30–33 семейства (157 души); други идват от други колонии през 1834–1847 г. (Петко Янчев от Тараклия; Добри Гочов през 1845 г.; Янко Дойчев Чолаков, вероятният дядо на Атанас, от българската колония Стари Троян през 1847 г.). Семейства, върнали се след 1834 г., основават трети Главан край Силистра."],
+          ["1830–1917","<b>Руска империя</b> (без 1856–1878 г.): Главан е българска колония („задунайски преселници“), първо в Долнобуджакския колониален окръг, после в Акерманска околия. Църква „Възнесение Господне“ от 1838 г. Записите са на руски; ревизии (ревизки сказки) от 1835, 1850 и 1859 г."],
+          ["1856–1878","С Парижкия мир Южна Бесарабия, заедно с Главан, преминава към <b>Молдовското княжество</b> (по-късно Румъния). Метричните книги имат румънски заглавия на кирилица, като кръщението на Иван Иванов от 1861 г. През 1878 г. областта се връща на Русия."],
+          ["1861","19 октомври: ражда се <b>Йоан (Иван Иванов Чолак)</b>, син на Янко Дойчев Чолаков и Стефанида; кръстници от семейство Арабаджи, което през 1912 г. ще кръсти и Жоао. Книгата има румънски заглавия на кирилица („Акондичий де метрик пе анул 1861“, Akondichii de metrik pe anul 1861 — „метрична книга за 1861 година“)."],
+          ["1909–1916","Атанас се жени за Анастасия (Христина) Николаева Топал (26 октомври 1909 г.); синът им <b>Йоан (Жоао)</b> се ражда на 1 март 1912 г. Изповедните ведомости от 1911 и 1916 г. показват три поколения в един дом: Иван Иванов и Анна, Атанас и Христина и малкият Йоан."],
+          ["1918–1940","<b>Кралство Румъния</b>: Бесарабия се обединява с Румъния (окръг Четатя Албъ). Затова записите от 1919–1922 г. са на румънски."],
+          ["1926","Семейството на Атанас, с родителите му Иван и Анна, емигрира в <b>Бразилия</b>: румънски паспорт, издаден в Букурещ (25 ноември 1925 г.), бразилска виза във Виена (9 декември), отплаване от Триест с кораба „Atlanta“ (12 декември 1925 г.) и пристигане в Сантос на 5 януари 1926 г. Пътуват осем души: Иван („Joan, 64“), Анна (63), Атанас (38), Матрона (31), Йоан (13), заварената дъщеря Евфросина Гулова (10), София (3) и Анна (1). При субсидираната емиграция от 1925–26 г. (около 10 000 българи и гагаузи от Бесарабия) всяко семейство трябва да води неженен син на 10–14 години; с румънски паспорти са записвани като „румънци“. Семейството се установява във Вила Пруденте, Сао Пауло. Иван Чолак е в колонията Нова Бесарабия, Санто Анастасио, през 1928–29 г."],
+          ["1940–1991","<b>Съветски съюз</b> (Украинска ССР), с румънска окупация през 1941–44 г."],
+          ["от 1991","<b>Украйна</b>: селото се казва Главани, днес в Болградски район (до 2020 г. — Арцизки), Одеска област."]],
+      tlNote:"Цветните етикети при всеки човек показват държавите, в които е живял. Пунктирен етикет = вероятно."}
+};
+// "*" after the code = place in Bessarabia not known (today Ukraine or Moldova); otherwise Bessarabia here means Glavan, today Ukraine.
+const parseC = code => { const m = code.match(/^(\w+)(\*)?(?::(\d{4}))?(\?)?$/); return {c:m[1], anyB:!!m[2], y:m[3], unsure:!!m[4]}; };
+const todayOf = (k, t) => (k.c === "ru" || k.c === "ro") ? (k.anyB ? t.todayAlt : t.today) : "";
+function ctryChips(id){
+  const t = CT[lang];
+  return (CTRY[id]||[]).map(parseC).map(k => {
+    const today = todayOf(k, t), state = t.state[k.c] || "";
+    const tip = ctryPart(k, t);
+    return `<span class="chip c-${k.c}${k.unsure?" unsure":""}" title="${tip}">` +
+      `<b>${t.place[k.c]}${k.unsure?"?":""}</b>` +
+      (today?`<i>${today}</i>`:"") +
+      (state?`<span>${state}${k.y?` · ${k.y}`:""}</span>`:(k.y?`<span>${k.y}</span>`:"")) +
+      `</span>`;
+  }).join('<span class="arr">→</span>');
+}
+function ctryPart(k, t){
+  const today = todayOf(k, t), state = t.state[k.c];
+  return t.place[k.c] + (today?` (${today})`:"") + (state?`, ${state}`:"") +
+         (k.y?` — ${t.since} ${k.y}`:"") + (k.unsure?` — ${t.prob}`:"");
+}
+function ctryText(id){
+  const t = CT[lang];
+  return (CTRY[id]||[]).map(parseC).map(k => ctryPart(k, t)).join(" → ");
+}
+function timelineBox(){
+  const t = CT[lang];
+  return `<div class="box"><h2>${t.tlTitle}</h2><ul class="timeline">` +
+    t.tl.map(([y,txt]) => `<li><span class="yr">${y}</span><span>${txt}</span></li>`).join("") +
+    `</ul><p class="note">${t.tlNote}</p></div>`;
+}
+
+/* ---------- Rendering ---------- */
+const chart = document.getElementById("chart");
+const svg = document.getElementById("links");
+const els = {}, rowEls = [];
+let lang = "pt", selected = "joao";
+const L = o => (o && typeof o === "object") ? (o[lang] ?? o.pt) : (o ?? "");
+
+const ROWS_COUNT = UI.pt.rows.length;
+const WIDE = new Set(["joao","desc","bros","dobrisons"]);   // full width in the phone list view
+const mobileMQ = matchMedia("(max-width:760px)");
+const isMobile = () => mobileMQ.matches;
+const wrap = document.getElementById("chartWrap");
+const aside = document.getElementById("detail");
+const isList = () => wrap.classList.contains("list");
+
+// Build in generation order (label, then that generation's people) so the phone list view reads top to bottom.
+// On wide screens the CSS variables --r / --c place everything in the grid.
+for (let i = 0; i < ROWS_COUNT; i++){
+  const d = document.createElement("div");
+  d.className = "rowlabel";
+  d.style.setProperty("--r", i+1); d.style.setProperty("--c", 1);
+  chart.appendChild(d); rowEls.push(d);
+  for (const [id,p] of Object.entries(P).filter(([,p]) => p.row === i).sort((a,b) => a[1].col - b[1].col)){
+    const c = document.createElement("div");
+    c.className = `card s-${p.status}` + (p.key?" key":"") + (DIRECT.has(id)?" direct":"") + (WIDE.has(id)?" wide":"");
+    c.style.setProperty("--r", p.row+1);
+    c.style.setProperty("--c", `${p.col+1} / span ${p.span||1}`);
+    c.dataset.id = id; c.tabIndex = 0;
+    c.addEventListener("click",()=>show(id,true));
+    c.addEventListener("keydown",e=>{if(e.key==="Enter")show(id,true)});
+    chart.appendChild(c); els[id] = c;
+  }
+}
+
+function renderCards(){
+  for (const [id,p] of Object.entries(P)){
+    els[id].innerHTML = `<div class="nm">${L(p.name)}</div>` +
+      (p.alt?`<div class="alt">${L(p.alt)}</div>`:"") +
+      (p.dt?`<div class="dt">${L(p.dt)}</div>`:"") +
+      (p.pl?`<div class="pl">${L(p.pl)}</div>`:"") +
+      (CTRY[id]?`<div class="ctry">${ctryChips(id)}</div>`:"") +
+      `<span class="badge">${L(p.badge)}</span>`;
+  }
+}
+
+// Card position inside the chart, in unscaled chart pixels (offset* ignores CSS transforms, so zoom doesn't matter).
+function box(id){
+  const e = els[id], l = e.offsetLeft, t = e.offsetTop, w = e.offsetWidth, h = e.offsetHeight;
+  return {l, r:l+w, t, b:t+h, cx:l+w/2};
+}
+const MAR_Y = 34;
+
+function draw(){
+  if (isList()) return;  // no connectors in list view
+  svg.setAttribute("width", chart.offsetWidth);
+  svg.setAttribute("height", chart.offsetHeight);
+  const labels = UI[lang].links;
+  let s = "";
+  for (const [a,b,type,label] of MARRIAGES){
+    const A = box(a), B2 = box(b), y = Math.max(A.t,B2.t)+MAR_Y;
+    const dir = DIRECT.has(a)&&DIRECT.has(b)?" direct":"";
+    s += `<path class="lk t-mar${type==="probable"?" dash":""}${dir}" d="M${A.r} ${y} H${B2.l}"/>`;
+    if (label) s += `<text class="mar" x="${(A.r+B2.l)/2}" y="${y-7}" text-anchor="middle">${label}</text>`;
+  }
+  for (const Lk of LINKS){
+    const T = box(Lk.t), ex = T.cx + (Lk.toOff||0), ey = T.t;
+    let d, lx, ly, sx, anchor = "middle";
+    const dir = (Lk.f?DIRECT.has(Lk.f):Lk.u.every(x=>DIRECT.has(x))) && DIRECT.has(Lk.t) ? " direct":"";
+    if (Lk.same){
+      const F = box(Lk.f), y = F.t + MAR_Y + 14;
+      d = `M${F.r} ${y} H${T.l}`; lx=(F.r+T.l)/2; ly=y-7;
+    } else {
+      let sy;
+      if (Lk.u){ const A = box(Lk.u[0]), B2 = box(Lk.u[1]); sx=(A.r+B2.l)/2; sy=Math.max(A.t,B2.t)+MAR_Y; }
+      else { const F = box(Lk.f); sx=F.cx; sy=F.b; }
+      const my = ey - 30 + (Lk.myOff||0);   // myOff separates parallel horizontal segments
+      d = `M${sx} ${sy} V${my} H${ex} V${ey}`;
+      if (Math.abs(sx-ex)<2){ lx=ex+8; ly=my+4; anchor="start"; } else { lx=(sx+ex)/2; ly=my-6; }
+    }
+    s += `<path class="lk t-${Lk.type}${dir}" d="${d}"/>`;
+    if (Lk.label) s += `<text x="${lx}" y="${ly}" text-anchor="${anchor}">${labels[Lk.label]}</text>`;
+  }
+  svg.innerHTML = s;
+}
+
+function show(id, fromTap){
+  selected = id;
+  const p = P[id], u = UI[lang];
+  document.querySelectorAll(".card.sel").forEach(e=>e.classList.remove("sel"));
+  els[id].classList.add("sel");
+  if (fromTap && isMobile()) aside.classList.add("open");
+  aside.innerHTML =
+    `<button class="closeBtn" type="button" aria-label="${u.close}" title="${u.close}">×</button>
+     <h3>${L(p.name)}</h3>${p.alt?`<div class="alt">${L(p.alt)}</div>`:""}
+     <dl>${p.dt?`<dt>${u.f.dates}</dt><dd>${L(p.dt)}</dd>`:""}${p.pl?`<dt>${u.f.place}</dt><dd>${L(p.pl)}</dd>`:""}${CTRY[id]?`<dt>${CT[lang].field}</dt><dd>${ctryText(id)}</dd>`:""}
+     <dt>${u.f.status}</dt><dd>${u.st[p.status]}</dd></dl>
+     <div class="notes">${L(p.notes)}</div>
+     ${p.src?`<div class="src"><b>${u.f.src}:</b> ${L(p.src)}</div>`:""}`;
+}
+
+function setLang(l){
+  lang = UI[l] ? l : "pt";
+  const u = UI[lang];
+  document.documentElement.lang = HTML_LANG[lang];
+  document.getElementById("langSel").value = lang;
+  document.getElementById("langLabel").textContent = u.langLabel;
+  document.getElementById("h1").textContent = u.h1;
+  document.getElementById("sub").innerHTML = u.sub;
+  ["lgProven","lgProbable","lgHyp","lgGhost","lgMar"].forEach((id,i)=>document.getElementById(id).textContent = u.lg[i]);
+  document.getElementById("focusBtn").textContent = u.focus;
+  document.getElementById("viewBtn").textContent = u.view[isList() ? 1 : 0];
+  for (const [id,key] of [["zIn","in"],["zOut","out"],["zFit","fit"],["zCenter","center"]]){
+    const b = document.getElementById(id); b.title = u.z[key]; b.setAttribute("aria-label", u.z[key]);
+  }
+  document.getElementById("zHint").textContent = u.z.hint;
+  u.rows.forEach((r,i)=>rowEls[i].innerHTML = `<b>${r[0]}</b>${r[1]}`);
+  document.getElementById("info").innerHTML = u.info + timelineBox();
+  document.getElementById("footer").textContent = u.footer;
+  document.getElementById("build").textContent = BUILD.date ? `${u.ver[0]} ${BUILD.v} · ${u.ver[1]} ${new Date(BUILD.date).toLocaleString(HTML_LANG[lang],{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZoneName:"short"})}` : "";
+  renderCards();
+  if (selected) show(selected); else document.getElementById("detail").innerHTML = `<p class="ph">${u.ph}</p>`;
+  try { localStorage.setItem("cholakTreeLang", lang); } catch(e){}
+  requestAnimationFrame(draw);
+}
+
+document.getElementById("langSel").addEventListener("change", e => setLang(e.target.value));
+document.getElementById("focusBtn").addEventListener("click", e => {
+  const on = chart.classList.toggle("focus");
+  e.currentTarget.setAttribute("aria-pressed", on);
+});
+document.getElementById("viewBtn").addEventListener("click", e => {
+  const list = wrap.classList.toggle("list");
+  e.currentTarget.textContent = UI[lang].view[list ? 1 : 0];
+  if (!list) requestAnimationFrame(() => { draw(); apply(); });
+});
+aside.addEventListener("click", e => { if (e.target.closest(".closeBtn")) aside.classList.remove("open"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") aside.classList.remove("open"); });
+
+/* ---------- Pan & zoom (tree view) ---------- */
+const view = {s:1, x:0, y:0};
+let touched = false;                       // once the user moves the tree, don't reset the view on font/resize events
+const zLvl = document.getElementById("zLvl");
+const W = () => wrap.clientWidth, H = () => wrap.clientHeight;
+const CW = () => chart.offsetWidth, CH = () => chart.offsetHeight;
+const fitScale = () => Math.min(W()/CW(), H()/CH()) * 0.98;
+const clampS = s => Math.min(2, Math.max(Math.min(0.35, fitScale()), s));
+
+function apply(){
+  if (isList()) return;
+  // Keep the chart reachable: at most 60px of empty margin; centre it when smaller than the viewport.
+  const m = 60, w = CW()*view.s, h = CH()*view.s;
+  let minX = W()-w-m, maxX = m, minY = H()-h-m, maxY = m;
+  if (minX > maxX) minX = maxX = (W()-w)/2;
+  if (minY > maxY) minY = maxY = (H()-h)/2;
+  view.x = Math.min(maxX, Math.max(minX, view.x));
+  view.y = Math.min(maxY, Math.max(minY, view.y));
+  chart.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.s})`;
+  zLvl.textContent = Math.round(view.s*100) + "%";
+}
+function zoomAt(f, cx, cy){
+  const s2 = clampS(view.s*f), k = s2/view.s;
+  view.x = cx - (cx-view.x)*k; view.y = cy - (cy-view.y)*k; view.s = s2; apply();
+}
+function fit(){
+  view.s = clampS(fitScale()); view.x = (W()-CW()*view.s)/2; view.y = (H()-CH()*view.s)/2; apply();
+}
+function centerOn(id, s){
+  if (s) view.s = clampS(s);
+  const b = box(id), cy = (b.t + els[id].offsetHeight/2);
+  view.x = W()/2 - b.cx*view.s; view.y = H()/2 - cy*view.s; apply();
+}
+function initialView(){
+  // Wide screens: show the whole width (60–100%) from the top. Phones: readable size, centred on João.
+  const s = isMobile() ? 0.75 : Math.min(1, Math.max(0.6, W()/CW()));
+  if (CW()*s <= W()+1){ view.s = s; view.x = (W()-CW()*s)/2; view.y = 0; apply(); }
+  else centerOn("joao", s);
+}
+const zc = (f) => { touched = true; zoomAt(f, W()/2, H()/2); };
+document.getElementById("zIn").addEventListener("click", () => zc(1.25));
+document.getElementById("zOut").addEventListener("click", () => zc(0.8));
+document.getElementById("zFit").addEventListener("click", () => { touched = true; fit(); });
+document.getElementById("zCenter").addEventListener("click", () => { touched = true; centerOn("joao", Math.max(view.s, isMobile() ? 0.75 : 1)); });
+
+// Mouse wheel pans; Ctrl/⌘ + wheel (and trackpad pinch, which sends ctrlKey) zooms.
+// When the tree can't pan any further, the wheel scrolls the page as usual.
+wrap.addEventListener("wheel", e => {
+  if (isList()) return;
+  const r = wrap.getBoundingClientRect();
+  if (e.ctrlKey || e.metaKey){ e.preventDefault(); touched = true; zoomAt(Math.exp(-e.deltaY*0.0025), e.clientX-r.left, e.clientY-r.top); return; }
+  const ox = view.x, oy = view.y;
+  view.x -= e.deltaX; view.y -= e.deltaY; apply();
+  if (view.x !== ox || view.y !== oy){ e.preventDefault(); touched = true; }
+}, {passive:false});
+
+// One finger / mouse drag pans; two fingers pinch-zoom around their midpoint.
+const ptrs = new Map();
+let drag = null, pinch = null, moved = false;
+function startPinch(){
+  const [a,b] = [...ptrs.values()], r = wrap.getBoundingClientRect();
+  pinch = {d:Math.hypot(a.x-b.x, a.y-b.y) || 1, s:view.s, vx:view.x, vy:view.y,
+           mx:(a.x+b.x)/2 - r.left, my:(a.y+b.y)/2 - r.top};
+  moved = true; drag = null;
+}
+wrap.addEventListener("pointerdown", e => {
+  if (isList() || e.target.closest(".zoomctl")) return;
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+  ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if (ptrs.size === 1){ drag = {x:e.clientX, y:e.clientY, vx:view.x, vy:view.y}; moved = false; }
+  else if (ptrs.size === 2) startPinch();
+});
+wrap.addEventListener("pointermove", e => {
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if (ptrs.size === 2 && pinch){
+    const [a,b] = [...ptrs.values()], r = wrap.getBoundingClientRect();
+    const mx = (a.x+b.x)/2 - r.left, my = (a.y+b.y)/2 - r.top;
+    const s2 = clampS(pinch.s * Math.hypot(a.x-b.x, a.y-b.y) / pinch.d), k = s2/pinch.s;
+    view.s = s2; view.x = mx - (pinch.mx - pinch.vx)*k; view.y = my - (pinch.my - pinch.vy)*k;
+    touched = true; apply();
+  } else if (ptrs.size === 1 && drag){
+    const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
+    if (!moved && Math.hypot(dx,dy) > 6){
+      // Capture only once it's really a drag, so a plain tap still reaches the card's click handler.
+      moved = true; touched = true; wrap.setPointerCapture(e.pointerId); wrap.classList.add("dragging");
+    }
+    if (moved){ view.x = drag.vx+dx; view.y = drag.vy+dy; apply(); }
+  }
+});
+function endPtr(e){
+  ptrs.delete(e.pointerId);
+  if (ptrs.size < 2) pinch = null;
+  if (ptrs.size === 1){ const p = [...ptrs.values()][0]; drag = {x:p.x, y:p.y, vx:view.x, vy:view.y}; }
+  if (ptrs.size === 0){ drag = null; wrap.classList.remove("dragging"); }
+}
+wrap.addEventListener("pointerup", endPtr);
+wrap.addEventListener("pointercancel", endPtr);
+// Swallow the click that ends a drag or pinch, so moving the tree never opens a person.
+wrap.addEventListener("click", e => { if (moved){ e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+
+mobileMQ.addEventListener("change", () => { aside.classList.remove("open"); touched = false; requestAnimationFrame(() => { draw(); initialView(); }); });
+let resizeTimer;
+window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => touched ? apply() : initialView(), 80); });
+if (document.fonts) document.fonts.ready.then(() => { draw(); if (!touched) initialView(); });
+
+function initialLang(){
+  const q = new URLSearchParams(location.search).get("lang");
+  if (q && UI[q]) return q;
+  try { const s = localStorage.getItem("cholakTreeLang"); if (s && UI[s]) return s; } catch(e){}
+  const nav = (navigator.language || "pt").slice(0,2).toLowerCase();
+  return UI[nav] ? nav : "pt";
+}
+setLang(initialLang());
+draw();
+initialView();
+</script>
+</body>
+</html>

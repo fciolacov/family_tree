@@ -1,0 +1,57 @@
+<div class="skinbar" id="skinbar">
+  <b>Personalizar</b>
+  <label>Estilo <select id="skSel">
+    <option value="original">Original</option><option value="bordado">Bordado búlgaro</option>
+    <option value="arquivo">Arquivo / livro paroquial</option><option value="jornal">Jornal</option></select></label>
+  <label>Layout <select id="lySel">
+    <option value="grade">Grade de caixas (atual)</option><option value="abas">Abas</option>
+    <option value="coluna">Coluna de leitura</option><option value="esquerda">Detalhes à esquerda</option></select></label>
+  <button type="button" id="thBtn"></button>
+</div>
+<script>
+{
+  const root = document.documentElement, KEY = "cholakSkinSample";
+  let st = {skin:"original", lay:"grade", theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"};
+  try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e){}
+  const q = new URLSearchParams(location.search); for (const k of ["skin","lay","theme"]) if (q.get(k)) st[k] = q.get(k);
+  const sk = document.getElementById("skSel"), ly = document.getElementById("lySel"), th = document.getElementById("thBtn");
+  const redraw = () => { if (typeof draw === "function") { draw(); if (document.fonts) document.fonts.ready.then(draw); } };
+  function applySt(){
+    root.dataset.skin = st.skin; root.dataset.lay = st.lay; root.dataset.theme = st.theme;
+    sk.value = st.skin; ly.value = st.lay; th.textContent = st.theme === "dark" ? "☀ Claro" : "☾ Escuro";
+    try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e){}
+    tabs(); redraw();
+  }
+  // Tabs layout: one button per info box, built again whenever the language changes the boxes.
+  let active = 0, building = false;
+  function tabs(){
+    const info = document.getElementById("info"); if (!info || building) return;
+    building = true;
+    info.querySelector(".tabs")?.remove();
+    const boxes = [...info.querySelectorAll(".box")];
+    if (st.lay === "abas" && boxes.length){
+      active = Math.min(active, boxes.length - 1);
+      const bar = document.createElement("div"); bar.className = "tabs"; bar.setAttribute("role","tablist");
+      boxes.forEach((b, i) => {
+        const btn = document.createElement("button"); btn.type = "button"; btn.setAttribute("role","tab");
+        btn.textContent = b.querySelector("h2")?.textContent || `#${i+1}`;
+        btn.setAttribute("aria-selected", i === active);
+        btn.addEventListener("click", () => { active = i; tabs(); });
+        bar.appendChild(btn); b.classList.toggle("on", i === active);
+      });
+      info.prepend(bar);
+    } else boxes.forEach(b => b.classList.remove("on"));
+    building = false;
+  }
+  sk.addEventListener("change", () => { st.skin = sk.value; applySt(); });
+  ly.addEventListener("change", () => { st.lay = ly.value; applySt(); });
+  th.addEventListener("click", () => { st.theme = st.theme === "dark" ? "light" : "dark"; applySt(); });
+  addEventListener("DOMContentLoaded", () => {
+    // React only when the page re-renders its boxes (language change), not to the tab bar this script adds.
+    const mo = new MutationObserver(muts => { if (muts.some(m => [...m.addedNodes].some(n => n.classList && n.classList.contains("box")))) tabs(); });
+    mo.observe(document.getElementById("info"), {childList:true});
+    applySt();
+  });
+  root.dataset.skin = st.skin; root.dataset.lay = st.lay; root.dataset.theme = st.theme;
+}
+</script>

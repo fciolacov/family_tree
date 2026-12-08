@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cholak · Modelos de layout</title>
+<script src="theme.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a plain, tidy chooser. IDEA: a swatch book of four page designs. PICTURE: each card's mini preview.
+   COLOUR and TYPE: neutral paper so each sample's own colours stand out; Source Serif 4 + Inter.
+   LAYOUT: 2×2 grid of cards, one column on phones. */
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1e2320;--muted:#626b66;--line:#dcdcd4;color-scheme:light}
+:root[data-theme=dark]{--bg:#121413;--card:#1b1e1c;--ink:#e7eae8;--muted:#9ba49f;--line:#303532;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+h1{font:600 clamp(30px,4vw,46px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--muted);max-width:68ch;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:20px}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+a.card:hover,a.card:focus-visible{border-color:var(--ink)}
+.pv{height:170px;display:flex;align-items:center;justify-content:center}
+.body{padding:16px 20px 20px}
+h2{font:600 21px/1.2 "Source Serif 4",serif;margin:0 0 6px}
+.body p{margin:0 0 10px;color:var(--muted)}
+dl{display:grid;grid-template-columns:96px 1fr;gap:3px 10px;margin:0;font-size:14px}
+dt{font-weight:600} dd{margin:0;color:var(--muted)}
+.foot{margin-top:28px;color:var(--muted);font-size:14px}
+.theme-btn{position:fixed;top:14px;right:14px;z-index:9;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <h1>Quatro modelos para a árvore Cholak</h1>
+  <p class="lead">Amostras com a linha direta pública (João → Doycho). Cada uma tem o botão de tema claro/escuro no canto. Escolha um modelo, ou partes de vários, para aplicar à árvore completa.</p>
+  <div class="grid">
+    <a class="card" href="pedigree.html">
+      <div class="pv" style="background:#f6f7f5"><svg width="300" height="130" viewBox="0 0 300 130"><g fill="#fff" stroke="#2f6b4f" stroke-width="1.5"><rect x="10" y="55" width="70" height="20" rx="4"/><rect x="115" y="25" width="70" height="20" rx="4"/><rect x="115" y="85" width="70" height="20" rx="4"/><rect x="220" y="10" width="70" height="16" rx="4"/><rect x="220" y="38" width="70" height="16" rx="4"/><rect x="220" y="76" width="70" height="16" rx="4"/><rect x="220" y="104" width="70" height="16" rx="4" stroke-dasharray="4 3"/></g><path d="M80 65h17V35h18M97 65v30h18M185 35h17V18h18M202 35v11h18M185 95h17V84h18M202 95v17h18" fill="none" stroke="#2f6b4f"/></svg></div>
+      <div class="body"><h2>1 · Pedigree horizontal</h2><p>O formulário clássico de genealogia: uma pessoa à esquerda, os pais se dobrando à direita.</p>
+        <dl><dt>Bom para</dt><dd>ler a linha direta de relance; imprimir</dd><dt>Limite</dt><dd>mostra só os ancestrais diretos, não os ramos laterais</dd></dl></div></a>
+    <a class="card" href="fan.html">
+      <div class="pv" style="background:#f3ecdf"><svg width="260" height="140" viewBox="0 0 260 140"><g stroke="#f3ecdf" stroke-width="2"><path d="M130 135 L60 135 A70 70 0 0 1 200 135Z" fill="#a8231c"/><path d="M40 135 A90 90 0 0 1 130 45 L130 65 A70 70 0 0 0 60 135Z" fill="#a8231c"/><path d="M130 45 A90 90 0 0 1 220 135 L200 135 A70 70 0 0 0 130 65Z" fill="#a8231c"/><path d="M20 135 A110 110 0 0 1 52 57 L66 71 A90 90 0 0 0 40 135Z" fill="#c08a2e"/><path d="M52 57 A110 110 0 0 1 130 25 L130 45 A90 90 0 0 0 66 71Z" fill="#a8231c"/><path d="M130 25 A110 110 0 0 1 208 57 L194 71 A90 90 0 0 0 130 45Z" fill="#e7dcc8"/><path d="M208 57 A110 110 0 0 1 240 135 L220 135 A90 90 0 0 0 194 71Z" fill="#e7dcc8"/></g></svg></div>
+      <div class="body"><h2>2 · Leque bordado</h2><p>Gráfico em leque com as cores do bordado búlgaro: cada anel é uma geração.</p>
+        <dl><dt>Bom para</dt><dd>mostrar o que já se sabe e o que falta; um pôster para a família</dd><dt>Limite</dt><dd>nomes longos ficam pequenos nos anéis externos</dd></dl></div></a>
+    <a class="card" href="journey.html">
+      <div class="pv" style="background:#173a5e"><svg width="300" height="120" viewBox="0 0 300 120"><path d="M10 30 Q60 10 110 35 L100 90 L10 95Z" fill="#e8dcc4"/><path d="M190 80 Q240 60 290 75 L290 115 L190 115Z" fill="#e8dcc4"/><path d="M40 60 C70 30 100 40 90 70 S180 110 250 88" fill="none" stroke="#e0603e" stroke-width="3" stroke-dasharray="6 5"/><circle cx="40" cy="60" r="5" fill="#e0603e"/><circle cx="90" cy="70" r="5" fill="#e0603e"/><circle cx="250" cy="88" r="5" fill="#e0603e"/></svg></div>
+      <div class="body"><h2>3 · Jornada (história)</h2><p>Um mapa da rota Trácia → Bessarábia → Santos e um capítulo por geração, com o ano em destaque.</p>
+        <dl><dt>Bom para</dt><dd>contar a história a quem não conhece genealogia; celular</dd><dt>Limite</dt><dd>não mostra as hipóteses e os ramos como gráfico</dd></dl></div></a>
+    <a class="card" href="register.html">
+      <div class="pv" style="background:#d9ccb0"><svg width="300" height="130" viewBox="0 0 300 130"><rect x="30" y="8" width="240" height="114" fill="#f1e6cc"/><text x="150" y="30" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#9e2b20">Поколѣніе I</text><path d="M45 38h210" stroke="#9e2b20" stroke-width="2"/><g stroke="#c9b48d"><path d="M45 56h210M45 74h210M45 92h210M45 110h210M75 40v72M150 40v72M205 40v72"/></g></svg></div>
+      <div class="body"><h2>4 · Livro paroquial</h2><p>Uma página de livro de registro: colunas pautadas, títulos em vermelho, cada linha com sua prova.</p>
+        <dl><dt>Bom para</dt><dd>conferir fontes e status; quem pesquisa</dd><dt>Limite</dt><dd>é uma tabela: as ligações entre pessoas ficam implícitas</dd></dl></div></a>
+  </div>
+  <p class="foot">O layout atual (grade com zoom e cartões por geração) continua o mais completo para ramos e hipóteses. Uma combinação possível: o modelo atual como tela principal, com abas para o Leque e a Jornada.</p>
+</main>
+</body>
+</html>

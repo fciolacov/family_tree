@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo 1 · Pedigree</title>
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm reference chart, like a genealogist's printed pedigree form.
+   IDEA: the classic "ahnentafel" form: one person on the left, parents doubling to the right.
+   PICTURE: the bracketed chart itself, filling the first screen.
+   COLOUR and TYPE: white paper, ink, forest green for proven, ochre for probable; Source Serif 4 + Inter.
+   LAYOUT: chart full width with horizontal scroll on phones; detail panel below. */
+:root{--bg:#fff;--panel:#f6f7f5;--ink:#1c2420;--muted:#5f6b65;--line:#c9d1cc;--proven:#2f6b4f;--prob:#b07a1e;--ghost:#8a948f;color-scheme:light}
+:root[data-theme=dark]{--bg:#121714;--panel:#1b221e;--ink:#e6ece8;--muted:#9aa8a0;--line:#34403a;--proven:#6fbf95;--prob:#e0ad55;--ghost:#7d8a84;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+header{padding:32px max(5vw,16px) 8px;max-width:1240px}
+h1{font:600 clamp(28px,4vw,44px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;color:var(--muted);max-width:68ch}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0 0;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:22px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+.wrap{overflow-x:auto;padding:16px max(5vw,16px) 8px}
+.chart{position:relative;display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));grid-template-rows:repeat(16,50px);column-gap:44px;min-width:1100px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.slot{display:flex;align-items:center}
+.p{width:100%;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:8px;padding:7px 10px;cursor:pointer;font-size:13px;line-height:1.3;text-align:left;color:inherit;font-family:inherit}
+.p:hover,.p:focus-visible{outline:2px solid var(--c);outline-offset:1px}
+.p b{display:block;font-weight:600;font-size:13.5px}
+.p small{color:var(--muted)}
+.p.ghost{border-style:dashed;border-left-style:solid}
+.p.none{border-style:dashed;border-left-width:1px;color:var(--muted);cursor:default;background:transparent;font-size:12px}
+.p .no{float:right;color:var(--muted);font-size:11px}
+.p.sel{box-shadow:0 0 0 2px var(--c)}
+.gen{position:sticky;top:0;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.heads{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));column-gap:44px;min-width:1100px}
+#det{margin:16px max(5vw,16px) 40px;max-width:760px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
+#det h2{font:600 22px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 4px}
+#det .cy{color:var(--muted);margin:0 0 10px}
+#det dl{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin:0 0 10px;font-size:14px}
+#det dt{color:var(--muted)} #det dd{margin:0}
+.theme-btn{position:fixed;top:14px;right:14px;z-index:9;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.back{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="index.html">← todos os modelos</a>
+  <h1>Pedigree: os antepassados de João Cholak</h1>
+  <p>Cada coluna é uma geração: pai acima, mãe abaixo. Números de Ahnentafel (pai = 2n, mãe = 2n+1). Clique numa pessoa.</p>
+  <div class="legend"><span><i style="color:var(--proven)"></i>Comprovado</span><span><i style="color:var(--prob)"></i>Muito provável</span><span><i style="color:var(--ghost);border-top-style:dashed"></i>Deduzido do patronímico</span></div>
+</header>
+<div class="wrap">
+  <div class="heads"><div class="gen">Geração 1</div><div class="gen">Pais</div><div class="gen">Avós</div><div class="gen">Bisavós</div><div class="gen">Trisavós</div></div>
+  <div class="chart" id="chart"><svg id="lines"></svg></div>
+</div>
+<section id="det"></section>
+<script src="data.js"></script>
+<script>
+{
+  const chart = document.getElementById("chart"), svg = document.getElementById("lines");
+  const col = {proven:"var(--proven)",probable:"var(--prob)",ghost:"var(--ghost)",none:"var(--line)"};
+  const els = {};
+  for (let g = 0; g < 5; g++){
+    const n0 = 2 ** g, span = 16 / n0;
+    for (let k = 0; k < n0; k++){
+      const n = n0 + k, f = FAM[n];
+      if (g === 4 && !f && !FAM[n ^ 1]) continue;          // last column: only filled couples
+      const slot = document.createElement("div");
+      slot.className = "slot"; slot.style.gridColumn = g + 1; slot.style.gridRow = `${k*span+1} / span ${span}`;
+      const b = document.createElement(f ? "button" : "div");
+      const s = f ? f.s : "none";
+      b.className = "p " + s; b.style.setProperty("--c", col[s]);
+      b.innerHTML = f ? `<span class="no">${n}</span><b>${f.n}</b><small>${f.y} · ${f.p}</small>`
+                      : `<span class="no">${n}</span>${FAM[n >> 1] ? (n % 2 ? "mãe" : "pai") + " de " + FAM[n >> 1].n.split(" ")[0] + ": " : ""}a pesquisar`;
+      if (f){ b.type = "button"; b.addEventListener("click", () => show(n)); }
+      slot.appendChild(b); chart.appendChild(slot); els[n] = b;
+    }
+  }
+  function draw(){
+    const r0 = chart.getBoundingClientRect(); let h = "";
+    for (const n in els){
+      if (n < 2) continue;
+      const c = els[n >> 1]; if (!c) continue;
+      const a = c.getBoundingClientRect(), b = els[n].getBoundingClientRect();
+      const x1 = a.right - r0.left, y1 = a.top + a.height/2 - r0.top, x2 = b.left - r0.left, y2 = b.top + b.height/2 - r0.top, xm = x1 + 22;
+      const s = FAM[n] ? FAM[n].s : "none";
+      h += `<path d="M${x1} ${y1}H${xm}V${y2}H${x2}" fill="none" stroke="${col[s]}" stroke-width="1.6" ${s==="ghost"||s==="none"?'stroke-dasharray="4 4"':""}/>`;
+    }
+    svg.innerHTML = h;
+  }
+  function show(n){
+    const f = FAM[n];
+    for (const k in els) els[k].classList.toggle("sel", +k === n);
+    document.getElementById("det").innerHTML = `<h2>${f.n}</h2><p class="cy">${f.cy} (${f.lat})</p>
+      <dl><dt>Datas</dt><dd>${f.d}</dd><dt>Lugar</dt><dd>${f.p}</dd><dt>Status</dt><dd>${STATUS[f.s]}</dd><dt>Nº</dt><dd>${n}</dd></dl><p>${f.t}</p>`;
+  }
+  const ro = new ResizeObserver(draw); ro.observe(chart);
+  show(1);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo 4 · Livro paroquial</title>
+<script src="theme.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: archival, exact; every line traceable to a source.
+   IDEA: a page of a 19th-century Orthodox metric book: ruled columns, red headings, brown ink.
+   PICTURE: the ledger table itself, one generation per page section.
+   COLOUR and TYPE: aged paper, iron-gall brown ink, rubric red; night = the same book by lamplight. EB Garamond.
+   LAYOUT: one centred book page; on phones every row becomes a labelled block. */
+:root{--bg:#d9ccb0;--page:#f1e6cc;--ink:#3a2a1a;--muted:#7a6448;--red:#9e2b20;--rule:#c9b48d;color-scheme:light}
+:root[data-theme=dark]{--bg:#16110c;--page:#231b13;--ink:#eadbbf;--muted:#b39c7a;--red:#e0695a;--rule:#4a3a28;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "EB Garamond",Georgia,serif}
+.page{max-width:1080px;margin:clamp(12px,3vw,40px) auto;background:var(--page);padding:clamp(20px,4vw,56px);box-shadow:0 2px 0 var(--rule),0 18px 40px #0003;border-radius:2px}
+.back{font-size:15px;color:var(--muted)}
+h1{font-weight:600;font-size:clamp(30px,4.5vw,48px);line-height:1.05;margin:10px 0 4px;color:var(--red);text-align:center;text-wrap:balance}
+.sub{text-align:center;color:var(--muted);font-style:italic;margin:0 0 26px}
+h2{font-weight:600;font-size:22px;color:var(--red);margin:30px 0 6px;border-bottom:2px solid var(--red);padding-bottom:4px}
+h2 small{color:var(--muted);font-weight:400;font-style:italic;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-weight:600;color:var(--red);text-align:left;font-size:14px;border-bottom:1px solid var(--rule);padding:6px 8px;vertical-align:bottom}
+th span{display:block;color:var(--muted);font-weight:400;font-style:italic}
+td{border-bottom:1px solid var(--rule);border-left:1px solid var(--rule);padding:8px;vertical-align:top}
+td:first-child{border-left:0;text-align:right;color:var(--red);width:44px}
+td b{font-weight:600}
+.cy{font-style:italic;color:var(--muted);display:block;font-size:15px}
+.st{white-space:nowrap;font-size:14px}
+.st.proven::before{content:"✓ ";color:#2f6b4f}.st.probable::before{content:"≈ ";color:#b07a1e}.st.ghost::before{content:"? ";color:var(--muted)}
+.note{margin-top:28px;font-style:italic;color:var(--muted);font-size:15px;border-top:1px solid var(--rule);padding-top:10px}
+.theme-btn{position:fixed;top:14px;right:14px;z-index:9;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--rule);background:var(--page);color:var(--ink);font:500 15px "EB Garamond",serif;cursor:pointer}
+@media(max-width:640px){
+  thead{display:none} tr{display:block;border-bottom:1px solid var(--rule);padding:8px 0}
+  td{display:block;border:0;padding:2px 0 2px 7.5em;position:relative;width:auto!important;text-align:left!important}
+  td::before{content:attr(data-l);position:absolute;left:0;width:7em;color:var(--red);font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="index.html">← todos os modelos</a>
+  <h1>Метрическая книга рода Чолаковых</h1>
+  <p class="sub">Metricheskaya kniga roda Cholakovykh: livro de registro da família Cholak, de Glavan, Bessarábia</p>
+  <div id="book"></div>
+  <p class="note">✓ comprovado por documento · ≈ muito provável · ? deduzido do patronímico. Datas antes de 1918 pelo calendário juliano, como nos livros paroquiais.</p>
+</div>
+<script src="data.js"></script>
+<script>
+{
+  const GENS = [["Поколѣніе I","Geração I",[1]],["Поколѣніе II","Geração II: pais",[2,3]],["Поколѣніе III","Geração III: avós",[4,5,6]],
+                ["Поколѣніе IV","Geração IV: bisavós",[8,9,10]],["Поколѣніе V","Geração V: trisavós",[16]]];
+  const parents = n => [n*2, n*2+1].map(k => FAM[k] ? FAM[k].n.split(" (")[0].split(" ")[0] : "—").join(" e ");
+  const head = `<thead><tr><th>№</th><th>Имя<span>Nome</span></th><th>Рожденіе<span>Nascimento</span></th><th>Мѣсто<span>Lugar</span></th><th>Родители<span>Pais</span></th><th>Свидѣтельство<span>Prova</span></th></tr></thead>`;
+  document.getElementById("book").innerHTML = GENS.map(([cy, pt, ids]) => {
+    const latin = {"Поколѣніе I":"Pokolenie I","Поколѣніе II":"Pokolenie II","Поколѣніе III":"Pokolenie III","Поколѣніе IV":"Pokolenie IV","Поколѣніе V":"Pokolenie V"}[cy];
+    return `<h2>${cy} <small>(${latin}) · ${pt}</small></h2><table>${head}<tbody>` + ids.map(n => { const f = FAM[n];
+      return `<tr><td data-l="№">${n}</td><td data-l="Nome"><b>${f.n}</b><span class="cy">${f.cy} (${f.lat})</span></td><td data-l="Nascimento">${f.d}</td>
+        <td data-l="Lugar">${f.p}</td><td data-l="Pais">${parents(n)}</td><td data-l="Prova"><span class="st ${f.s}">${STATUS[f.s]}</span></td></tr>`; }).join("") + `</tbody></table>`;
+  }).join("");
+}
+</script>
+</body>
+</html>
