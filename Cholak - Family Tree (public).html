@@ -213,7 +213,7 @@
 </div>
 
 <section class="info" id="info"></section>
-<footer id="footer"></footer>
+<footer><span id="footer"></span><br><span id="build"></span></footer>
 
 <script>
 /* ---------- Interface texts ---------- */
@@ -231,6 +231,7 @@ const UI = {
     st:{proven:"Comprovado",probable:"Provável",hyp:"Hipótese",ghost:"Deduzido do patronímico"},
     rows:[["séc. XVIII","deduzidos do patronímico"],["~1756–1810","colonos de Glavan (1830–1845)"],["~1804–1835","avô de Afanasiy"],["~1841–1865","pai de Afanasiy"],["~1885–1895",""],["1910–1929",""],["depois de 1937",""]],
     links:{a:"(a) mesma pessoa?",b:"(b) pai provável",c:"(c) pai?",d:"(d) pai muito provável",m:"avô?"},
+    ver:["Versão","commit de"],
     footer:"Baseado em livros paroquiais de Glavan, censos e listas de imigração (pesquisa atualizada em dez 2026). Versão pública: dados de pessoas vivas ou falecidas recentemente foram omitidos. Datas antes de 1918 seguem o calendário juliano, como nos livros paroquiais.",
     info:`
 <div class="box"><h2>Linha direta</h2><table>
@@ -278,6 +279,7 @@ const UI = {
     st:{proven:"Proven",probable:"Probable",hyp:"Hypothesis",ghost:"Inferred from the patronymic"},
     rows:[["18th c.","inferred from patronymics"],["~1756–1810","Glavan colonists (1830–1845)"],["~1804–1835","Afanasiy's grandfather"],["~1841–1865","Afanasiy's father"],["~1885–1895",""],["1910–1929",""],["after 1937",""]],
     links:{a:"(a) same person?",b:"(b) probable father",c:"(c) father?",d:"(d) very probable father",m:"grandfather?"},
+    ver:["Version","committed"],
     footer:"Based on Glavan parish registers, censuses and immigration lists (research updated Dec 2026). Public version: details of living or recently deceased people are left out. Dates before 1918 follow the Julian calendar, as in the parish registers.",
     info:`
 <div class="box"><h2>Direct line</h2><table>
@@ -325,6 +327,7 @@ const UI = {
     st:{proven:"Доведено",probable:"Ймовірно",hyp:"Гіпотеза",ghost:"Виведено з імені по батькові"},
     rows:[["XVIII ст.","виведені з імен по батькові"],["~1756–1810","колоністи Главані (1830–1845)"],["~1804–1835","дід Афанасія"],["~1841–1865","батько Афанасія"],["~1885–1895",""],["1910–1929",""],["після 1937",""]],
     links:{a:"(a) та сама особа?",b:"(b) імовірний батько",c:"(c) батько?",d:"(d) дуже ймовірний батько",m:"дід?"},
+    ver:["Версія","коміт від"],
     footer:"На основі метричних книг Главані, ревізьких казок і імміграційних списків (дослідження оновлено в грудні 2026 р.). Публічна версія: дані живих і нещодавно померлих людей не наведено. Дати до 1918 р. подано за юліанським календарем, як у метричних книгах.",
     info:`
 <div class="box"><h2>Пряма лінія</h2><table>
@@ -372,6 +375,7 @@ const UI = {
     st:{proven:"Доказано",probable:"Вероятно",hyp:"Хипотеза",ghost:"Изведено от бащиното име"},
     rows:[["XVIII в.","изведени от бащините имена"],["~1756–1810","колонисти в Главан (1830–1845)"],["~1804–1835","дядото на Атанас"],["~1841–1865","бащата на Атанас"],["~1885–1895",""],["1910–1929",""],["след 1937",""]],
     links:{a:"(a) същото лице?",b:"(b) вероятен баща",c:"(c) баща?",d:"(d) много вероятен баща",m:"дядо?"},
+    ver:["Версия","къмит от"],
     footer:"Въз основа на метричните книги на Главан, преброявания и имиграционни списъци (проучването е обновено през декември 2026 г.). Публична версия: данните за живи и наскоро починали хора са пропуснати. Датите преди 1918 г. са по юлианския календар, както в метричните книги.",
     info:`
 <div class="box"><h2>Пряка линия</h2><table>
@@ -768,6 +772,7 @@ const LINKS = [
 
 const DIRECT = new Set(["desc","carmen","joao","afanasiy","anastasia","ivan","topal","yanko","stoya"]);
 const HTML_LANG = {pt:"pt-BR",en:"en",uk:"uk",bg:"bg"};
+const BUILD = {v:4, date:"2026-12-08T19:35:32-03:00"};  // version stamp: written by .githooks/pre-commit at each commit
 
 /* ---------- Countries / colony per person ----------
    Codes: ot = Ottoman Empire (Bulgarian lands), ru = Russian Empire (Bessarabia), ro = Kingdom of Romania (Bessarabia),
@@ -1002,6 +1007,7 @@ function setLang(l){
   u.rows.forEach((r,i)=>rowEls[i].innerHTML = `<b>${r[0]}</b>${r[1]}`);
   document.getElementById("info").innerHTML = u.info + timelineBox();
   document.getElementById("footer").textContent = u.footer;
+  document.getElementById("build").textContent = BUILD.date ? `${u.ver[0]} ${BUILD.v} · ${u.ver[1]} ${new Date(BUILD.date).toLocaleString(HTML_LANG[lang],{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",timeZoneName:"short"})}` : "";
   renderCards();
   if (selected) show(selected); else document.getElementById("detail").innerHTML = `<p class="ph">${u.ph}</p>`;
   try { localStorage.setItem("cholakTreeLang", lang); } catch(e){}
