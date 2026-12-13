@@ -1,0 +1,19 @@
+<style id="focus">
+/* ===== Sample: likely relatives in the middle, the rest faded by relevance ===== */
+.card,.lk{transition:opacity .25s ease,filter .25s ease}
+[data-fade] .card.tier3{opacity:.55}
+[data-fade] .card.tier4{opacity:.3;filter:grayscale(1)}
+[data-fade] .lk.tier3{opacity:.4}
+[data-fade] .lk.tier4{opacity:.18}
+[data-fade] .card.tier3:hover,[data-fade] .card.tier4:hover,[data-fade] .card.sel,[data-fade] .card:focus-visible{opacity:1;filter:none}
+[data-hide] .card.tier4,[data-hide] .lk.tier4{visibility:hidden}
+.fc-bar{position:fixed;left:14px;bottom:14px;z-index:40;display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:calc(100vw - 28px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 10px;box-shadow:0 6px 24px #0003;font-size:13px}
+.fc-bar button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.fc-key{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--muted);padding:0 32px 10px}
+.fc-key span{display:inline-flex;gap:6px;align-items:center}
+.fc-key i{display:inline-block;width:14px;height:14px;border:2px solid var(--proven);border-radius:3px;background:var(--card)}
+.fc-key .k3 i{opacity:.55} .fc-key .k4 i{opacity:.3;filter:grayscale(1)}
+.fc-show{display:none}
+[data-hide] .fc-show,[data-mode=c] .fc-show{display:inline-flex}
+@media (max-width:760px){.fc-bar{position:static;margin:10px}.fc-key{padding:0 12px 8px}}
+</style>

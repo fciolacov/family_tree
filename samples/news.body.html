@@ -1,0 +1,122 @@
+<div class="nw-modal" id="nwModal" role="dialog" aria-modal="true" aria-labelledby="nwMTitle">
+  <div class="nw-dialog">
+    <h2 id="nwMTitle">Novidades na pesquisa</h2>
+    <p class="nw-sub">O que mudou na árvore desde a sua última visita.</p>
+    <ul class="nw-list" id="nwMList"></ul>
+    <div class="nw-foot"><span class="nw-date" id="nwMVer"></span><button type="button" id="nwMOk">Entendi</button></div>
+  </div>
+</div>
+<aside class="nw-drawer" id="nwDrawer" aria-label="Novidades">
+  <button type="button" class="closeX" id="nwDClose" aria-label="Fechar">×</button>
+  <h2>Últimas descobertas</h2>
+  <ul class="nw-list" id="nwDList"></ul>
+</aside>
+<div class="nw-bar" id="nwBar">
+  <b>Amostra · novidades:</b>
+  <button type="button" data-m="a">A · Popup ao abrir</button>
+  <button type="button" data-m="b">B · Faixa + caixa no topo</button>
+  <button type="button" data-m="c">C · Painel lateral + marcas na árvore</button>
+  <button type="button" id="nwReset" title="Esquecer o que já foi visto">↺ Como na 1ª visita</button>
+</div>
+<script>
+{
+  // News items: newest first. "ids" are the people the item changed, so the reader can jump to them.
+  const NEWS = [
+    {id:"2026-12-13", date:"13 dez 2026", title:"Censo de 1835 de Staryi Troyan",
+     text:"Uma nova foto do morador de Glavan mostra, na colônia de onde Yanko veio, a família 113: <b>Yani Chulakov, 12 anos</b> (n. ~1823), com os irmãos Gospodin e Milo e a mãe viúva Todora. Pode ser o nosso Yanko, mas ali o pai se chama <b>Dancho</b>, não Doycho.",
+     ids:[["docho0","Doycho"],["yanko","Yanko"]]},
+    {id:"2026-12-b", date:"dez 2026", title:"Batismo de 1861 e censo de 1850",
+     text:"Ioann, nascido em 19 out 1861, filho de <b>Yanko (Ioann) Doychev Cholakov</b>: muito provavelmente Ivan Ivanov, o pai de Afanasiy. Yanko veio de Staryi Troyan para Glavan em 1847.",
+     ids:[["yanko","Yanko"],["ivan","Ivan Ivanov"]]},
+    {id:"2026-12-a", date:"dez 2026", title:"Róis de confissão de 1911 e 1916",
+     text:"Afanasiy aparece na casa de <b>Ivan Ivanov Cholak e Anna Afanasieva</b>, com as idades certas nos dois anos: isso prova quem eram os pais dele.",
+     ids:[["ivan","Ivan Ivanov"],["anna1","Anna"],["afanasiy","Afanasiy"]]},
+    {id:"2026-12-0", date:"dez 2026", title:"Registros brasileiros (Arquivo Nacional)",
+     text:"A ficha de 1939 de Afanasiy dá o nascimento em 12 ago 1887 e os pais \"João e Ana\"; a de Matrona prova que ela era filha de Vasile e Fekla Moracov.",
+     ids:[["afanasiy","Afanasiy"],["matrona","Matrona"]]}
+  ];
+  const root = document.documentElement, KM = "cholakNewsSample", KS = "cholakNewsSeen";
+  let mode = "a"; try { mode = localStorage.getItem(KM) || "a"; } catch(e){}
+  const q = new URLSearchParams(location.search); if (q.get("news")) mode = q.get("news");
+  let seen = ""; try { seen = localStorage.getItem(KS) || ""; } catch(e){}
+  const isNew = n => !seen || n.id > seen;
+  const unseen = () => NEWS.filter(isNew).length;
+  const $ = id => document.getElementById(id);
+
+  function nwItem(n){
+    return `<li class="nw-item${isNew(n)?" new":""}"><div class="nw-date">${n.date}${isNew(n)?'<span class="nw-new">NOVO</span>':""}</div>
+      <div class="nw-title">${n.title}</div><p class="nw-text">${n.text}</p>
+      <div class="nw-go">${n.ids.map(([id,lab]) => `<button type="button" data-go="${id}">Ver ${lab} na árvore →</button>`).join("")}</div></li>`;
+  }
+  function nwGoTo(id){
+    $("nwModal").classList.remove("open"); $("nwDrawer").classList.remove("open");
+    if (typeof show !== "function") return;
+    touched = true; show(id); centerOn(id, Math.max(view.s, 1));
+    document.querySelector(".chart-wrap").scrollIntoView({behavior:"smooth", block:"center"});
+  }
+  function nwMarkSeen(){ seen = NEWS[0].id; try { localStorage.setItem(KS, seen); } catch(e){} nwRender(); }
+
+  // Header button, next to the theme button
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "newsBtn"; btn.innerHTML = 'Novidades <span class="dot"></span>';
+  $("themeBtn").before(btn);
+  btn.addEventListener("click", () => {
+    if (mode === "a") $("nwModal").classList.add("open");
+    else if (mode === "b") $("nwBox")?.scrollIntoView({behavior:"smooth", block:"start"});
+    else $("nwDrawer").classList.add("open");
+  });
+
+  // B: banner under the header
+  const banner = document.createElement("div"); banner.className = "nw-banner"; banner.id = "nwBanner";
+  document.querySelector("header").after(banner);
+
+  function nwBoxRender(){
+    const info = $("info"); if (!info) return;
+    $("nwBox")?.remove();
+    if (mode !== "b") return;
+    const d = document.createElement("div"); d.className = "box nw-box"; d.id = "nwBox";
+    d.innerHTML = `<h2>Últimas descobertas</h2><ul class="nw-list">${NEWS.map(nwItem).join("")}</ul>`;
+    info.prepend(d);
+  }
+  function nwRender(){
+    root.dataset.news = mode;
+    const k = unseen(), dot = btn.querySelector(".dot");
+    dot.textContent = k; dot.hidden = !k;
+    $("nwMList").innerHTML = NEWS.map(nwItem).join("");
+    $("nwDList").innerHTML = NEWS.map(nwItem).join("");
+    $("nwMVer").textContent = typeof BUILD !== "undefined" ? `Versão ${BUILD.v}` : "";
+    const n = NEWS[0];
+    banner.innerHTML = isNew(n)
+      ? `<span class="nw-new">NOVO</span><span class="nw-txt"><b>${n.date}:</b> ${n.title}. Yani Chulakov, 12 anos, no censo de 1835: o nosso Yanko?</span>
+         <button type="button" data-go="${n.ids[0][0]}">Ver na árvore</button><button type="button" id="nwAll">Todas as novidades ↓</button><button type="button" class="x" id="nwBX" aria-label="Fechar">×</button>`
+      : "";
+    banner.style.display = isNew(n) && mode === "b" ? "" : "none";
+    document.querySelectorAll(".card.nw-mark").forEach(e => e.classList.remove("nw-mark"));
+    NEWS.filter(isNew).forEach(x => x.ids.forEach(([id]) => document.querySelector(`.card[data-id="${id}"]`)?.classList.add("nw-mark")));
+    document.querySelectorAll("#nwBar [data-m]").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === mode));
+    nwBoxRender();
+    if (typeof draw === "function") draw();
+  }
+
+  document.addEventListener("click", e => {
+    const g = e.target.closest("[data-go]"); if (g){ nwGoTo(g.dataset.go); return; }
+    if (e.target.id === "nwAll") $("nwBox")?.scrollIntoView({behavior:"smooth", block:"start"});
+    if (e.target.id === "nwBX") nwMarkSeen();
+    if (e.target.id === "nwMOk") { $("nwModal").classList.remove("open"); nwMarkSeen(); }
+    if (e.target.id === "nwDClose") { $("nwDrawer").classList.remove("open"); nwMarkSeen(); }
+    if (e.target.id === "nwModal") $("nwModal").classList.remove("open");
+    const m = e.target.closest("#nwBar [data-m]");
+    if (m){ mode = m.dataset.m; try { localStorage.setItem(KM, mode); } catch(e){} nwRender();
+      if (mode === "a" && unseen()) $("nwModal").classList.add("open"); }
+    if (e.target.id === "nwReset"){ seen = ""; try { localStorage.removeItem(KS); } catch(e){} nwRender(); if (mode === "a") $("nwModal").classList.add("open"); }
+  });
+  addEventListener("keydown", e => { if (e.key === "Escape"){ $("nwModal").classList.remove("open"); $("nwDrawer").classList.remove("open"); } });
+
+  // The page rebuilds #info when the language changes: put the box back.
+  new MutationObserver(muts => { if (muts.some(m => [...m.addedNodes].some(n => n.classList && n.classList.contains("box") && n.id !== "nwBox"))) nwBoxRender(); })
+    .observe($("info"), {childList:true});
+
+  nwRender();
+  if (mode === "a" && unseen()) $("nwModal").classList.add("open");
+}
+</script>

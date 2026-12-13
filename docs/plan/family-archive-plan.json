@@ -1,0 +1,195 @@
+{
+  "title": "Family Archive Plan",
+  "headFont": "Cambria",
+  "bodyFont": "Calibri",
+  "palette": {
+    "ink": "1E2A2F", "paper": "F6F1E7", "paper2": "EDE4D2", "card": "FDFBF6",
+    "soft": "4A5559", "accent": "A14A24", "teal": "2B6466", "line": "D8CCB4",
+    "onDark": "F3ECDD", "onDarkSoft": "C9D3CF", "eyebrowDark": "E59A6E", "hl": "F1DCCB"
+  },
+  "slides": [
+    {
+      "type": "cover", "bg": "ink",
+      "eyebrow": "Cholak family research · December 2026",
+      "title": "Family Archive Plan",
+      "lead": "How to store, protect, catalog and link every record, photo and finding, with a download and extraction pipeline that spends tokens only where they matter.",
+      "notes": "A plan for turning the research folders into a sustainable archive: storage, rights, catalog, search, extraction, links, backups, growth and the order of work."
+    },
+    {
+      "type": "stats",
+      "eyebrow": "Starting point", "title": "Where the files are today",
+      "cards": [
+        { "big": "4.1 GB", "text": "Raw work files in the research work folder: page lists, thumbnails, crops, JSON." },
+        { "big": "3,449", "text": "Downloaded church-book page images, organized by year and book." },
+        { "big": "99", "text": "Key record images saved in Downloads, named by place, year, event, people and page." },
+        { "big": "2", "text": "Tree pages, private and public, both edited by hand and mirrored manually." }
+      ],
+      "lead": "The gaps: there is no single catalog, so where each fact came from lives in file names, the checked list and the handoff notes. The record images can’t be linked from the pages.",
+      "notes": "Today’s state. The work is good, but its memory is scattered across file names, CHECKED.md and the handoff file, and the public page is a hand-edited copy of the private one."
+    },
+    {
+      "type": "cards", "bg": "paper2",
+      "eyebrow": "What we want", "title": "Four goals for the archive",
+      "cards": [
+        { "title": "Sustainable", "text": "One source of truth. Every page, note and list is generated from it, so nothing is mirrored by hand." },
+        { "title": "Protected", "text": "Living people, applications and archive copies stay private. Public pages show only what may be shared." },
+        { "title": "Linkable", "text": "Every fact on the tree points to its evidence: a FamilySearch page, a photo or an archive citation." },
+        { "title": "Lean", "text": "Scripts do the mechanical work. Small models triage, and the large model only judges." }
+      ],
+      "notes": "These four goals drive every choice in the rest of the plan."
+    },
+    {
+      "type": "table",
+      "eyebrow": "Storage", "title": "Three storage layers",
+      "cols": [18, 28, 28, 26],
+      "header": ["Layer", "What it holds", "Where", "Protection"],
+      "rows": [
+        ["**Raw**\nabout 4 GB, can be downloaded again", "Whole books, thumbnails, crops, page lists", "Local disk, by book: raw/<TH-group>/full/0140.jpg", "Never in git, never linked"],
+        ["**Evidence**\n100 to 500 files", "Family photos, documents, archive copies that prove a fact", "Cloudflare R2, private bucket (10 GB free, no download fees)", "Worker + Cloudflare Access: only invited emails, one-time code login"],
+        ["**Catalog**\na few MB of text", "Metadata, transcriptions, coverage, people", "The git repository, folder catalog/", "Fields visibility and living decide what reaches the public page"]
+      ],
+      "note": "Evidence files are stored under their SHA-256 hash, with web (1600 px) and thumbnail versions: no duplicates, and links that can’t be guessed. The readable name lives in the catalog. R2 keys are DPAPI-encrypted, like the Gemini key.",
+      "notes": "FamilySearch images don’t need the evidence layer: they are linked, not hosted. That keeps the R2 bucket small: mainly photos and archive copies."
+    },
+    {
+      "type": "cards", "bg": "paper2",
+      "eyebrow": "Rights and privacy", "title": "Link what we don’t own, host what we do",
+      "cards": [
+        { "title": "FamilySearch", "text": "Link to the exact page, even on the public page. Never re-host copies. Viewers need a free account, and some images open only at a Family History Center." },
+        { "title": "Family photos", "text": "Ours to host, noting who took each one. In Brazil a photo is protected for 70 years after publication, so most photos taken before about 1955 are free." },
+        { "title": "Archive copies", "text": "Each state archive has its own terms. Its copies stay private by default, and the public page shows only the citation: fond, opis, file, sheet." }
+      ],
+      "lead": "Living people stay private everywhere. **Pending:** check these rules under Brazilian law (copyright, image rights, LGPD) and European law (GDPR, deceased persons, simple-photo rights), and under Ukrainian and Moldovan law.",
+      "notes": "The catalog gets a rights field per item, so when the legal check is done the rule changes in one place and the build applies it everywhere. This is a general reading of the law, not legal advice."
+    },
+    {
+      "type": "table",
+      "eyebrow": "Catalog", "title": "One catalog as the source of truth",
+      "cols": [22, 20, 58],
+      "header": ["File in catalog/", "One entry per", "Key fields"],
+      "rows": [
+        ["**sources.jsonl**", "Book or image group", "TH id, archive fond/opis/file, village, year, record type, FamilySearch link"],
+        ["**coverage.jsonl**", "Reading done", "Source, pages, book part, surnames searched, result; replaces the checked list, negative results included"],
+        ["**images.jsonl**", "Image or photo", "SHA-256, source, scan, entry number, people, fs_ark, fs_access, photographer, rights, visibility"],
+        ["**entries.jsonl**", "Extracted record", "Original Cyrillic + Latin + translation, Julian and Gregorian dates, confidence, model that read it, who checked it"],
+        ["**people.json**", "Person", "Id, names, relations, living flag, evidence ids"],
+        ["**names.json**", "Name group", "Spelling variants and equivalents, such as Cholak, Ciolac, Ciolacov, Чолак (Cholak), and Ioann = Ivan = João"]
+      ],
+      "note": "Plain text in git: every change has a history and can be compared. The confidence field keeps proven, probable and hypothesis apart.",
+      "notes": "JSONL means one JSON object per line: easy to append, easy to diff, and readable by scripts without a database server."
+    },
+    {
+      "type": "flow", "bg": "paper2",
+      "eyebrow": "Build", "title": "Every page is generated from the catalog",
+      "steps": [
+        { "title": "catalog/", "text": "Sources, coverage, images, entries, people, names" },
+        { "title": "build.ps1", "text": "Applies the visibility, living and rights rules, then writes the outputs" }
+      ],
+      "outputs": ["Private tree page", "Public tree page (filtered)", "“Latest discoveries” panel", "research/*.md notes", "SQLite search index"],
+      "lead": "This ends the manual mirroring of the public copy, the most fragile step today. A fix made once in the catalog reaches every page in four languages.",
+      "notes": "The SQLite index is derived, not versioned: it can be rebuilt from the JSONL files at any time."
+    },
+    {
+      "type": "rows",
+      "eyebrow": "Search", "title": "Names first, embeddings later",
+      "rows": [
+        { "k": "Phonetic keys", "v": "Daitch-Mokotoff Soundex, made for Slavic and Eastern European names, computed on the Latin transliteration. Cholak, Chelak and Chulakov land together." },
+        { "k": "Name table", "v": "names.json lists spellings and equivalents across scripts and languages. It powers search and is reused by every reader." },
+        { "k": "Full-text index", "v": "SQLite FTS5 over transcriptions and notes. One small file, rebuilt by the build, with no server needed." },
+        { "k": "Embeddings", "v": "Not now. Hundreds of records, mostly proper names, which embeddings match poorly; image embeddings don’t help with handwriting. Revisit for free-text notes, where Gemini embeddings are cheap." }
+      ],
+      "notes": "The real search problem here is spelling variation of the same name across Russian, Romanian, Bulgarian and Portuguese records. Phonetic keys plus an equivalence table solve it directly."
+    },
+    {
+      "type": "table", "bg": "paper2",
+      "eyebrow": "Download and extraction", "title": "A tiered pipeline: cheap first, costly last",
+      "cols": [20, 30, 50],
+      "header": ["Tier", "Who", "Task"],
+      "rows": [
+        ["**0 · No model**", "PowerShell scripts (existing)", "Download, thumbnails, contact sheets, blank pages, hashes, crops. Checks coverage first."],
+        ["**1 · Triage**", "Gemini Flash (Batch API, half price) or a Haiku agent", "Classify pages. Answer “is a variant of X on this crop, in which row?” as fixed-schema JSON."],
+        ["**2 · Transcription**", "Sonnet reader agent or Gemini Pro", "Transcribe only the flagged entries, on crops of about 1500 px."],
+        ["**3 · Judgment**", "Opus, the main session", "Prove relationships and update the catalog. Never reads whole pages."],
+        ["**Double read**", "Gemini Pro + Sonnet", "Key entries only, read independently. Disagreements go to review."]
+      ],
+      "highlight": [5],
+      "notes": "Most pages never reach tier 2: triage discards them. The expensive model only sees the few entries that matter."
+    },
+    {
+      "type": "grid",
+      "eyebrow": "Token economy", "title": "Six rules for scripts and agents",
+      "cards": [
+        { "title": "Never re-read", "text": "A page already in coverage.jsonl is skipped before any model call." },
+        { "title": "Structured output", "text": "Every model answers in JSON with a fixed schema, written straight to the catalog." },
+        { "title": "Small images", "text": "Column crops of three pages, about 1500 px, instead of whole spreads." },
+        { "title": "Short reports", "text": "Agents write their findings to files and return ten lines at most to the chat." },
+        { "title": "Right-sized models", "text": "Split agents: page-triage on Haiku, metric-book-reader on Sonnet." },
+        { "title": "Token stays home", "text": "The FamilySearch session token is used only in tier 0 and never reaches an agent." }
+      ],
+      "notes": "These rules keep the large model’s context for reasoning, not for pixels."
+    },
+    {
+      "type": "cards", "bg": "paper2",
+      "eyebrow": "Links", "title": "What each page links to",
+      "cards": [
+        { "title": "Private tree", "text": "FamilySearch facts link to the exact image page.\nPhotos and archive copies open from the evidence store, files.<domain>/e/<hash>, after a one-time email code.\nShows everyone, living people included." },
+        { "title": "Public tree", "text": "FamilySearch facts link to the image page too.\nArchive copies show only the citation. Old photos without living people can appear when their rights allow.\nNo living people, applications or certificate numbers." }
+      ],
+      "lead": "Both pages come from the same catalog, so a link added once appears in both, filtered by the visibility and rights fields.",
+      "notes": "Restricted FamilySearch images get a small note, “opens at a Family History Center”, from the fs_access field."
+    },
+    {
+      "type": "tablecards",
+      "eyebrow": "Backup", "title": "3-2-1: three copies, two media, one off-site",
+      "cols": [24, 38, 38],
+      "header": ["Copy", "What", "Where"],
+      "rows": [
+        ["**1 · Working**", "Everything", "Local disk D: (300 GB free)"],
+        ["**2 · Cloud**", "Raw files, evidence, photos", "Google Drive (G:)"],
+        ["**3 · Evidence store**", "Photos and evidence", "Cloudflare R2"],
+        ["**Catalog**", "All text and metadata", "git, pushed to GitHub"]
+      ],
+      "cards": [
+        { "title": "Drive space", "text": "Move Drive’s cache from C: (6 GB free) to D:. Check the account quota: the raw 4.1 GB nearly fills 6 GB." },
+        { "title": "Copy, don’t mirror", "text": "Drive sync deletes what you delete. Use rclone copy with a backup folder, on a schedule, for both Drive and R2." }
+      ],
+      "notes": "rclone works with Google Drive and R2, so one scheduled script covers both cloud copies and never deletes anything."
+    },
+    {
+      "type": "table", "bg": "paper2",
+      "eyebrow": "Growth", "title": "Each part has room, and a next step",
+      "cols": [20, 26, 26, 28],
+      "header": ["Part", "Room today", "Tight when", "Next step"],
+      "rows": [
+        ["**Catalog**", "Tens of thousands of records", "Several people edit at once", "Cloudflare D1 + an edit screen"],
+        ["**Evidence store**", "10 GB free", "Many photos", "About $0.015 per GB a month"],
+        ["**Tree page**", "A few thousand people", "The page gets heavy", "One JSON per person: an app"],
+        ["**Extraction**", "Triage before reading", "Many books", "Batch API, parallel agents"],
+        ["**Other families**", "Prefixed ids", "Sharing with other sites", "GEDCOM 7 export and import"]
+      ],
+      "note": "Because the catalog is the single source, moving from JSONL to D1 or from a page to an app changes no data.",
+      "notes": "GEDCOM 7 is the standard exchange format read by FamilySearch, MyHeritage and Ancestry."
+    },
+    {
+      "type": "steps",
+      "eyebrow": "Order of work", "title": "Six steps, then growth",
+      "steps": [
+        "Catalog schema, then migrate the 99 key images, the checked list and the handoff",
+        "build.ps1: both tree pages, the discoveries panel and the research notes",
+        "Split the agents (triage on Haiku, reader on Sonnet) and add the coverage filter",
+        "R2 + Worker + Access: needs a Cloudflare account and, ideally, a domain",
+        "Backups: move the Drive cache to D:, check the quota, schedule rclone",
+        "Legal check of the rights rules under Brazilian and European law"
+      ],
+      "note": "Later, when needed: Cloudflare D1 with an edit screen, a per-person app, GEDCOM 7 export.",
+      "notes": "Steps 1 to 3 need nothing new. Step 4 needs your Cloudflare account. Step 6 can run in parallel at any time."
+    },
+    {
+      "type": "statement", "bg": "accent",
+      "eyebrow": "Next",
+      "title": "Start with the catalog",
+      "lead": "Step 1 is already under way: the scan numbers in the key image names match the saved page lists, so each image can get its exact FamilySearch link without a new download or a session token.",
+      "notes": "Once the catalog exists, every later step reads from it: the build, the agents, the links and the backups."
+    }
+  ]
+}

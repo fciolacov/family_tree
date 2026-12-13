@@ -1,0 +1,70 @@
+<div class="fc-bar" id="fcBar">
+  <b>Amostra · organização do grafo:</b>
+  <button type="button" data-m="a">A · Linha ao centro + desbotar</button>
+  <button type="button" data-m="b">B · Só desbotar (posições atuais)</button>
+  <button type="button" data-m="c">C · Linha ao centro + ocultar descartados</button>
+  <button type="button" data-m="0">Como está hoje</button>
+</div>
+<script>
+(() => {
+  // Relevance tiers: 1 direct line, 2 close family, 3 other Glavan branches (context), 4 ruled out / unlikely
+  const TIER = {
+    desc:1, carmen:1, joao:1, afanasiy:1, anastasia:1, ivan:1, topal:1, yanko:1, stoya:1, docho0:1,
+    mito:2, anna1:2, bros:2, uncles:2, matrona:2, sofia:2, annab:2, maria:2, dimitriy:2,
+    moraksr:3, morakjr:3, prodan:3, zoya:3, nikolai0:3, nyagul:3, petko:3, mitra:3, yanko0:3, dobri:3, gocho0:3,
+    ivannyag:4, dobrisons:4, ivanpetkov:4
+  };
+  // Layout with the line in the middle column: Doycho above Yanko, Prodan's branch to the left, Petko's and Dobri's to the right.
+  const CENTER = {
+    nikolai0:[0,1], yanko0:[0,5], gocho0:[0,7],
+    prodan:[1,1], zoya:[1,2], docho0:[1,4], petko:[1,5], mitra:[1,6], dobri:[1,7],
+    nyagul:[2,1], moraksr:[2,2], mito:[2,3], yanko:[2,4], stoya:[2,5], ivanpetkov:[2,6], dobrisons:[2,7],
+    ivannyag:[3,1], morakjr:[3,2], uncles:[3,3], ivan:[3,4], anna1:[3,5], topal:[3,6]
+  };
+  const root = document.documentElement, KEY = "cholakFocusSample";
+  let mode = "a"; try { mode = localStorage.getItem(KEY) || "a"; } catch(e){}
+  const q = new URLSearchParams(location.search); if (q.get("focus")) mode = q.get("focus");
+  let showOut = false;
+
+  // Key under the legend
+  const key = document.createElement("div"); key.className = "fc-key";
+  key.innerHTML = `<span><i></i> linha direta e família próxima</span><span class="k3"><i></i> outros ramos Cholak de Glavan (contexto)</span>
+    <span class="k4"><i></i> descartados ou pouco prováveis</span><button type="button" class="fc-show" id="fcShow"></button>
+    <span>· passe o mouse ou clique para ver normal</span>`;
+  document.querySelector(".toolbar").after(key);
+
+  for (const [id,t] of Object.entries(TIER)) els[id]?.classList.add("tier"+t);
+
+  const tierOf = ids => Math.max(...ids.map(i => TIER[i] || 1));
+  const ends = MARRIAGES.map(m => [m[0], m[1]]).concat(LINKS.map(L => L.f ? [L.f, L.t] : [...L.u, L.t]));
+  const draw0 = draw;
+  draw = function(){
+    draw0();
+    svg.querySelectorAll("path").forEach((p, i) => { const e = ends[i]; if (e) p.classList.add("tier" + tierOf(e)); });
+  };
+
+  function place(){
+    for (const [id,p] of Object.entries(P)){
+      const [r,c] = (mode === "a" || mode === "c") && CENTER[id] ? CENTER[id] : [p.row, p.col];
+      els[id].style.setProperty("--r", r+1);
+      els[id].style.setProperty("--c", `${c+1} / span ${p.span||1}`);
+    }
+  }
+  function apply(){
+    if (mode === "0") delete root.dataset.fade; else root.dataset.fade = "1";
+    root.dataset.mode = mode;
+    if (mode === "c" && !showOut) root.dataset.hide = "1"; else delete root.dataset.hide;
+    key.style.display = mode === "0" ? "none" : "";
+    document.getElementById("fcShow").textContent = showOut ? "Ocultar descartados" : "Mostrar descartados (3)";
+    document.querySelectorAll("#fcBar [data-m]").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === mode));
+    place(); draw();
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest("#fcBar [data-m]");
+    if (b){ mode = b.dataset.m; try { localStorage.setItem(KEY, mode); } catch(e){} apply(); }
+    if (e.target.id === "fcShow"){ showOut = !showOut; apply(); }
+  });
+  apply();
+  if (document.fonts) document.fonts.ready.then(draw);
+})();
+</script>

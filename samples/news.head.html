@@ -1,0 +1,45 @@
+<style id="news">
+/* ===== Sample: three ways to show the latest discoveries ===== */
+.newsBtn{position:relative;white-space:nowrap;min-height:34px}
+.newsBtn .dot{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:var(--accent);color:#fff;font:700 11px/18px system-ui;text-align:center;padding:0 4px}
+.newsBtn .dot[hidden]{display:none}
+.nw-list{list-style:none;margin:0;padding:0}
+.nw-item{border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:0 0 14px}
+.nw-item.new{border-left-color:var(--accent)}
+.nw-date{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.nw-new{background:var(--accent);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:4px}
+.nw-title{font-weight:600;margin:2px 0}
+.nw-text{margin:0 0 6px}
+.nw-go{display:flex;flex-wrap:wrap;gap:6px}
+.nw-go button{font-size:12.5px;padding:3px 9px}
+
+/* A: popup */
+.nw-modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#0007;padding:16px}
+.nw-modal.open{display:flex}
+.nw-dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:22px 24px;box-shadow:0 20px 60px #0006}
+.nw-dialog h2{margin:0 0 4px}
+.nw-dialog .nw-sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.nw-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
+
+/* B: banner + box at the top of the reading column */
+.nw-banner{display:none;margin:0 32px 14px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;background:var(--panel);align-items:center;gap:12px;flex-wrap:wrap}
+[data-news=b] .nw-banner{display:flex}
+.nw-banner .nw-txt{flex:1 1 300px}
+.nw-banner .x{border:0;background:none;font-size:18px;color:var(--muted);padding:2px 6px}
+.nw-box h2::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:8px;vertical-align:middle}
+
+/* C: side drawer + marks on the cards */
+.nw-drawer{position:fixed;top:0;right:0;bottom:0;z-index:45;width:min(400px,92vw);background:var(--panel);color:var(--ink);border-left:1px solid var(--line);box-shadow:-10px 0 40px #0004;
+  padding:20px 22px;overflow:auto;transform:translateX(105%);transition:transform .25s ease}
+.nw-drawer.open{transform:none}
+.nw-drawer h2{margin:0 0 14px;padding-right:36px}
+.nw-drawer .closeX{position:absolute;top:14px;right:14px;width:34px;height:34px;padding:0;font-size:20px}
+[data-news=c] .card.nw-mark::after{content:"NOVO";position:absolute;top:-9px;right:8px;background:var(--accent);color:#fff;font:700 9.5px/1 system-ui;letter-spacing:.05em;padding:3px 6px;border-radius:4px;box-shadow:0 1px 3px #0003}
+[data-lang=en] .card.nw-mark::after{content:"NEW"}
+
+/* the sample's switcher */
+.nw-bar{position:fixed;left:14px;bottom:14px;z-index:40;display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:calc(100vw - 28px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 10px;box-shadow:0 6px 24px #0003;font-size:13px}
+.nw-bar button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+@media (max-width:760px){.nw-bar{position:static;margin:10px}.nw-banner{margin:0 10px 12px}}
+@media print{.nw-bar,.newsBtn,.nw-banner{display:none}}
+</style>
