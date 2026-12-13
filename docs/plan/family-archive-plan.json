@@ -107,13 +107,40 @@
       "header": ["Tier", "Who", "Task"],
       "rows": [
         ["**0 · No model**", "PowerShell scripts (existing)", "Download, thumbnails, contact sheets, blank pages, hashes, crops. Checks coverage first."],
-        ["**1 · Triage**", "Gemini Flash (Batch API, half price) or a Haiku agent", "Classify pages. Answer “is a variant of X on this crop, in which row?” as fixed-schema JSON."],
-        ["**2 · Transcription**", "Sonnet reader agent or Gemini Pro", "Transcribe only the flagged entries, on crops of about 1500 px."],
+        ["**1 · Triage**", "Gemini Flash-Lite on 2×2 tiles (Batch API)", "Page type, year, entry count and blank pages, as fixed-schema JSON."],
+        ["**2 · Transcription**", "Sonnet reader agent", "Transcribe only the flagged entries, on tiles or crops."],
         ["**3 · Judgment**", "Opus, the main session", "Prove relationships and update the catalog. Never reads whole pages."],
-        ["**Double read**", "Gemini Pro + Sonnet", "Key entries only, read independently. Disagreements go to review."]
+        ["**Double read**", "Opus + Sonnet", "Key entries only, read independently. Disagreements go to review."]
       ],
       "highlight": [5],
-      "notes": "Most pages never reach tier 2: triage discards them. The expensive model only sees the few entries that matter."
+      "notes": "Most pages never reach tier 2: triage discards them. The model choice per tier comes from the calibration on the next two slides."
+    },
+    {
+      "type": "table",
+      "eyebrow": "Model calibration", "title": "Measured against Opus on the same pages",
+      "cols": [27, 19, 15, 12, 27],
+      "header": ["Model", "Cholak found (of 9)", "Cost / page", "vs Opus", "Use for"],
+      "rows": [
+        ["**Opus 5.5**", "9", "~$0.14", "—", "Judgment, double read"],
+        ["**Sonnet 5.5**", "9, same text", "~$0.07", "−50%", "Names and transcription"],
+        ["**Haiku 5.5**", "3, drops surnames", "~$0.004", "−97%", "Not for names"],
+        ["**Flash-Lite, 2×2 tiles**", "2; entry counts exact", "~$0.002 batch", "−98%", "Page triage"],
+        ["**Flash-Lite, whole page**", "1, misread at 0.9", "~$0.003", "−98%", "Not used"]
+      ],
+      "highlight": [2],
+      "note": "12 Glavan 1912 pages, file names hidden, results checked on the images. Gemini Flash and Pro could not run on the free tier (429): retest with a paid key.",
+      "notes": "Claude costs come from agent token counts, about 25k tokens per page, so they are approximate. On Golitsa 1887, every model counted the entries exactly; Flash-Lite found 2 of 7 names on the whole page and 7 of 7 with tiles. Full tables are in docs/plan/family-archive-plan.md, section 8."
+    },
+    {
+      "type": "cards", "bg": "paper2",
+      "eyebrow": "Model calibration", "title": "What the test taught us",
+      "cards": [
+        { "title": "Tiles beat resolution", "text": "Gemini caps each image at about 1,100 tokens. Four overlapping tiles took Flash-Lite from 2 to 7 of 7 names on Golitsa 1887." },
+        { "title": "No invented entries", "text": "On a blank form and a totals page, every Claude model answered 0 entries. But declared confidence is not proof: a 0.9 reading was wrong." },
+        { "title": "Labels need checking", "text": "6 of the 12 Glavan 1912 key images were mislabeled: births shifted 2 images, deaths 1. The blind test caught it." }
+      ],
+      "lead": "**Rule:** a cheap model sorts the pages, Sonnet reads the names, and Opus double-reads the key entries.",
+      "notes": "Three records from the mislabeled keys still have to be located, probably on the images two or one before their labels."
     },
     {
       "type": "grid",
@@ -123,7 +150,7 @@
         { "title": "Structured output", "text": "Every model answers in JSON with a fixed schema, written straight to the catalog." },
         { "title": "Small images", "text": "Column crops of three pages, about 1500 px, instead of whole spreads." },
         { "title": "Short reports", "text": "Agents write their findings to files and return ten lines at most to the chat." },
-        { "title": "Right-sized models", "text": "Split agents: page-triage on Haiku, metric-book-reader on Sonnet." },
+        { "title": "Right-sized models", "text": "Triage on Gemini Flash-Lite tiles, the metric-book reader on Sonnet." },
         { "title": "Token stays home", "text": "The FamilySearch session token is used only in tier 0 and never reaches an agent." }
       ],
       "notes": "These rules keep the large model’s context for reasoning, not for pixels."
@@ -176,7 +203,7 @@
       "steps": [
         "Catalog schema, then migrate the 99 key images, the checked list and the handoff",
         "build.ps1: both tree pages, the discoveries panel and the research notes",
-        "Split the agents (triage on Haiku, reader on Sonnet) and add the coverage filter",
+        "Split the agents (triage on Flash-Lite tiles, reader on Sonnet) and add the coverage filter",
         "R2 + Worker + Access: needs a Cloudflare account and, ideally, a domain",
         "Backups: move the Drive cache to D:, check the quota, schedule rclone",
         "Legal check of the rights rules under Brazilian and European law"
@@ -188,7 +215,7 @@
       "type": "statement", "bg": "accent",
       "eyebrow": "Next",
       "title": "Start with the catalog",
-      "lead": "Step 1 is already under way: the scan numbers in the key image names match the saved page lists, so each image can get its exact FamilySearch link without a new download or a session token.",
+      "lead": "Step 1 is already under way: the scan numbers in the key image names match the saved page lists, so each image can get its exact FamilySearch link without a new download or a session token. Each label is checked against its image first: 6 of 12 in Glavan 1912 were wrong.",
       "notes": "Once the catalog exists, every later step reads from it: the build, the agents, the links and the backups."
     }
   ]

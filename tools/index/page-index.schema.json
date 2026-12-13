@@ -1,0 +1,37 @@
+{
+  "type": "OBJECT",
+  "properties": {
+    "page_type": { "type": "STRING", "enum": ["births", "marriages", "deaths", "title", "confession_list", "census", "index", "blank", "other"] },
+    "year": { "type": "STRING" },
+    "legibility": { "type": "NUMBER" },
+    "entries": {
+      "type": "ARRAY",
+      "items": {
+        "type": "OBJECT",
+        "properties": {
+          "entry_no": { "type": "STRING" },
+          "date_as_written": { "type": "STRING" },
+          "persons": {
+            "type": "ARRAY",
+            "items": {
+              "type": "OBJECT",
+              "properties": {
+                "role": { "type": "STRING", "enum": ["child", "father", "mother", "groom", "bride", "deceased", "godparent", "surety", "witness", "informant", "other"] },
+                "as_written": { "type": "STRING" },
+                "given_latin": { "type": "STRING" },
+                "patronymic_latin": { "type": "STRING" },
+                "surname_latin": { "type": "STRING" },
+                "age": { "type": "STRING" },
+                "confidence": { "type": "NUMBER" }
+              },
+              "required": ["role", "as_written", "given_latin", "surname_latin", "confidence"]
+            }
+          }
+        },
+        "required": ["entry_no", "persons"]
+      }
+    },
+    "notes": { "type": "STRING" }
+  },
+  "required": ["page_type", "legibility", "entries"]
+}

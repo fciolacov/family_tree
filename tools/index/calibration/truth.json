@@ -1,0 +1,100 @@
+{
+  "_about": "Known content of calibration pages. Golitsa 1887: research transcript b13/transcript_births_1887.md (scan 15 re-checked on the image 2026-12-13). keys: the 1909 and 1912 Glavan key images in D:\\Downloads, named after the Cholak people read on them when the books were read in full; each named person must be found (any role) with a Cholak-variant surname and the given name. glavan1912: the downloaded book folder; its file numbers do NOT match the key images' page numbers, so only 149 and 192 (checked) carry known people; the other pages serve only for agreement between models.",
+  "sets": [
+    {
+      "id": "golitsa1887",
+      "dir": "D:\\Claude\\cholak\\b13\\full",
+      "source": "golitsa-1887-d58",
+      "pages": ["8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28"],
+      "entry_counts": {"8":4,"9":4,"10":4,"11":3,"12":4,"13":3,"14":4,"15":1,"16":1,"17":3,"18":3,"19":4,"20":4,"21":3,"22":3,"23":3,"24":2,"25":4,"26":2,"27":1,"28":0},
+      "persons": [
+        {"page":"15","role":"child","given":["afan","afon","atan"],"label":"Afanasiy, son of Petr Ganev Dimitrov"},
+        {"page":"15","role":"father","given":["petr","pyotr"],"label":"Petr Ganev Dimitrov (father)"},
+        {"page":"15","role":"godparent","given":["vasil"],"label":"Vasiliy Petrov Raynov (godfather)"},
+        {"page":"18","role":"child","given":["afan","afon","atan"],"label":"Afanasiy, son of Vasiliy Dimitrov Dimitrov"},
+        {"page":"18","role":"father","given":["vasil"],"label":"Vasiliy Dimitrov Dimitrov (father)"},
+        {"page":"19","role":"child","given":["afan","afon","atan"],"label":"Afanasiy, son of Kirill Dimitrov Dimitrov"},
+        {"page":"19","role":"father","given":["kiril"],"label":"Kirill Dimitrov Dimitrov (father)"}
+      ],
+      "absent_surname_regex": "(?i)(ch[eaoui]l[aoy]?k|ciol|чол[ао]к|чел[ао]к|чул[ао]к|чал[ао]к|topal|топал|morak|морак)"
+    },
+    {
+      "id": "glavan1912",
+      "dir": "D:\\Claude\\cholak\\ghqgy\\all",
+      "source": "glavan-1912-f897-d146",
+      "pages": ["149","183","185","186","187","190","192","194","214","215","219","222","150","160","170","178","200","205","210","224"],
+      "surname_regex": "(?i)(ch[eaoui]l[aoy]?k|ciol|чол[ао]к|чел[ао]к|чул[ао]к|чал[ао]к)",
+      "persons": [
+        {"page":"149","given":["afan","afon","atan"],"label":"Afanasiy Ivanov Cholak (father of Ioann)"},
+        {"page":"192","given":["fed","feo","teo"],"label":"Feodor Cholak (surety)"}
+      ]
+    },
+    {
+      "id": "keys",
+      "dir": "D:\\Downloads",
+      "source": "keys-1909-1912",
+      "surname_regex": "(?i)(ch[eaoui]l[aoy]?k|ciol|чол[ао]к|чел[ао]к|чул[ао]к|чал[ао]к)",
+      "pages": [
+        "Glavan_1909_births_dau_Nikolai_Nikolaev_Cholak_and_Ivan_Vasiliev_Cholak_p238",
+        "Glavan_1909_birth_Damyan_son_Vasiliy_Vasiliev_Chelak_p210",
+        "Glavan_1909_birth_Domnikiya_dau_Simeon_Ivanov_Cholak_p236",
+        "Glavan_1909_birth_Ioann_son_Feodor_Mikhailov_Cholak_p234",
+        "Glavan_1909_birth_Irina_dau_Stefan_Nikolaev_Chelakoglu_p230",
+        "Glavan_1909_birth_Maria_dau_Nikolai_Filippov_Chelak_p224",
+        "Glavan_1909_birth_Stefanida_dau_Aleksey_Nikolaev_Cholak_p215",
+        "Glavan_1909_death_Anna_dau_Aleksey_Nikolaev_Chelakoglu_p268",
+        "Glavan_1909_death_Damyan_son_Vasiliy_Vasiliev_Chelak_p266",
+        "Glavan_1909_death_Dimitriy_son_Ioann_Ivanov_Cholak_p270",
+        "Glavan_1909_death_Raisa_dau_Feodor_Ivanov_Cholak_p257",
+        "Glavan_1909_godfather_Nikolai_Ivanov_Chelak_p221",
+        "Glavan_1909_marriage_Afanasiy_Ivanov_Cholak_22_Anastasia_Nikolaeva_Topal_22_p250",
+        "Glavan_1909_marriage_Maria_Nikolaeva_Cholak_p251",
+        "Glavan_1909_marriage_Stefan_Panteleev_Cholak_surety_Mark_Cholak_p248",
+        "Glavan_1909_marriage_surety_Mark_Georgiev_Cholak_p249",
+        "Glavan_1909_marriage_surety_Stefan_Nikolaev_Chulakoglu_p243",
+        "Glavan_1912_births_Vasiliy_son_Ivan_Vasiliev_Cholakoglu_Georgiy_son_Stefan_Panteleimonov_Cholak_p183",
+        "Glavan_1912_birth_Dorofey_son_Nikolai_Filippov_Cholak_p187",
+        "Glavan_1912_birth_godfather_Dimitriy_Ivanov_Cholak_and_Topal_p185",
+        "Glavan_1912_birth_Ioann_son_of_Afanasiy_Ivanov_Cholak_and_Hristina_Nikolaeva_p149",
+        "Glavan_1912_birth_Maria_dau_Filipp_Georgiev_Cholak_p186",
+        "Glavan_1912_death_Maria_dau_Ivan_Vasiliev_Cholak_p214",
+        "Glavan_1912_death_Maria_dau_Nikolai_Ivanov_Cholak_p222",
+        "Glavan_1912_death_Maria_dau_Stefan_Panteleimonov_Cholak_p219",
+        "Glavan_1912_death_Vasiliy_Petrov_Cholakoglu_73_p215",
+        "Glavan_1912_marriage_surety_Feodor_Cholak_Prodanova_p192",
+        "Glavan_1912_marriage_surety_Nikolai_V_Cholak_p190",
+        "Glavan_1912_marriage_surety_Stefan_Cholak_p194"
+      ],
+      "persons": [
+        {"page":"Glavan_1909_births_dau_Nikolai_Nikolaev_Cholak_and_Ivan_Vasiliev_Cholak_p238","given":["nik"],"label":"Nikolai Nikolaev Cholak"},
+        {"page":"Glavan_1909_births_dau_Nikolai_Nikolaev_Cholak_and_Ivan_Vasiliev_Cholak_p238","given":["ivan","ioan"],"label":"Ivan Vasiliev Cholak"},
+        {"page":"Glavan_1909_birth_Damyan_son_Vasiliy_Vasiliev_Chelak_p210","given":["vasil"],"label":"Vasiliy Vasiliev Chelak"},
+        {"page":"Glavan_1909_birth_Domnikiya_dau_Simeon_Ivanov_Cholak_p236","given":["sim","sem"],"label":"Simeon Ivanov Cholak"},
+        {"page":"Glavan_1909_birth_Ioann_son_Feodor_Mikhailov_Cholak_p234","given":["fed","feo","teo"],"label":"Feodor Mikhailov Cholak"},
+        {"page":"Glavan_1909_birth_Irina_dau_Stefan_Nikolaev_Chelakoglu_p230","given":["stef","step"],"label":"Stefan Nikolaev Chelakoglu"},
+        {"page":"Glavan_1909_birth_Maria_dau_Nikolai_Filippov_Chelak_p224","given":["nik"],"label":"Nikolai Filippov Chelak"},
+        {"page":"Glavan_1909_birth_Stefanida_dau_Aleksey_Nikolaev_Cholak_p215","given":["alek","alex"],"label":"Aleksey Nikolaev Cholak"},
+        {"page":"Glavan_1909_death_Anna_dau_Aleksey_Nikolaev_Chelakoglu_p268","given":["alek","alex"],"label":"Aleksey Nikolaev Chelakoglu"},
+        {"page":"Glavan_1909_death_Damyan_son_Vasiliy_Vasiliev_Chelak_p266","given":["vasil"],"label":"Vasiliy Vasiliev Chelak"},
+        {"page":"Glavan_1909_death_Dimitriy_son_Ioann_Ivanov_Cholak_p270","given":["ivan","ioan"],"label":"Ioann Ivanov Cholak"},
+        {"page":"Glavan_1909_death_Raisa_dau_Feodor_Ivanov_Cholak_p257","given":["fed","feo","teo"],"label":"Feodor Ivanov Cholak"},
+        {"page":"Glavan_1909_godfather_Nikolai_Ivanov_Chelak_p221","given":["nik"],"label":"Nikolai Ivanov Chelak (godfather)"},
+        {"page":"Glavan_1909_marriage_Afanasiy_Ivanov_Cholak_22_Anastasia_Nikolaeva_Topal_22_p250","given":["afan","afon","atan"],"label":"Afanasiy Ivanov Cholak (groom)"},
+        {"page":"Glavan_1909_marriage_Maria_Nikolaeva_Cholak_p251","given":["mar"],"label":"Maria Nikolaeva Cholak (bride)"},
+        {"page":"Glavan_1909_marriage_Stefan_Panteleev_Cholak_surety_Mark_Cholak_p248","given":["stef","step"],"label":"Stefan Panteleev Cholak (groom)"},
+        {"page":"Glavan_1909_marriage_Stefan_Panteleev_Cholak_surety_Mark_Cholak_p248","given":["mark"],"label":"Mark Cholak (surety)"},
+        {"page":"Glavan_1909_marriage_surety_Mark_Georgiev_Cholak_p249","given":["mark"],"label":"Mark Georgiev Cholak (surety)"},
+        {"page":"Glavan_1909_marriage_surety_Stefan_Nikolaev_Chulakoglu_p243","given":["stef","step"],"label":"Stefan Nikolaev Chulakoglu (surety)"},
+        {"page":"Glavan_1912_births_Vasiliy_son_Ivan_Vasiliev_Cholakoglu_Georgiy_son_Stefan_Panteleimonov_Cholak_p183","given":["dim","dmi"],"label":"Dimitriy Ivanov Cholak (godfather of #97 Stefan; verified on image)"},
+        {"page":"Glavan_1912_birth_godfather_Dimitriy_Ivanov_Cholak_and_Topal_p185","given":["nik"],"label":"Nikolai Filippov Cholak (father of #103 Dorofey; verified on image)"},
+        {"page":"Glavan_1912_birth_Ioann_son_of_Afanasiy_Ivanov_Cholak_and_Hristina_Nikolaeva_p149","given":["afan","afon","atan"],"label":"Afanasiy Ivanov Cholak (father of Ioann/Joao)"},
+        {"page":"Glavan_1912_death_Maria_dau_Ivan_Vasiliev_Cholak_p214","given":["vasil"],"label":"Vasiliy Petrov Cholakoglo, 73 (deceased #35; verified on image)"},
+        {"page":"Glavan_1912_death_Maria_dau_Nikolai_Ivanov_Cholak_p222","given":["nik"],"label":"Nikolai Ivanov Cholak"},
+        {"page":"Glavan_1912_death_Maria_dau_Stefan_Panteleimonov_Cholak_p219","given":["stef","step"],"label":"Stefan Panteleimonov Cholak"},
+        {"page":"Glavan_1912_marriage_surety_Feodor_Cholak_Prodanova_p192","given":["fed","feo","teo"],"label":"Feodor Cholak (surety)"},
+        {"page":"Glavan_1912_marriage_surety_Nikolai_V_Cholak_p190","given":["nik"],"label":"Nikolai V. Cholak (surety)"},
+        {"page":"Glavan_1912_marriage_surety_Stefan_Cholak_p194","given":["stef","step"],"label":"Stefan Cholak (surety)"}
+      ]
+    }
+  ]
+}
