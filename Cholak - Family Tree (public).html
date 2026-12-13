@@ -212,6 +212,30 @@
     setThemeBtn();
   }
 </script>
+<style id="news">
+  /* Latest discoveries: a header button, a banner under the header, a box at the top of the reading column, and NEW marks on the cards */
+  .newsBtn{position:relative;white-space:nowrap;min-height:34px}
+  .newsBtn .dot{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:var(--accent);color:#fff;font:700 11px/18px system-ui,sans-serif;text-align:center;padding:0 4px}
+  .newsBtn .dot[hidden]{display:none}
+  .nw-banner{margin:0 32px 14px;padding:10px 14px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;background:var(--panel);display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap}
+  .nw-banner[hidden]{display:none}
+  .nw-banner .nw-txt{flex:1 1 260px}
+  .nw-banner .x{border:0;background:none;font-size:20px;line-height:1;color:var(--muted);padding:4px 8px}
+  .nw-tag{background:var(--accent);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:2px 6px;border-radius:4px;white-space:nowrap}
+  .nw-box h2::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-left:8px;vertical-align:middle}
+  .nw-list{list-style:none;margin:0;padding:0}
+  .nw-item{border-left:3px solid var(--line);padding:2px 0 2px 12px;margin:0 0 14px}
+  .nw-item:last-child{margin-bottom:0}
+  .nw-item.new{border-left-color:var(--accent)}
+  .nw-date{font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center}
+  .nw-title{font-weight:600;margin:2px 0}
+  .nw-text{margin:0 0 6px}
+  .nw-go{display:flex;flex-wrap:wrap;gap:6px}
+  .nw-go button{font-size:12.5px;padding:3px 9px}
+  .card.nw-mark::after{content:attr(data-nw);position:absolute;top:-9px;right:8px;z-index:2;background:var(--accent);color:#fff;font:700 9.5px/1 system-ui,sans-serif;letter-spacing:.05em;padding:3px 6px;border-radius:4px;box-shadow:0 1px 3px #0003}
+  @media (max-width:760px){.nw-banner{margin:0 10px 12px}}
+  @media print{.newsBtn,.nw-banner,.card.nw-mark::after{display:none}}
+</style>
 </head>
 <body>
 
@@ -307,9 +331,9 @@ const UI = {
 <li><b>(d) Yanko Doychev</b>: <b>muito provável</b>. Antes descartado por engano: \"Yankov\" e \"Ivanov\" são o mesmo patronímico.</li>
 <li><b>(b) Ivan Petkov Cholakov</b>, n. ~1829: agora <b>pouco provável</b> como pai de Ivan Ivanov. Mas o Nikolai Ivanov de 67 anos em 1916 (n. ~1849) não pode ser filho de Yanko (que em 1850 só tinha filhas) e combina com Nikolai, filho de Ivan Petkov (n. 1851).</li>
 <li><b>(a) Ivan Nyagulov</b> e <b>(c) filhos de Dobri Gochov</b>: <b>descartados</b>.</li>
-</ul><p class="note">Falta conferir: que não nasceu outro Ioann Cholak em Glavan em 1861–63 (a foto só mostra outubro de 1861). Novo caminho: a colônia búlgara de <b>Staryi Troyan</b>, de onde Yanko veio em 1847; os livros dela e o censo de 1835 devem mostrar a família de Doycho.</p></div>
+</ul><p class="note">Falta conferir: que não nasceu outro Ioann Cholak em Glavan em 1861–63 (a foto só mostra outubro de 1861). Novo achado (censo de 1835 de Staryi Troyan, família 113): <b>Yani Chulakov, 12 anos</b> (n. ~1823), com os irmãos Gospodin (21) e Milo (16) e a mãe viúva Todora. Pode ser o nosso Yanko, mas lá o pai é <b>Dancho</b>, não Doycho; o censo de 1850 de Staryi Troyan deve decidir.</p></div>
 <div class="box"><h2>Lacunas abertas</h2><ul>
-<li>Ivan Ivanov = Ioann de 19 out 1861: conferir os nascimentos de Glavan de 1861–63 (mais algum Ioann Cholak?) e procurar os livros de Staryi Troyan (família de Doycho).</li><li>Batismo de Afanasiy (1886–88): não encontrado online (nem em Golitsa, 1887).</li><li>Origem dos róis de confissão de 1911 e 1916: arquivo e número do fundo ainda desconhecidos (perguntar ao morador). Um extrato oficial do rol de 1916 seria uma prova formal.</li>
+<li>Ivan Ivanov = Ioann de 19 out 1861: conferir os nascimentos de Glavan de 1861–63 (mais algum Ioann Cholak?) e procurar o censo de 1850 e os livros de Staryi Troyan (em 1835: Dancho ou Doycho?).</li><li>Batismo de Afanasiy (1886–88): não encontrado online (nem em Golitsa, 1887).</li><li>Origem dos róis de confissão de 1911 e 1916: arquivo e número do fundo ainda desconhecidos (perguntar ao morador). Um extrato oficial do rol de 1916 seria uma prova formal.</li>
 <li>2º casamento de Afanasiy com Matrona Morakova (n. 18 mar 1892, filha de Vasile e Fekla Morakov, segundo o registro brasileiro de 1945): não está em Glavan entre 1913 e 1922. Matrona provavelmente era viúva de um Gulov (a filha Eufrosinia Gulova, ~1915, viajou com eles).</li>
 <li>Óbito de Anastasia/Hristina (née Topal): viva em 1916; não está em Glavan entre 1913 e 1922.</li>
 <li>Identificar \"Carbalja\" (nascimento de Sofia em 1922 e de Anna em 1925) e \"Moscovei\" (última residência na Romênia), e o \"Pazarji\" que um certificado brasileiro de 1943 dá como local de nascimento de Afanasiy. Os nascimentos das filhas devem estar nos registros civis romenos de 1922–25.</li>
@@ -356,9 +380,9 @@ const UI = {
 <li><b>(d) Yanko Doychev</b>: <b>very probable</b>. Earlier ruled out by mistake: \"Yankov\" and \"Ivanov\" are the same patronymic.</li>
 <li><b>(b) Ivan Petkov Cholakov</b>, b. ~1829: now <b>unlikely</b> as Ivan Ivanov's father. But Nikolai Ivanov, 67 in 1916 (b. ~1849), cannot be Yanko's son (Yanko had only daughters in 1850) and matches Ivan Petkov's son Nikolai (b. 1851).</li>
 <li><b>(a) Ivan Nyagulov</b> and <b>(c) the sons of Dobri Gochov</b>: <b>ruled out</b>.</li>
-</ul><p class="note">Still to check: that no other Ioann Cholak was born in Glavan in 1861–63 (the photo shows only October 1861). New lead: the Bulgarian colony of <b>Staryi Troyan</b>, which Yanko came from in 1847; its registers and the 1835 census should show Doycho's family.</p></div>
+</ul><p class="note">Still to check: that no other Ioann Cholak was born in Glavan in 1861–63 (the photo shows only October 1861). New find (1835 census of Staryi Troyan, family 113): <b>Yani Chulakov, aged 12</b> (b. ~1823), with his brothers Gospodin (21) and Milo (16) and their widowed mother Todora. He may be our Yanko, but there the father is <b>Dancho</b>, not Doycho; the 1850 census of Staryi Troyan should decide.</p></div>
 <div class="box"><h2>Open gaps</h2><ul>
-<li>Ivan Ivanov = the Ioann of 19 Oct 1861: check the Glavan births of 1861–63 (any other Ioann Cholak?) and look for the Staryi Troyan registers (Doycho's family).</li><li>Afanasiy's baptism (1886–88): not found online (nor in Golitsa, 1887).</li><li>Where the 1911 and 1916 confession lists are kept: archive and fond not yet known (ask the villager). A certified extract of the 1916 list would be formal proof.</li>
+<li>Ivan Ivanov = the Ioann of 19 Oct 1861: check the Glavan births of 1861–63 (any other Ioann Cholak?) and look for the 1850 census and registers of Staryi Troyan (1835: Dancho or Doycho?).</li><li>Afanasiy's baptism (1886–88): not found online (nor in Golitsa, 1887).</li><li>Where the 1911 and 1916 confession lists are kept: archive and fond not yet known (ask the villager). A certified extract of the 1916 list would be formal proof.</li>
 <li>Afanasiy's second marriage, to Matrona Morakova (b. 18 Mar 1892, daughter of Vasile and Fekla Morakov per her 1945 Brazilian registration): not in Glavan for 1913–1922. Matrona was probably the widow of a Gulov (her daughter Eufrosinia Gulova, ~1915, travelled with them).</li>
 <li>Death of Anastasia/Hristina (née Topal): alive in 1916; not in Glavan for 1913–1922.</li>
 <li>Identify \"Carbalja\" (births of Sofia in 1922 and Anna in 1925) and \"Moscovei\" (last residence in Romania), and the \"Pazarji\" that a 1943 Brazilian certificate gives as Afanasiy's birthplace. The daughters' births should be in the Romanian civil registers for 1922–25.</li>
@@ -405,9 +429,9 @@ const UI = {
 <li><b>(d) Янко Дойчев</b>: <b>дуже ймовірно</b>. Раніше відкинуто помилково: «Янков» і «Іванов» — те саме ім'я по батькові.</li>
 <li><b>(b) Іван Петков Чолаков</b>, нар. бл. 1829: тепер <b>малоймовірний</b> як батько Івана Іванова. Але Микола Іванов, 67 років у 1916 р. (нар. бл. 1849), не може бути сином Янка (у 1850 р. той мав лише доньок) і збігається з Миколою, сином Івана Петкова (нар. 1851).</li>
 <li><b>(a) Іван Нягулов</b> і <b>(c) сини Добрі Гочова</b>: <b>відкинуто</b>.</li>
-</ul><p class="note">Ще перевірити: що в Главані в 1861–63 рр. не народився інший Іоанн Чолак (на фото лише жовтень 1861 р.). Новий напрям: болгарська колонія <b>Старий Троян</b>, звідки Янко прибув 1847 р.; її метричні книги і перепис 1835 р. мають показати родину Дойчо.</p></div>
+</ul><p class="note">Ще перевірити: що в Главані в 1861–63 рр. не народився інший Іоанн Чолак (на фото лише жовтень 1861 р.). Нова знахідка (перепис 1835 р. колонії Старий Троян, родина 113): <b>Яні Чулаков, 12 років</b> (нар. бл. 1823), з братами Господином (21) і Мило (16) та матір'ю-вдовою Тодорою. Це може бути наш Янко, але там батько — <b>Данчо</b>, а не Дойчо; вирішити має перепис 1850 р. Старого Трояна.</p></div>
 <div class="box"><h2>Відкриті питання</h2><ul>
-<li>Іван Іванов = Іоанн від 19 жовтня 1861 р.: перевірити народження в Главані 1861–63 рр. (чи був інший Іоанн Чолак?) і пошукати метричні книги Старого Трояна (родина Дойчо).</li><li>Хрещення Афанасія (1886–88): онлайн не знайдено (і в Голиці за 1887 р. теж).</li><li>Де зберігаються сповідні відомості 1911 і 1916 рр.: архів і фонд ще невідомі (запитати мешканця). Завірений витяг з відомості 1916 р. був би офіційним доказом.</li>
+<li>Іван Іванов = Іоанн від 19 жовтня 1861 р.: перевірити народження в Главані 1861–63 рр. (чи був інший Іоанн Чолак?) і пошукати перепис 1850 р. і метричні книги Старого Трояна (1835 р.: Данчо чи Дойчо?).</li><li>Хрещення Афанасія (1886–88): онлайн не знайдено (і в Голиці за 1887 р. теж).</li><li>Де зберігаються сповідні відомості 1911 і 1916 рр.: архів і фонд ще невідомі (запитати мешканця). Завірений витяг з відомості 1916 р. був би офіційним доказом.</li>
 <li>Другий шлюб Афанасія з Матроною Мораковою (нар. 18 березня 1892 р., донька Василя і Феклі Моракових, за бразильською реєстрацією 1945 р.): у Главані за 1913–1922 рр. запису немає. Матрона, імовірно, була вдовою якогось Гулова (її донька Євфросинія Гулова, бл. 1915, їхала з ними).</li>
 <li>Смерть Анастасії/Христини (уроджена Топал): жива в 1916 р.; у Главані за 1913–1922 рр. запису немає.</li>
 <li>Встановити, що таке «Carbalja» (народження Софії 1922 р. і Анни 1925 р.) і «Moscovei» (Московей, останнє місце проживання в Румунії), а також «Pazarji» (Пазарджи), яке бразильська довідка 1943 р. дає як місце народження Афанасія. Народження доньок мають бути в румунських актах цивільного стану 1922–25 рр.</li>
@@ -454,9 +478,9 @@ const UI = {
 <li><b>(d) Янко Дойчев</b>: <b>много вероятно</b>. По-рано отхвърлен погрешно: „Янков“ и „Иванов“ са едно и също бащино име.</li>
 <li><b>(b) Иван Петков Чолаков</b>, род. ок. 1829: вече <b>малко вероятен</b> като баща на Иван Иванов. Но Никола Иванов, на 67 г. през 1916 г. (род. ок. 1849), не може да е син на Янко (през 1850 г. той има само дъщери) и съвпада с Никола, син на Иван Петков (род. 1851).</li>
 <li><b>(a) Иван Нягулов</b> и <b>(c) синовете на Добри Гочов</b>: <b>отхвърлени</b>.</li>
-</ul><p class="note">Остава да се провери: че в Главан през 1861–63 г. не е роден друг Йоан Чолак (снимката показва само октомври 1861 г.). Нова следа: българската колония <b>Стари Троян</b>, откъдето Янко идва през 1847 г.; нейните метрични книги и преброяването от 1835 г. трябва да покажат семейството на Дойчо.</p></div>
+</ul><p class="note">Остава да се провери: че в Главан през 1861–63 г. не е роден друг Йоан Чолак (снимката показва само октомври 1861 г.). Нова находка (преброяване от 1835 г. на Стари Троян, семейство 113): <b>Яни Чулаков, на 12 години</b> (род. ок. 1823), с братята си Господин (21) и Мило (16) и овдовялата им майка Тодора. Може да е нашият Янко, но там бащата е <b>Данчо</b>, а не Дойчо; преброяването от 1850 г. на Стари Троян трябва да реши.</p></div>
 <div class="box"><h2>Отворени въпроси</h2><ul>
-<li>Иван Иванов = Йоан от 19 октомври 1861 г.: да се проверят ражданията в Главан от 1861–63 г. (има ли друг Йоан Чолак?) и да се потърсят метричните книги на Стари Троян (семейството на Дойчо).</li><li>Кръщението на Атанас (1886–88): не е намерено онлайн (нито в Голица за 1887 г.).</li><li>Къде се пазят изповедните ведомости от 1911 и 1916 г.: архивът и фондът още не са известни (да се попита жителят). Заверено извлечение от ведомостта от 1916 г. би било официално доказателство.</li>
+<li>Иван Иванов = Йоан от 19 октомври 1861 г.: да се проверят ражданията в Главан от 1861–63 г. (има ли друг Йоан Чолак?) и да се потърсят преброяването от 1850 г. и метричните книги на Стари Троян (1835 г.: Данчо или Дойчо?).</li><li>Кръщението на Атанас (1886–88): не е намерено онлайн (нито в Голица за 1887 г.).</li><li>Къде се пазят изповедните ведомости от 1911 и 1916 г.: архивът и фондът още не са известни (да се попита жителят). Заверено извлечение от ведомостта от 1916 г. би било официално доказателство.</li>
 <li>Вторият брак на Атанас с Матрона Моракова (род. 18 март 1892 г., дъщеря на Васил и Текла Моракови според бразилската регистрация от 1945 г.): няма го в Главан за 1913–1922 г. Матрона вероятно е била вдовица на някой Гулов (дъщеря ѝ Евфросина Гулова, ок. 1915, пътува с тях).</li>
 <li>Смъртта на Анастасия/Христина (родена Топал): жива през 1916 г.; няма я в Главан за 1913–1922 г.</li>
 <li>Да се установи какво е „Carbalja“ (раждането на София през 1922 г. и на Анна през 1925 г.) и „Moscovei“ (Московей, последното местожителство в Румъния), както и „Pazarji“ (Пазарджи), посочено в бразилско удостоверение от 1943 г. като място на раждане на Атанас. Ражданията на дъщерите би трябвало да са в румънските граждански регистри от 1922–25 г.</li>
@@ -490,6 +514,7 @@ const SRC = {
 };
 
 const TH_GL = {pt:"Glavan (Trácia) → Glavan (Bessarábia)",en:"Glavan (Thrace) → Glavan (Bessarabia)",uk:"Главан (Фракія) → Главань (Бессарабія)",bg:"Главан (Тракия) → Главан (Бесарабия)"};
+SRC.r1835 = {pt:"Censo de 1835 da colônia de Staryi Troyan, ff. 379v–380, família 113; foto de um morador de Glavan, dez 2026.",en:"1835 census of the colony of Staryi Troyan, ff. 379v–380, family 113; photo from a Glavan villager, Dec 2026.",uk:"Перепис 1835 р. колонії Старий Троян, арк. 379 зв.–380, родина 113; фото від мешканця Главані, грудень 2026.",bg:"Преброяване от 1835 г. на колонията Стари Троян, л. 379 об.–380, семейство 113; снимка от жител на Главан, декември 2026."};
 SRC.cens = {pt:"Censos de Glavan de 1835, 1850 e 1859 (Izmail, f. 624 op. 1); livros paroquiais das colônias, FamilySearch 1943763.",
   en:"Glavan censuses of 1835, 1850 and 1859 (Izmail, f. 624 op. 1); colony parish registers, FamilySearch 1943763.",
   uk:"Переписи Главані 1835, 1850 і 1859 рр. (Ізмаїл, ф. 624 оп. 1); метричні книги колоній, FamilySearch 1943763.",
@@ -567,14 +592,14 @@ const P = {
       en:"<p>Wife of Petko Yanchev. Ages in the censuses: 30 (1835), 45 (1850), 54 (1859). In the 1838 and 1840 church books she appears as Mihaila Dimitrova.</p>",
       uk:"<p>Дружина Петка Янчева. Вік за переписами: 30 (1835), 45 (1850), 54 (1859). У церковних книгах 1838 і 1840 рр. записана як Михаїла Димитрова.</p>",
       bg:"<p>Съпруга на Петко Янчев. Възраст в преброяванията: 30 (1835), 45 (1850), 54 (1859). В църковните книги от 1838 и 1840 г. е записана като Михаила Димитрова.</p>"}},
-  docho0:{row:1,col:7,status:"ghost",badge:B.patr,dt:same("~1800?"),
+  docho0:{row:1,col:7,status:"ghost",badge:B.patr,dt:same("~1800?"),src:SRC.r1835,
     name:{pt:"Doycho (Docho) Cholakov",en:"Doycho (Docho) Cholakov",uk:"Дойчо (Дочо) Чолаков",bg:"Дойчо (Дочо) Чолаков"},
     alt:{pt:"pai de Yanko e Mito · bisavô de Afanasiy?",en:"father of Yanko and Mito · Afanasiy's great-grandfather?",uk:"батько Янка і Міто · прадід Афанасія?",bg:"баща на Янко и Мито · прадядо на Атанас?"},
-    pl:{pt:"Staryi Troyan?",en:"Staryi Troyan?",uk:"Старий Троян?",bg:"Стари Троян?"},
-    notes:{pt:"<p>Deduzido do patronímico de Yanko e Mito (<i>Dochov/Doychev</i>). Não pode ser Dobri Gochov: no censo de 1850 os filhos de Dobri tinham de 9 a 16 anos, e Yanko e Mito já tinham filhos em 1846–1853. É outra família Cholakov.</p><p>Se Yanko (Ioann) Doychev é o pai de Ivan Ivanov, como indicam o batismo de 1861 e o censo de 1850, Doycho é o <b>bisavô de Afanasiy</b>. Yanko veio da colônia búlgara de <b>Staryi Troyan</b> em 1847: os livros e o censo de 1835 dessa colônia devem mostrar a família de Doycho.</p>",
-      en:"<p>Inferred from the patronymic of Yanko and Mito (<i>Dochov/Doychev</i>). He cannot be Dobri Gochov: in the 1850 census Dobri's sons were 9 to 16, while Yanko and Mito already had children in 1846–1853. This is another Cholakov family.</p><p>If Yanko (Ioann) Doychev is Ivan Ivanov's father, as the 1861 baptism and the 1850 census indicate, Doycho is <b>Afanasiy's great-grandfather</b>. Yanko came from the Bulgarian colony of <b>Staryi Troyan</b> in 1847: that colony's registers and 1835 census should show Doycho's family.</p>",
-      uk:"<p>Виведено з імені по батькові Янка і Міто (<i>Дочов/Дойчев</i>). Це не може бути Добрі Гочов: за переписом 1850 р. синам Добрі було від 9 до 16 років, а Янко і Міто мали дітей уже в 1846–1853 рр. Це інша родина Чолакових.</p><p>Якщо Янко (Іоанн) Дойчев — батько Івана Іванова, як свідчать хрещення 1861 р. і перепис 1850 р., то Дойчо — <b>прадід Афанасія</b>. Янко прибув з болгарської колонії <b>Старий Троян</b> 1847 р.: метричні книги і перепис 1835 р. цієї колонії мають показати родину Дойчо.</p>",
-      bg:"<p>Изведен от бащиното име на Янко и Мито (<i>Дочов/Дойчев</i>). Не може да е Добри Гочов: в преброяването от 1850 г. синовете на Добри са на 9 до 16 години, а Янко и Мито вече имат деца през 1846–1853 г. Това е друго семейство Чолакови.</p><p>Ако Янко (Йоан) Дойчев е бащата на Иван Иванов, както показват кръщението от 1861 г. и преброяването от 1850 г., Дойчо е <b>прадядо на Атанас</b>. Янко идва от българската колония <b>Стари Троян</b> през 1847 г.: метричните книги и преброяването от 1835 г. на тази колония трябва да покажат семейството на Дойчо.</p>"}},
+    pl:{pt:"Staryi Troyan (censo de 1835?)",en:"Staryi Troyan (1835 census?)",uk:"Старий Троян (перепис 1835 р.?)",bg:"Стари Троян (преброяване от 1835 г.?)"},
+    notes:{pt:"<p>Deduzido do patronímico de Yanko e Mito (<i>Dochov/Doychev</i>). Não pode ser Dobri Gochov: no censo de 1850 os filhos de Dobri tinham de 9 a 16 anos, e Yanko e Mito já tinham filhos em 1846–1853. É outra família Cholakov.</p><p>Se Yanko (Ioann) Doychev é o pai de Ivan Ivanov, como indicam o batismo de 1861 e o censo de 1850, Doycho é o <b>bisavô de Afanasiy</b>. Yanko veio da colônia búlgara de <b>Staryi Troyan</b> em 1847: os livros e o censo de 1835 dessa colônia devem mostrar a família de Doycho.</p><p><b>Censo de 1835 de Staryi Troyan</b> (foto do morador de Glavan, dez 2026; ff. 379v–380, família 113): \"Господинъ Данчовъ Чулаковъ\" (Gospodin Danchov Chulakov), 21 anos; os irmãos \"Мило\" (Milo), 16, e <b>\"Яни\" (Yani), 12</b> (n. ~1823); a mãe, a viúva \"Тодора\" (Todora), 63. Yani, o sobrenome, a idade e a colônia batem com o Yanko do censo de Glavan de 1850. Mas aqui o pai se chama <b>Dancho</b> (Данчо), e em todos os registros de Glavan (1850, 1851, 1853, 1861) <b>Doycho/Docho</b>: ou o escrivão de 1835 anotou outro nome, ou é outra família Chulakov. Se for a mesma, o pai já tinha morrido em 1835 e a mãe de Yanko se chamava Todora. O censo de 1850 de Staryi Troyan deve decidir.</p>",
+      en:"<p>Inferred from the patronymic of Yanko and Mito (<i>Dochov/Doychev</i>). He cannot be Dobri Gochov: in the 1850 census Dobri's sons were 9 to 16, while Yanko and Mito already had children in 1846–1853. This is another Cholakov family.</p><p>If Yanko (Ioann) Doychev is Ivan Ivanov's father, as the 1861 baptism and the 1850 census indicate, Doycho is <b>Afanasiy's great-grandfather</b>. Yanko came from the Bulgarian colony of <b>Staryi Troyan</b> in 1847: that colony's registers and 1835 census should show Doycho's family.</p><p><b>1835 census of Staryi Troyan</b> (photo from the Glavan villager, Dec 2026; ff. 379v–380, family 113): \"Господинъ Данчовъ Чулаковъ\" (Gospodin Danchov Chulakov), aged 21; his brothers \"Мило\" (Milo), 16, and <b>\"Яни\" (Yani), 12</b> (b. ~1823); their mother, the widow \"Тодора\" (Todora), 63. Yani, the surname, the age and the colony all match Yanko of the 1850 Glavan census. But here the father is <b>Dancho</b> (Данчо), while every Glavan record (1850, 1851, 1853, 1861) says <b>Doycho/Docho</b>: either the 1835 clerk wrote another name, or this is another Chulakov family. If it is the same, the father had died by 1835 and Yanko's mother was Todora. The 1850 census of Staryi Troyan should decide.</p>",
+      uk:"<p>Виведено з імені по батькові Янка і Міто (<i>Дочов/Дойчев</i>). Це не може бути Добрі Гочов: за переписом 1850 р. синам Добрі було від 9 до 16 років, а Янко і Міто мали дітей уже в 1846–1853 рр. Це інша родина Чолакових.</p><p>Якщо Янко (Іоанн) Дойчев — батько Івана Іванова, як свідчать хрещення 1861 р. і перепис 1850 р., то Дойчо — <b>прадід Афанасія</b>. Янко прибув з болгарської колонії <b>Старий Троян</b> 1847 р.: метричні книги і перепис 1835 р. цієї колонії мають показати родину Дойчо.</p><p><b>Перепис 1835 р. колонії Старий Троян</b> (фото від мешканця Главані, грудень 2026; арк. 379 зв.–380, родина 113): «Господинъ Данчовъ Чулаковъ», 21 рік; його брати «Мило», 16, і <b>«Яни», 12</b> (нар. бл. 1823); їхня мати, вдова «Тодора», 63. Яні, прізвище, вік і колонія збігаються з Янком перепису Главані 1850 р. Але тут батько — <b>Данчо</b>, а в усіх записах Главані (1850, 1851, 1853, 1861) — <b>Дойчо/Дочо</b>: або писар 1835 р. записав інше ім'я, або це інша родина Чулакових. Якщо це та сама родина, батько помер до 1835 р., а матір Янка звали Тодора. Вирішити має перепис 1850 р. Старого Трояна.</p>",
+      bg:"<p>Изведен от бащиното име на Янко и Мито (<i>Дочов/Дойчев</i>). Не може да е Добри Гочов: в преброяването от 1850 г. синовете на Добри са на 9 до 16 години, а Янко и Мито вече имат деца през 1846–1853 г. Това е друго семейство Чолакови.</p><p>Ако Янко (Йоан) Дойчев е бащата на Иван Иванов, както показват кръщението от 1861 г. и преброяването от 1850 г., Дойчо е <b>прадядо на Атанас</b>. Янко идва от българската колония <b>Стари Троян</b> през 1847 г.: метричните книги и преброяването от 1835 г. на тази колония трябва да покажат семейството на Дойчо.</p><p><b>Преброяване от 1835 г. на колонията Стари Троян</b> (снимка от жител на Главан, декември 2026; л. 379 об.–380, семейство 113): „Господинъ Данчовъ Чулаковъ“, на 21 години; братята му „Мило“, 16, и <b>„Яни“, 12</b> (род. ок. 1823); майка им, вдовицата „Тодора“, 63. Яни, фамилията, възрастта и колонията съвпадат с Янко от преброяването на Главан от 1850 г. Но тук бащата е <b>Данчо</b>, а във всички записи от Главан (1850, 1851, 1853, 1861) — <b>Дойчо/Дочо</b>: или писарят от 1835 г. е записал друго име, или това е друго семейство Чулакови. Ако е същото, бащата е починал преди 1835 г., а майката на Янко се казва Тодора. Преброяването от 1850 г. на Стари Троян трябва да реши.</p>"}},
   dobrisons:{row:2,col:6,status:"proven",pl:GLAVAN,src:SRC.cens,
     badge:{pt:"(c) descartados",en:"(c) ruled out",uk:"(c) відкинуто",bg:"(c) отхвърлени"},
     name:{pt:"Dimitriy, Filip e Panteleimon Dobrev Cholakov",en:"Dimitriy, Filip and Panteleimon Dobrev Cholakov",uk:"Димитрій, Пилип і Пантелеймон Добреві Чолакови",bg:"Димитър, Филип и Пантелеймон Добреви Чолакови"},
@@ -824,7 +849,7 @@ const LINKS = [
 
 const DIRECT = new Set(["desc","carmen","joao","afanasiy","anastasia","ivan","topal","yanko","stoya"]);
 const HTML_LANG = {pt:"pt-BR",en:"en",uk:"uk",bg:"bg"};
-const BUILD = {v:5, date:"2026-12-08T20:43:03-03:00"};  // version stamp: written by .githooks/pre-commit at each commit
+const BUILD = {v:6, date:"2026-12-13T18:03:34-03:00"};  // version stamp: written by .githooks/pre-commit at each commit
 
 /* ---------- Countries / colony per person ----------
    Codes: ot = Ottoman Empire (Bulgarian lands), ru = Russian Empire (Bessarabia), ro = Kingdom of Romania (Bessarabia),
@@ -1196,6 +1221,98 @@ function initialLang(){
 setLang(initialLang());
 draw();
 initialView();
+</script>
+<script>
+// ===== Latest discoveries =====
+// To announce a find, add an item at the TOP of NEWS (newest first). "id" must be new and unique;
+// "date" is YYYY-MM-DD or YYYY-MM; "ids" are the people it changed (keys of P).
+const NEWS = [
+  {id:"1835-census", date:"2026-12-13", ids:["docho0","yanko"],
+   title:{pt:"Censo de 1835 de Staryi Troyan",en:"1835 census of Staryi Troyan",uk:"Перепис 1835 р. колонії Старий Троян",bg:"Преброяване от 1835 г. на Стари Троян"},
+   text:{pt:"Uma nova foto do morador de Glavan mostra, na colônia de onde Yanko veio, a família 113: <b>Yani Chulakov, 12 anos</b> (n. ~1823), com os irmãos Gospodin e Milo e a mãe viúva Todora. Pode ser o nosso Yanko, mas ali o pai se chama <b>Dancho</b>, não Doycho.",
+     en:"A new photo from the Glavan villager shows, in the colony Yanko came from, family 113: <b>Yani Chulakov, aged 12</b> (b. ~1823), with his brothers Gospodin and Milo and their widowed mother Todora. He may be our Yanko, but there the father is called <b>Dancho</b>, not Doycho.",
+     uk:"Нове фото від мешканця Главані показує в колонії, звідки прийшов Янко, родину 113: <b>Яні Чулаков, 12 років</b> (нар. бл. 1823), з братами Господином і Мило та матір'ю-вдовою Тодорою. Це може бути наш Янко, але там батька звуть <b>Данчо</b>, а не Дойчо.",
+     bg:"Нова снимка от жителя на Главан показва в колонията, от която идва Янко, семейство 113: <b>Яни Чулаков, на 12 години</b> (род. ок. 1823), с братята си Господин и Мило и овдовялата им майка Тодора. Може да е нашият Янко, но там бащата се казва <b>Данчо</b>, а не Дойчо."}},
+  {id:"1861-baptism", date:"2026-12", ids:["yanko","ivan"],
+   title:{pt:"Batismo de 1861 e censo de 1850",en:"1861 baptism and 1850 census",uk:"Хрещення 1861 р. і перепис 1850 р.",bg:"Кръщение от 1861 г. и преброяване от 1850 г."},
+   text:{pt:"Ioann, nascido em 19 out 1861, filho de <b>Yanko (Ioann) Doychev Cholakov</b>: muito provavelmente Ivan Ivanov, o pai de Afanasiy. Yanko veio de Staryi Troyan para Glavan em 1847.",
+     en:"Ioann, born 19 Oct 1861, son of <b>Yanko (Ioann) Doychev Cholakov</b>: very probably Ivan Ivanov, Afanasiy's father. Yanko moved from Staryi Troyan to Glavan in 1847.",
+     uk:"Іоанн, народжений 19 жовтня 1861 р., син <b>Янка (Іоанна) Дойчева Чолакова</b>: дуже ймовірно, Іван Іванов, батько Афанасія. Янко переселився зі Старого Трояна до Главані 1847 р.",
+     bg:"Йоан, роден на 19 октомври 1861 г., син на <b>Янко (Йоан) Дойчев Чолаков</b>: много вероятно Иван Иванов, бащата на Атанас. Янко се преселва от Стари Троян в Главан през 1847 г."}},
+  {id:"confession-lists", date:"2026-12", ids:["ivan","anna1","afanasiy"],
+   title:{pt:"Róis de confissão de 1911 e 1916",en:"Confession lists of 1911 and 1916",uk:"Сповідні відомості 1911 і 1916 рр.",bg:"Изповедни ведомости от 1911 и 1916 г."},
+   text:{pt:"Afanasiy aparece na casa de <b>Ivan Ivanov Cholak e Anna Afanasieva</b>, com as idades certas nos dois anos: isso prova quem eram os pais dele.",
+     en:"Afanasiy appears in the household of <b>Ivan Ivanov Cholak and Anna Afanasieva</b>, with the right ages in both years: this proves who his parents were.",
+     uk:"Афанасій записаний у господарстві <b>Івана Іванова Чолака і Анни Афанасіївни</b>, з правильним віком в обох роках: це доводить, хто були його батьки.",
+     bg:"Атанас е записан в домакинството на <b>Иван Иванов Чолак и Анна Афанасиева</b>, с точната възраст и в двете години: това доказва кои са родителите му."}},
+  {id:"brazil-records", date:"2026-12", ids:["afanasiy","matrona"],
+   title:{pt:"Registros brasileiros (Arquivo Nacional)",en:"Brazilian records (Arquivo Nacional)",uk:"Бразильські документи (Arquivo Nacional)",bg:"Бразилски документи (Arquivo Nacional)"},
+   text:{pt:"A ficha de 1939 de Afanasiy dá o nascimento em 12 ago 1887 e os pais \"João e Ana\"; a de Matrona prova que ela era filha de Vasile e Fekla Moracov.",
+     en:"Afanasiy's 1939 registration gives his birth as 12 Aug 1887 and his parents as \"João and Ana\"; Matrona's proves she was the daughter of Vasile and Fekla Moracov.",
+     uk:"Реєстраційна картка Афанасія 1939 р. дає дату народження 12 серпня 1887 р. і батьків «Жуан і Ана»; картка Матрони доводить, що вона донька Василя і Фекли Моракових.",
+     bg:"Регистрационната карта на Атанас от 1939 г. дава раждане на 12 август 1887 г. и родители „Жоао и Ана“; тази на Матрона доказва, че е дъщеря на Василе и Фекла Моракови."}}
+];
+const NEWS_UI = {
+  pt:{btn:"Novidades",title:"Últimas descobertas",tag:"NOVO",all:"Todas as novidades ↓",go:"Ver na árvore",close:"Fechar"},
+  en:{btn:"News",title:"Latest discoveries",tag:"NEW",all:"All news ↓",go:"Show in tree",close:"Close"},
+  uk:{btn:"Новини",title:"Останні відкриття",tag:"НОВЕ",all:"Усі новини ↓",go:"Показати на дереві",close:"Закрити"},
+  bg:{btn:"Новини",title:"Последни открития",tag:"НОВО",all:"Всички новини ↓",go:"Покажи в дървото",close:"Затвори"}
+};
+(() => {
+  const KS = "cholakNewsSeen", $ = id => document.getElementById(id);
+  let seen = null; try { seen = localStorage.getItem(KS); } catch(e){}
+  // New = everything above the last item seen; on a first visit, only the newest item.
+  const lastNew = () => { const i = seen ? NEWS.findIndex(n => n.id === seen) : 1; return i < 0 ? NEWS.length : i; };
+  const isNew = n => NEWS.indexOf(n) < lastNew();
+  const fmtDate = d => { const [y,m,dd] = d.split("-").map(Number);
+    return new Date(y, m-1, dd||1).toLocaleDateString(HTML_LANG[lang], dd ? {day:"numeric",month:"short",year:"numeric"} : {month:"short",year:"numeric"}); };
+  const short = id => L(P[id].name);
+
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "newsBtn"; btn.id = "newsBtn";
+  $("themeBtn").before(btn);
+  const banner = document.createElement("div"); banner.className = "nw-banner"; banner.id = "nwBanner";
+  document.querySelector("header").after(banner);
+
+  function item(n){
+    const nu = NEWS_UI[lang], nw = isNew(n);
+    return `<li class="nw-item${nw?" new":""}"><div class="nw-date">${fmtDate(n.date)}${nw?`<span class="nw-tag">${nu.tag}</span>`:""}</div>
+      <div class="nw-title">${L(n.title)}</div><p class="nw-text">${L(n.text)}</p>
+      <div class="nw-go">${n.ids.map(id => `<button type="button" data-go="${id}">${short(id)} →</button>`).join("")}</div></li>`;
+  }
+  function newsBox(){
+    const info = $("info"); if (!info) return;
+    $("nwBox")?.remove();
+    const d = document.createElement("div"); d.className = "box nw-box"; d.id = "nwBox";
+    d.innerHTML = `<h2>${NEWS_UI[lang].title}</h2><ul class="nw-list">${NEWS.map(item).join("")}</ul>`;
+    info.prepend(d);
+  }
+  function newsRender(){
+    const nu = NEWS_UI[lang], k = NEWS.filter(isNew).length, n = NEWS[0];
+    btn.innerHTML = `${nu.btn}<span class="dot"${k?"":" hidden"}>${k}</span>`;
+    banner.hidden = !isNew(n);
+    banner.innerHTML = `<span class="nw-tag">${nu.tag}</span><span class="nw-txt"><b>${fmtDate(n.date)}:</b> ${L(n.title)}</span>
+      <button type="button" data-go="${n.ids[0]}">${nu.go}</button><button type="button" data-all="1">${nu.all}</button>
+      <button type="button" class="x" data-seen="1" aria-label="${nu.close}" title="${nu.close}">×</button>`;
+    document.querySelectorAll(".card.nw-mark").forEach(e => e.classList.remove("nw-mark"));
+    NEWS.filter(isNew).forEach(x => x.ids.forEach(id => { const c = els[id]; if (c){ c.classList.add("nw-mark"); c.dataset.nw = nu.tag; } }));
+    newsBox();
+  }
+  function goTo(id){
+    touched = true; show(id, true); centerOn(id, Math.max(view.s, isMobile() ? 0.75 : 1));
+    document.querySelector(".chart-wrap").scrollIntoView({behavior:"smooth", block:"center"});
+  }
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-go],[data-all],[data-seen],#newsBtn"); if (!t) return;
+    if (t.dataset.go) goTo(t.dataset.go);
+    else if (t.dataset.all || t.id === "newsBtn") $("nwBox")?.scrollIntoView({behavior:"smooth", block:"start"});
+    else if (t.dataset.seen){ seen = NEWS[0].id; try { localStorage.setItem(KS, seen); } catch(e){} newsRender(); }
+  });
+  // setLang() rebuilds #info: render the news again in the new language.
+  new MutationObserver(muts => { if (muts.some(m => [...m.addedNodes].some(n => n.classList && n.classList.contains("box") && n.id !== "nwBox"))) newsRender(); })
+    .observe($("info"), {childList:true});
+  newsRender();
+})();
 </script>
 </body>
 </html>

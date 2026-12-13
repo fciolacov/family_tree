@@ -73,6 +73,11 @@ Glavan confession lists of **1911** and **1916** (pages with the Cholak househol
 Two more photos from the same villager:
 - **Glavan births of 1861** (Moldavian era; Romanian headings in Cyrillic script, "Акондичий де метрик пе анул 1861", Akondichii de metrik pe anul 1861: "register of baptisms for the year 1861"), October, f. 18, entry 24: **Ioann, b. 19 Oct 1861**, baptised 29 Oct, son of "(Янку) Іоаннъ Дойчевъ Чолаковъ" (Yanku Ioann Doychev Cholakov) and Stefanida Konstantinova; godparents Konstantin Trifonov Arabadzhi and his daughter Elena.
 - **1850 Glavan census, family 92** (ff. 395v–396): "Яни Дойчевъ Чулаковъ" (Yani Doychev Chulakov), 27, moved from Staryi Troyan in 1847; wife "Стоя Станева" (Stoya Staneva), 25; daughters Nedelya 4 and Nastasia 2.
+- **1835 census of Staryi Troyan** ("Ревизская сказка 1835 года Бессарабской области Леовского уезда, Нижнебуджакского округа, колонии Старый Троян", Reviskaya skazka 1835 goda Bessarabskoi oblasti Leovskogo uezda, Nizhnebudzhakskogo okruga, kolonii Staryi Troyan: "census list of 1835, Bessarabia oblast, Leovo uezd, Lower Budzhak district, colony of Staryi Troyan"), ff. 379v–380, families 113–115 (photo from the same villager, Dec 2026; local copy `StaryiTroyan_1835_census_p379v-380_fam113_Gospodin_Milo_Yani_Danchov_Chulakov_widow_Todora.jpg`):
+  - family 113: "Господинъ Данчовъ Чулаковъ" (Gospodin Danchov Chulakov), 21; brothers "Мило" (Milo), 16, and "Яни" (Yani), 12; mother, the widow "Тодора" (Todora), 63. Possibly Yanko's family; the patronymic differs (Dancho, not Doycho). See [01](01-direct-line.md#generation-5-doycho-docho-cholakov).
+  - family 114: Konstantin Peychov Shopovitsa (Костантинъ Пейчовъ Шоповица), 11, brother Decho, 6; mother, the widow Stoyana, 38; sisters Rada 15, Sultana 12, Ivona 9. Not related as far as known.
+  - family 115: Ivan Dimitrov (Иванъ Демитровъ), widower, 53 (one word after the name unread); son Stoyan 13; daughters Dona 15, Rada 9. Not related as far as known.
+  - Archive reference not yet known.
 
 ## 7. Other sources
 

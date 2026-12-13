@@ -6,6 +6,7 @@
 |---|---|
 | Is Ivan Ivanov the **Ioann b. 19 Oct 1861**, son of Yanko (Ioann) Doychev Cholakov? (very probable) | The rest of the Glavan births for 1861–63 (no other Ioann Cholak?); a confession list or census of ~1860–1890 showing Yanko's household |
 | Where did Doycho's family live before 1847? | Registers of the colony of **Staryi Troyan** (Старий Троян) and the 1835 census |
+| Is Yani, 12, of the **1835 Staryi Troyan census** (family 113, son of *Dancho* Chulakov, brothers Gospodin and Milo, mother Todora) the same man as Yani *Doychev* Chulakov of Glavan? | The 1850 census of Staryi Troyan (a note that Yani left for Glavan in 1847?); Staryi Troyan births of ~1822–24 |
 | When was Afanasiy born? (12 Aug 1887 per his 1939 Brazilian registration) | His baptism record (Glavan, 1887) |
 | When did Hristina (Anastasia) Nikolaeva die? (after spring 1916) | Glavan deaths 1916–1925 (1916–1922 already read, nothing found), or another parish |
 | Where and when did Afanasiy marry Matrona? | Neighbouring parishes or Romanian civil registers, 1916–1922 (1913–1922 Glavan read, nothing found) |
@@ -21,7 +22,7 @@
    - title pages;
    - other confession lists (1860s–1890s);
    - metric books for 1887 and 1916–1925.
-2. **Staryi Troyan**: find its parish registers for the 1820s–1840s and the 1835 census (Izmail archive), to identify Doycho Cholakov and his family.
+2. **Staryi Troyan**: the 1835 census page with family 113 (Danchov Chulakov) is in hand (photo, Dec 2026). Next: ask the villager for the archive reference and for the **1850 census of Staryi Troyan**, and find the colony's parish registers for the 1820s–1840s, to settle Dancho vs Doycho.
 3. **Izmail archive, fond 624** (dean of the 4th district of Akkerman uezd):
    - find its inventory, on FamilySearch or by asking the archive;
    - look for confession lists and metric-book copies of Glavan for 1855–1890 (Yanko's household; the births of the 1860s);
