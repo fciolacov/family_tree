@@ -80,4 +80,4 @@
   - Against: the father is **Dancho** (Данчо) here, but **Doycho / Docho** in every Glavan record (1850 census, 1851 death, 1853 birth, 1861 baptism). Either the 1835 clerk wrote the father's name differently, or this is another Chulakov family of Staryi Troyan.
   - Todora's age (63) would make her 51 at Yani's birth: her age is probably overstated, or she is a grandmother or stepmother.
   - Mito (Dimitriy) Dochev is not in this household; he may have lived elsewhere, or the household is not ours.
-  - To decide: the Staryi Troyan census of 1850 (Gospodin and Milo still there? a note that Yani moved to Glavan in 1847?).
+  - To decide: the 1850 census **of Staryi Troyan itself** (Gospodin and Milo still there? a note in family 113 that Yani moved to Glavan in 1847?). The **Glavan** census of 1850 is already read: its family 92 only notes "перечисленъ изъ Старо-Троянъ въ 1847" (perechislen iz Staro-Troyan v 1847, "transferred from Staryi Troyan in 1847"), with no earlier family number, and the name there reads "Яни Дойчовъ Чулаковъ" (Yani Doychov Chulakov), not Danchov.
