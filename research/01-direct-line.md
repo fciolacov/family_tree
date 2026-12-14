@@ -6,7 +6,7 @@
 | 2 | **Afanasiy (Atanas) Ivanov Cholak**, b. 12 Aug 1887, Glavan | proven | 1909 marriage, aged 22; confession lists 1911 (22) and 1916 (27); Romanian passport 1925 (born "Glorani" = Glavani, 1887); ship list 1926 ("Atanas, 38"); São Paulo registration of foreigners 1939 (born 12 Aug 1887, son of "João and Ana Ciolacov") |
 | 3 | **Ivan Ivanov Cholak**, b. 19 Oct 1861 (very probable) · ∞ **Anna Afanasieva**, b. ~1863 | **proven (Dec 2026)** | Confession lists 1911 (Ivan 49, Anna 48) and 1916 (Ivan 54, Anna 52), with Afanasiy in the same household; ship list 1926 ("Joan 64, Anna 63"); Afanasiy's 1939 registration |
 | 4 | **Yanko (Ioann) Doychev Cholakov**, b. ~1823, from Staryi Troyan 1847 · ∞ **Stoya (Stefanida) Staneva**, b. ~1825 | **very probable (Dec 2026)** | 1861 Glavan baptism of Ioann, son of "(Янку) Іоаннъ Дойчевъ Чолаковъ" (Yanku Ioann Doychev Cholakov) and Stefanida; 1850 Glavan census, family 92 |
-| 5 | **Doycho (Docho) Cholakov**, b. ~1790–1800 | inferred | Patronymic of Yanko *Doychev* and of his brother Mito (Dimitriy) *Dochev* |
+| 5 | **Doycho (Dancho) Cholakov**, d. before 1835 · ∞ **Todora**, b. ~1772?; Staryi Troyan | **proven as Yanko's parents (Dec 2026)** | 1835 census of Staryi Troyan, family 113 (widow Todora with Gospodin, Mito and Yani *Danchov*); 1850 censuses of Staryi Troyan (transferred to Glavan 1847) and Glavan (Mito and Yani *Doychev*, from Staryi Troyan 1847) |
 
 ---
 
@@ -67,17 +67,28 @@
 - **1861 baptism** (above): the father is written "(Янку) Іоаннъ Дойчевъ Чолаковъ", that is Yanko, officially Ioann, son of Doycho.
 - **1850 Glavan census, family 92** (ff. 395v–396): "Яни Дойчевъ Чулаковъ" (Yani Doychev Chulakov), 27 (b. ~1823), **moved from Staryi Troyan in 1847**; wife "Стоя Станева" (Stoya Staneva), 25; daughters Nedelya, 4, and Nastasia, 2.
 - **Stoya = Stefanida**: the 1853 register calls her "Stefanida Staneva"; in 1861 her patronymic is given as Konstantinova, probably the church form of her father's everyday name Stan.
-- His brother **Mito (Dimitriy) Dochev Cholakov** also had children in Glavan in 1847–1853.
+- His brother **Mito (Dimitriy) Dochev Cholakov**, b. ~1819, also came from Staryi Troyan in 1847 (1850 Glavan census, family 91) and had children in Glavan in 1838?–1853. His son **Ivan Mitev**, b. ~1838, is another Ivan Cholak old enough to be the father of some of the 'Ivanov Cholak' men of 1911–16.
 - The Arabadzhi family were godparents to this family in 1861, 1910 (Dimitriy) and 1912 (João), which links the 1861 baptism to Afanasiy's household.
 - Still to check: that no other Ioann Cholak was born in Glavan in 1861–63 (the photo shows only October 1861).
 - Earlier candidates: **(b) Ivan Petkov Cholakov** (b. ~1829) is now unlikely as Ivan Ivanov's father, though probably the father of Nikolai Ivanov; **(a) Ivan Nyagulov** and **(c) the sons of Dobri Gochov** are excluded. See [03](03-glavan-cholak-branches.md).
 
-## Generation 5: Doycho (Docho) Cholakov
+## Generation 5: Doycho (Dancho) Cholakov and Todora
 
-- Known only from the patronymics *Doychev / Dochev* of Yanko and Mito. Probably lived in the Bulgarian colony of **Staryi Troyan** (Старий Троян) before 1847. Its registers and the 1835 census should show the family.
-- **Possible match, 1835 census of Staryi Troyan** (photo from the Glavan villager, Dec 2026; ff. 379v–380, family 113): "Господинъ Данчовъ Чулаковъ" (Gospodin Danchov Chulakov), 21 (b. ~1814); his brothers "Мило" (Milo), 16 (b. ~1819), and **"Яни" (Yani), 12 (b. ~1823)**; their mother, the widow "Тодора" (Todora), 63. *Gospodin* is a Bulgarian given name.
-  - For: Yani, the surname Chulakov, the birth year ~1823 and the colony all match Yanko of the 1850 Glavan census.
-  - Against: the father is **Dancho** (Данчо) here, but **Doycho / Docho** in every Glavan record (1850 census, 1851 death, 1853 birth, 1861 baptism). Either the 1835 clerk wrote the father's name differently, or this is another Chulakov family of Staryi Troyan.
-  - Todora's age (63) would make her 51 at Yani's birth: her age is probably overstated, or she is a grandmother or stepmother.
-  - Mito (Dimitriy) Dochev is not in this household; he may have lived elsewhere, or the household is not ours.
-  - To decide: the 1850 census **of Staryi Troyan itself** (Gospodin and Milo still there? a note in family 113 that Yani moved to Glavan in 1847?). The **Glavan** census of 1850 is already read: its family 92 only notes "перечисленъ изъ Старо-Троянъ въ 1847" (perechislen iz Staro-Troyan v 1847, "transferred from Staryi Troyan in 1847"), with no earlier family number, and the name there reads "Яни Дойчовъ Чулаковъ" (Yani Doychov Chulakov), not Danchov.
+- **Proven as Yanko's parents (Dec 2026)** by the censuses of 1835 and 1850 (photos from the Glavan villager). The father's name is known only through his sons' patronymics: **Danchov** (Данчовъ) in Staryi Troyan, **Doychev / Dochov** (Дойчевъ / Дочовъ) in Glavan. The two colonies' clerks wrote the same name in two ways. He had **died by 1835**.
+- **Todora** (Тодора), his widow, 63 in 1835 (b. ~1772?; that age would make her 51 at Yani's birth, so it is probably overstated, as often in these censuses).
+- Sons: **Gospodin** (b. ~1814; *Gospodin* is a Bulgarian given name), **Mito / Mityu (Dimitriy)** (b. ~1819) and **Yani / Yanko (Ioann)** (b. ~1823).
+- They lived in the Bulgarian colony of **Staryi Troyan** (today Stari Troyany, Izmail raion; see [07](07-staryi-troyan.md)). In 1835 only 2 of its 118 families had settled there before the Russo-Turkish war of 1828–29, so the family very probably came from the Ottoman Balkans with the great emigration of 1830, like the founders of Glavan. Doycho may have died on the way or soon after arriving.
+
+**Evidence**
+
+1. **1835 census of Staryi Troyan** (ff. 379v–380, family 113): "Господинъ Данчовъ Чулаковъ" (Gospodin Danchov Chulakov), 21; his brothers "Мито" (Mito), 16 (first read as "Мило", Milo), and **"Яни" (Yani), 12**; their mother, the widow "Тодора" (Todora), 63.
+2. **1850 census of Staryi Troyan** ("1850 года Сентября 10 дня, Бессарабской области Кагульского уезда Нижнебуджакского округа колонии Старотроянъ", 1850 goda Sentyabrya 10 dnya, Bessarabskoi oblasti Kagul'skogo uezda Nizhnebudzhakskogo okruga kolonii Starotroyan: "10 Sep 1850, Bessarabia oblast, Kagul uezd, Lower Budzhak district, colony of Staryi Troyan"), ff. 180v–181, the entry after family 118 (no number visible): Gospodin Danchov Chulakov, 21, "его братья" (ego brat'ya, "his brothers") Mito, 16, and Yani, 12 (their 1835 ages). Column "who left": "Перечисленъ въ колонию Глована въ 1847 году" (Perechislen v koloniyu Glovana v 1847 godu, "transferred to the colony of Glavan in 1847"). Women's side: "Господина Данчова мать Тодора" (Gospodina Danchova mat' Todora, "Gospodin Danchov's mother Todora"), also gone. None of them was still in Staryi Troyan in 1850.
+3. **1850 Glavan census**, 1 Sep 1850:
+   - family 91 (ff. 394v–395): "Митю Дойчевъ Чулаковъ" (Mityu Doychev Chulakov), 31, "перечисленъ изъ Старо-Троянъ въ 1847 году" (transferred from Staryi Troyan in 1847); sons Ivan, b. 1838(?), 12, and a son b. 1850, 7 months (read as Efim, matching the Efim b. 1850 of the church books); wife "Минка Танасова" (Minka Tanasova), 25;
+   - family 92 (ff. 395v–396): "Яни Дойчовъ Чулаковъ" (Yani Doychov Chulakov), 27, from Staryi Troyan in 1847.
+4. The ages match exactly (Mito 16 → 31, Yani 12 → 27), and so do the colony and the year of transfer. So **family 113 of 1835 is Yanko's family**, and Dancho and Doycho are the same man. Every Glavan record (1850 census, 1851 death, 1853 birth, 1861 baptism) uses Doycho / Docho.
+
+**Still open**
+
+- Gospodin and Todora in Glavan: not in families 88–95 of the 1850 census (the photos cover only those); Glavan deaths 1847–50.
+- Doycho's death (before 1835) and the family's arrival: Staryi Troyan's parish registers of the 1830s.

@@ -32,12 +32,13 @@ Main sources: the Glavan censuses of 1835, 1850 and 1859 (Izmail archive, f.624 
 
 ## Branch 4: Doycho → Yanko (Ioann) Doychev Cholakov ← Afanasiy's line (very probable)
 
-- **Doycho (Docho) Cholakov**, known only from his sons' patronymics. Probably lived in the Bulgarian colony of **Staryi Troyan** (Старий Троян).
-  - Possible match (to confirm): the **1835 census of Staryi Troyan**, family 113, lists "Господинъ Данчовъ Чулаковъ" (Gospodin Danchov Chulakov), 21, with his brothers Milo, 16, and **Yani, 12** (b. ~1823), and their widowed mother Todora, 63. The father there is *Dancho*, not *Doycho*. See [01](01-direct-line.md#generation-5-doycho-docho-cholakov).
+- **Doycho (Dancho) Cholakov**, d. before 1835, ∞ **Todora**. Lived in the Bulgarian colony of **Staryi Troyan** (Старий Троян; today Stari Troyany, see [07](07-staryi-troyan.md)). His name is known only from his sons' patronymics: *Danchov* there, *Doychev / Dochov* in Glavan.
+  - **Confirmed (Dec 2026)**: the **1835 census of Staryi Troyan**, family 113, lists "Господинъ Данчовъ Чулаковъ" (Gospodin Danchov Chulakov), 21, with his brothers Mito (first read as Milo), 16, and **Yani, 12** (b. ~1823), and their widowed mother Todora, 63. The 1850 census of Staryi Troyan (ff. 180v–181) records the three brothers and Todora as transferred to Glavan in 1847, and the 1850 Glavan census has Mito (31, family 91) and Yani (27, family 92) arriving from Staryi Troyan in 1847. So *Dancho* and *Doycho* are the same man, dead by 1835. See [01](01-direct-line.md#generation-5-doycho-dancho-cholakov-and-todora).
 - **Yanko (Ioann) Doychev Cholakov**, b. ~1823. In the 1850 Glavan census, family 92, as "Яни Дойчевъ Чулаковъ" (Yani Doychev Chulakov), 27, **moved from Staryi Troyan in 1847**; wife "Стоя Станева" (Stoya Staneva), 25 (called Stefanida Staneva in 1853); daughters Nedelya, 4, and Nastasia, 2.
   - **Ioann, b. 19 Oct 1861**, baptised 29 Oct 1861, son of "(Янку) Іоаннъ Дойчевъ Чолаковъ" (Yanku Ioann Doychev Cholakov) and Stefanida Konstantinova; godparents Konstantin Trifonov Arabadzhi and his daughter Elena (1861 register, photo from a Glavan villager, Dec 2026). This is very probably **Ivan Ivanov Cholak**, Afanasiy's father.
-- **Mito (Dimitriy) Dochev Cholakov**, Yanko's brother; married Minka Atanasova; children born 1847–1853.
-- Neither can be a son of Dobri Gochov, whose sons were 9–16 in 1850.
+- **Mito (Dimitriy) Dochev Cholakov**, b. ~1819, Yanko's brother. 1850 Glavan census, family 91: "Митю Дойчевъ Чулаковъ" (Mityu Doychev Chulakov), 31, from Staryi Troyan in 1847; wife "Минка Танасова" (Minka Tanasova), 25 (Minka Atanasova of the church books); sons Ivan, 12 (b. 1838?; perhaps of an earlier marriage), and Efim(?), 7 months. Children born 1838?–1853.
+- **Gospodin Danchov Chulakov**, b. ~1814, eldest brother; left Staryi Troyan for Glavan in 1847 with his mother Todora; not yet found in Glavan.
+- None of them can be a son of Dobri Gochov, whose sons were 9–16 in 1850.
 
 ## Other Cholak families
 
@@ -59,9 +60,9 @@ The 1911 and 1916 confession lists prove that Afanasiy's father was **Ivan Ivano
 
 > Correction: an earlier version of this file excluded (d), reading "Yankov" as different from "Ivanov". That was wrong: Yanko is a form of Ivan.
 
-The line is therefore, very probably: **Doycho (inferred, Staryi Troyan?) → Yanko (Ioann) Doychev Cholakov (b. ~1823) → Ivan Ivanov (b. 19 Oct 1861) → Afanasiy (b. 12 Aug 1887) → João (b. 1912)**.
+The line is therefore, very probably: **Doycho (Dancho) and Todora (Staryi Troyan; proven as Yanko's parents) → Yanko (Ioann) Doychev Cholakov (b. ~1823) → Ivan Ivanov (b. 19 Oct 1861) → Afanasiy (b. 12 Aug 1887) → João (b. 1912)**.
 
 Points to check:
 - That no other Ioann Cholak was born in Glavan in 1861–63 (the photo shows only October 1861).
-- The registers of **Staryi Troyan** and the 1835 census, for Doycho's family before 1847.
-- The births of Feodor (~1860), Mikhail (~1861), Petr (~1863) and Georgiy (~1869) Ivanov Cholak, to see which of them were Yanko's sons and which Ivan Petkov's.
+- The parish registers of **Staryi Troyan** (1830s), for Doycho's death and the family's arrival. The 1835 and 1850 censuses are done.
+- The births of Feodor (~1860), Mikhail (~1861), Petr (~1863) and Georgiy (~1869) Ivanov Cholak, to see which of them were Yanko's sons, which Ivan Petkov's and which perhaps Ivan Mitev's (b. ~1838, Mito's son).
