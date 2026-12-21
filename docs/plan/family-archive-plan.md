@@ -1,10 +1,10 @@
-# Family Archive Plan
+# Bessarabian Families Archive Plan
 
-Cholak family research · December 2026
+From the Cholak line to the families of the Bulgarian colonies of Bessarabia · December 2026
 
-This plan covers how to store, protect, catalog and link every record, photo and finding, using a download and extraction pipeline that spends tokens only where they matter. Section 8 holds the measured comparison of AI models that sets which model does which job.
+This plan grows the Cholak research into a shared archive for families of the Bessarabian colonies. The work starts in Glavan. From there, each family's research follows its own line to other villages: for the Cholak, Staryi Troyan and Golitsa. Families join by invitation only, and each family chooses which of its connected families to include. It covers how to read the church books once for every family, how to keep each family's data private until it chooses to share, how to store and link the evidence, and which AI model does which job, based on measured results.
 
-Slides: [Family-Archive-Plan.pptx](Family-Archive-Plan.pptx), built from [family-archive-plan.json](family-archive-plan.json) with `tools/pptx/Build-Deck.ps1`.
+Slides: [Family-Archive-Plan.pptx](Family-Archive-Plan.pptx), built from [family-archive-plan.json](family-archive-plan.json) with `tools/pptx/build_deck.py`.
 
 ---
 
@@ -12,129 +12,232 @@ Slides: [Family-Archive-Plan.pptx](Family-Archive-Plan.pptx), built from [family
 
 | | |
 |---|---|
-| 4.1 GB | Raw work files: page lists, thumbnails, crops, JSON |
-| 3,449 | Downloaded church-book page images, organized by year and book |
-| 99 | Key record images in Downloads, named by place, year, event, people and page |
-| 2 | Tree pages, private and public, edited by hand and mirrored manually |
+| 1 family | The Cholak line, proven or very probable over five generations: Doycho (d. before 1835) → Yanko → Ivan → Afanasiy → João (Glavan 1912 – São Paulo 1987) |
+| 3 villages | Sources found for Glavan, Staryi Troyan and Golitsa (`research/04-sources-searched.md`) |
+| 3,449 | Church-book page images downloaded |
+| 13 + 14 | Image groups on FamilySearch from the Odesa and Izmail archives (1887–1925), plus 14 files of Moldova church books (1832–1858) |
 
-**Gaps:**
-- There is no single catalog, so the source of each fact lives in file names, `CHECKED.md` and the handoff notes.
-- The pages can't link to the record images.
+**The gap:** every page so far was read for one surname. The register entries around each Cholak entry hold other families: for example Topal, Morakov, Prodanov, Nastradin, Arabadzhi and Vaziyan, as brides, godparents and sureties. Those names were seen and then dropped.
 
-## 2. Goals
+## 2. Why expand to other families
 
-- **Sustainable.** One source of truth. Every page, note and list is generated from it.
-- **Protected.** Living people, applications and archive copies stay private.
-- **Linkable.** Every fact points to its evidence.
-- **Lean.** Scripts do the mechanical work, small models triage, and the large model only judges.
+- **Same books, same village.** The colonists of Glavan were baptized, married and buried in the same parish, so one reading of a book serves every family in it.
+- **Families are linked.** Marriages, godparents and sureties tie the families together, and each link can help prove another family's line.
+- **The same history.** The colonists came from Bulgaria to the Bessarabian colonies in the early 19th century. Some moved between colonies, for example from Staryi Troyan to Glavan in 1847. Many emigrated, as the Cholak did to Brazil in 1926.
+- **Descendants are scattered.** They live in Brazil, Bulgaria, Moldova, Ukraine and elsewhere, often with family stories but without access to the books or the Cyrillic script.
 
-## 3. Storage and rights
+## 3. Goals
 
-| Layer | What it holds | Where | Protection |
+| Goal | Meaning |
+|---|---|
+| Sustainable | One catalog as the source of truth; every page is generated from it |
+| Protected | Living people, applications and archive copies stay private; each family controls what it shares |
+| Linkable | Every fact points to its evidence |
+| Lean | Scripts do the mechanical work, small models triage, the large model only judges |
+| Shared | A page is read once and indexed for every person on it, so a new family costs nothing for books already read |
+| Invited and consent-based | Families join by invitation only; a family's tree is published only when a descendant who acts as its steward agrees |
+| Scoped per family | Each family sets its own villages and chooses which connected families to include |
+
+## 4. The village book is the unit of work
+
+```
+Source (book, year, village)
+  → Page index: every entry, every person in it, as written        (shared by all families)
+    → Record persons: one name in one entry, with its role         (never merged automatically)
+      → Tree persons: one real person, linked to the record persons that prove them   (per family)
+        → Family pages, village pages, person pages, name search, GEDCOM export
+```
+
+| Layer | What it is | Made by | Example |
 |---|---|---|---|
-| Raw (~4 GB, can be downloaded again) | Whole books, thumbnails, crops, page lists | Local disk, by book | Never in git, never linked |
-| Evidence (100–500 files) | Family photos, documents, archive copies | Cloudflare R2, private bucket | Worker + Cloudflare Access (one-time email code) |
-| Catalog (a few MB of text) | Metadata, transcriptions, coverage, people | git, `catalog/` | `visibility` and `living` fields filter the public page |
+| Index entry | One register entry: date, entry number, page and every person in it | Pipeline tiers 1–2 | Glavan 1912 births, no. 103 |
+| Record person | A name as written in one entry, with its role | Pipeline; never merged automatically | "Николай Филипповъ Чолакъ (Nikolai Filippov Cholak)", father |
+| Tree person | One real person, linked to the record persons that prove them, with a confidence level | Researcher, with evidence | Afanasiy Ivanov Cholak, b. 12 Aug 1887 |
+| Family group | Surnames, their spellings, home villages and stewards | Families, with consent | Cholak / Cholakov / Chulakov / Ciolacov: Staryi Troyan, Glavan |
 
-Evidence files are stored under their SHA-256 hash, with web (1600 px) and thumbnail versions. R2 keys are DPAPI-encrypted.
+Keeping record persons apart from tree persons is what makes a shared index safe. The index only states what is written. A claim that two names are the same person lives in one family's tree, with its evidence, and can be reviewed or undone.
 
-**Rights rules:**
-- **FamilySearch:** link to the exact page, never re-host.
-- **Family photos:** ours to host, crediting the photographer.
-- **Archive copies:** private by default; the public page shows only the citation.
-- **Living people:** private everywhere.
-- **Pending:** a legal check under Brazilian law (copyright, image rights, LGPD), European law (GDPR) and Ukrainian/Moldovan law.
+### 4.1 Scope is set per family
 
-## 4. Catalog (source of truth)
+**Villages follow the family's line.** Glavan is the shared base and is indexed first. A family adds a village to its scope only when its line leads there. That village's books are then indexed once, and every invited family benefits.
+
+| Family | Villages in scope | Why |
+|---|---|---|
+| Cholak | Glavan; Staryi Troyan; Golitsa | Born and married in Glavan. The family came from Staryi Troyan in 1847 (censuses of 1835 and 1850). Golitsa was searched for Afanasiy's 1887 birth |
+| Topal (pilot) | Glavan, then wherever the line leads | Anastasia Nikolaeva Topal married Afanasiy Cholak in Glavan, 1909 |
+| Morakov (pilot) | Glavan, then wherever the line leads | Matrona Morakova, daughter of Vasiliy and Fekla Morakov, Afanasiy's second wife |
+
+**Connected families are selectable.** The index shows which families are connected to a family, and how:
+- by marriage;
+- as godparents, sureties or witnesses;
+- as neighbours in a census household.
+
+Each connection is a choice, recorded in `families.json`:
+- **Research scope.** A connection marked *selected* is researched: its line is followed in the index and in new books. One left unselected is only listed.
+- **Pages.** On a family page the viewer can switch each selected connected family's branches on or off. Only connected families that are invited and have consented can be switched on.
+
+Example for the Cholak: Topal and Morakov selected (marriage), Prodanov and Nastradin listed (sureties), not researched until selected.
+
+## 5. Catalog (source of truth)
 
 | File | One entry per | Key fields |
 |---|---|---|
-| `sources.jsonl` | Book or image group | TH id, fond/opis/file, village, year, record type, FamilySearch link |
-| `coverage.jsonl` | Reading done | Source, pages, book part, surnames searched, result (negative results too) |
-| `images.jsonl` | Image or photo | SHA-256, source, scan, entry no., people, fs_ark, fs_access, rights, visibility |
-| `entries.jsonl` | Extracted record | Cyrillic + Latin + translation, Julian/Gregorian dates, confidence, model, checker |
-| `people.json` | Person | Id, names, relations, living flag, evidence ids |
-| `names.json` | Name group | Variants: Cholak, Ciolac, Ciolacov, Чолак (Cholak); Ioann = Ivan = João |
+| `places.json` | Village or colony | Names in Russian, Bulgarian, Romanian and Ukrainian; uezd and parish; today's country and district; archive fonds; FamilySearch groups |
+| `sources.jsonl` | Book or image group | TH id, fond/opis/file, village, years, record types, FamilySearch link |
+| `entries.jsonl` | Register entry | Source, scan, entry no., date (Julian and Gregorian), event, transcription; model, confidence, checker |
+| `record-persons.jsonl` | Name in one entry | Entry id, role, as written, Latin form, phonetic key |
+| `people.json` | Tree person | Id, names, relations, living flag, linked record persons, evidence, family ids |
+| `families.json` | Family group | Surnames and spellings, villages in scope, connected families (with the type of link and selected or listed), stewards, invitation and consent dates, visibility |
+| `names.json` | Name group | Variants across scripts: Cholak, Ciolac, Чолак (Cholak); Ioann = Ivan = Yanko = João |
+| `coverage.jsonl` | Reading done | Source, pages, level (triaged / indexed / double-read), result |
+| `images.jsonl` | Image or photo | SHA-256, source, scan, people, fs_ark, rights, visibility, family id |
 
-`build.ps1` generates these from the catalog:
-- the private tree page and the filtered public tree page;
-- the "latest discoveries" panel;
-- the `research/*.md` notes;
-- a SQLite search index.
+Coverage now records how deeply a page was read, not which surname was searched. "Indexed" means every person on the page is in the index, so no surname search of that page is ever needed again.
 
-## 5. Search
+## 6. Pages
 
-- **Phonetic keys:** Daitch-Mokotoff Soundex on the Latin form.
-- **Name table:** `names.json`.
-- **Full-text index:** SQLite FTS5.
-- **Embeddings:** not now, because the records are mostly proper names.
+| Page | Shows | Who sees it |
+|---|---|---|
+| Hub: Bessarabian families | The villages, the invited families, the latest finds, name search | Public: lists only the families that chose public |
+| Village page | History, the books that survive and how much of each is indexed, a map | Public; names of non-invited families appear only as written in the index |
+| Family page | The tree, branches, evidence links, open questions, and a selector to show or hide each connected family's branches | Public version filtered; full version for the family's private group |
+| Person page | Every record that mentions the person, with links to the FamilySearch image | Same rules as the family page |
 
-## 6. Download and extraction pipeline
+Every page is generated by `build.py` from the catalog. The current Cholak pages become the first family page, and the journey map and the latest-discoveries panel are reused for every family.
 
-Updated with the calibration results in section 8.
+## 7. Storage, rights and consent
+
+**Storage layers:**
+
+| Layer | What it holds | Where | Protection |
+|---|---|---|---|
+| Raw (~4 GB now, grows by village) | Whole books, thumbnails, crops, page lists | Local disk, by book | Never in git, never linked |
+| Evidence | Family photos, documents, archive copies, one folder per family | Cloudflare R2, private bucket | Worker + Cloudflare Access, one access group per family |
+| Catalog | Index, trees, metadata | git | `visibility`, `living` and family consent filter the public pages |
+
+**Rights and consent:**
+- **FamilySearch:** link to the exact image, never re-host. **Before scaling up:** check FamilySearch's terms on automated downloading, and on publishing an index built from its images.
+- **Each family's data:** published only with the steward's consent. Living people stay private.
+- **Photos from contributors:** a short contributor agreement that records who owns each photo and what may be shown.
+- **Archive copies:** private by default; the public pages show only the citation.
+- **Legal check, pending:** Brazilian law (copyright, image rights, LGPD), EU law (GDPR), and Ukrainian and Moldovan law, now also for other families' data.
+
+## 8. Bringing in a new family
+
+1. **Invitation and intake.** Families join by invitation only. The invited descendant becomes the steward, brings names, places, stories, documents and photos, and agrees to the contributor terms.
+2. **Locate and scope.** Match the names and places to a village and years, using `names.json` and `places.json`. Then set the family's villages and choose which connected families to select.
+3. **Search the index.** Books already indexed answer immediately, at no new reading cost.
+4. **Targeted reading.** Only books not yet indexed are triaged and read.
+5. **Proof.** Link record persons to tree persons, with evidence and a confidence level. Key entries get a double read.
+6. **Family page.** Build the family page, then the steward reviews it and chooses private or public.
+
+**First pilots:** **Topal** and **Morakov**. They are already joined to the Cholak line by marriage: Anastasia Nikolaeva Topal (∞ 1909) and Matrona Morakova, daughter of Vasiliy and Fekla Morakov.
+
+## 9. Download and extraction pipeline
 
 | Tier | Who | Task |
 |---|---|---|
-| 0 · No model | PowerShell scripts | Download, thumbnails, blank pages, hashes, crops; check coverage first |
-| 1 · Triage | **Gemini Flash-Lite on 2×2 tiles** (Batch API) | Page type, year, entry count, blank pages, fixed-schema JSON |
-| 2 · Transcription | **Sonnet** reader agent | Names and entries on the pages triage flagged |
-| 3 · Judgment | **Opus**, main session | Prove relationships and update the catalog |
-| Double read | **Opus + Sonnet**, independently | Key family entries only; disagreements go to review |
+| 0 · No model | Python scripts | Download, thumbnails, blank pages, hashes, tiles; check coverage first |
+| 1 · Triage | Gemini Flash-Lite on 2×2 tiles (Batch API) | Page type, year, entry count, blank pages |
+| 2 · Index | Sonnet | Every entry and every person on non-blank pages, as fixed-schema JSON |
+| 3 · Judgment | Opus, main session | Link record persons to tree persons; prove relationships |
+| Double read | Opus + Sonnet, independently | Key entries of a family's line; disagreements go to review |
+| Quality check | Opus on a 5% sample per book | Measures the error rate of each book's index; a book above the threshold is re-read |
 
 **Token rules:**
-- Never re-read a covered page.
-- Use structured JSON output.
-- Use crops or tiles instead of whole spreads.
-- Agents return short reports.
-- Right-size the model for each task.
-- The FamilySearch token stays in tier 0.
+- **Index once.** A page is read once for all names, never once per surname.
+- **Never re-read.** Skip pages already in `coverage.jsonl`.
+- **Structured output.** Every model answers in fixed-schema JSON.
+- **Tiles, not whole spreads.**
+- **Short reports.** Agents return ten lines at most.
+- **The FamilySearch token stays in tier 0.**
 
-## 7. Links, backup, growth, order of work
+**Cost of indexing.** These are estimates built from the per-page costs measured in section 12:
 
-**Links.** Both tree pages come from the same catalog.
-- FamilySearch facts link to the exact image page.
-- On the private page, photos and archive copies open from the evidence store after a one-time email code.
-- The public page shows only citations and allowed photos.
+| Step | Per page | All 3,449 pages downloaded today |
+|---|---|---|
+| Triage, Flash-Lite tiles, batch | ~$0.002 | ~$7 |
+| Index, Sonnet | ~$0.07 as an agent; about half with the Batch API | ~$240 as an agent, ~$120 in batch |
+| Quality check, Opus, 5% sample | ~$0.14 on 1 page in 20 | ~$24 |
+| Each new family, books already indexed | $0 | $0 |
+
+Blank pages, title pages and totals pages are dropped at triage, so the real cost is lower.
+
+## 10. Search and links across families
+
+- **Name search:** phonetic keys (Daitch-Mokotoff Soundex) on the Latin form, plus `names.json`. Cholak, Chelak and Chulakov land together, and so do Ioann, Ivan and Yanko.
+- **Full-text index:** SQLite FTS5 over transcriptions and notes.
+- **Family network:** who stood as godparent, surety or witness for whom, by village and decade. This points to the families most likely to be related, and to the right page for a missing record.
+- **Migrations:** moves between colonies (Staryi Troyan → Glavan, 1847) and emigration (ship lists, Brazilian registrations) are linked to the same tree persons.
+- **Embeddings:** not now, because the records are mostly proper names. Revisit for free-text stories that families contribute.
+
+## 11. Backup, growth, roadmap
 
 **Backup (3-2-1):**
 - local D:;
 - Google Drive (G:);
-- Cloudflare R2 for evidence;
+- R2 for evidence;
 - the catalog in git and GitHub.
 
-Move the Drive cache from C: to D:, and use `rclone copy` with a backup folder, never a mirror.
+Use `rclone copy` with a backup folder, never a mirror.
 
 **Growth:**
-- Cloudflare D1 when several people edit;
-- one JSON per person (an app) when the page gets heavy;
-- GEDCOM 7 for exchange with other sites.
 
-**Order of work:**
-1. Catalog schema, then migrate the 99 key images, the checked list and the handoff. Check every key image against its label first (see 8.4).
-2. `build.ps1`: both tree pages, the discoveries panel and the research notes.
-3. Split the agents (triage on Gemini Flash-Lite tiles, reader on Sonnet) and add the coverage filter.
-4. Set up R2, the Worker and Access.
-5. Set up backups: move the Drive cache to D:, check the quota, schedule rclone.
-6. Legal check under Brazilian and European law.
+| Part | Room today | Tight when | Next step |
+|---|---|---|---|
+| Catalog | Tens of thousands of entries | Stewards of other families edit | Cloudflare D1 + an edit screen with review |
+| Index | One village | Several villages | Batch API and parallel agents, one book at a time |
+| Pages | One family | Dozens of families | One JSON per family and per village: an app |
+| Evidence | 10 GB free | Many contributed photos | About $0.015 per GB a month |
+| Exchange | — | Families keep trees elsewhere | GEDCOM 7 export and import per family |
+
+**Roadmap:**
+1. **Cholak catalog.** Migrate the 99 key images after checking each label against its image (6 of 12 in Glavan 1912 were wrong), plus the checked list and the handoff.
+2. **`build.py` with templates** for the hub, village, family and person pages; the Cholak pages become the first family page.
+3. **Glavan village index.** Index the Glavan books already read for the Cholak (1909, 1912, 1913–1922) and the censuses, then publish the village page with its coverage.
+4. **Pilot families: Topal and Morakov.** They are joined by marriage, so their trees can be built from the index.
+5. **Invite families.** Invitations, intake, contributor terms, one access group per family, stewards, and the connected-family selector on the family pages.
+6. **Villages per family.** Follow each family's line out of Glavan; for the Cholak, Staryi Troyan and Golitsa. Read the Glavan books not yet read (1908, 1911, 1923–1925). Add GEDCOM 7 exchange.
+
+**In parallel:**
+- the legal check, including FamilySearch's terms;
+- Cloudflare account and domain;
+- Drive cache moved to D:.
+
+**Decided (20 Dec 2026):**
+
+| Decision | Choice |
+|---|---|
+| Focus | Glavan now |
+| Villages | Set per family, following its line (Cholak: Staryi Troyan, Golitsa) |
+| Connected families | Selectable per family, for research and on the pages |
+| Who can join | Invited families only |
+
+**Still open:**
+
+| Decision | Why it matters |
+|---|---|
+| Monthly budget for indexing | Sets how many books a month can be read |
+| Domain and Cloudflare | Needed for private family groups and contributed photos |
 
 ---
 
-## 8. AI model comparison (calibration, 13 Dec 2026)
+## 12. AI model comparison (calibration, 13 Dec 2026)
 
 **Rule followed:** measure confidence, test cheaper models on pages with known content, and never accept invented facts or links.
 
-### 8.1 Method
+### 12.1 Method
 
 - **Prompt and schema.** Every model got the same prompt and JSON schema: `tools/index/page-index.prompt.v1.md` and `page-index.schema.json`.
 - **Ground truth.** Checked on the images: `tools/index/calibration/truth.json`.
   - **Golitsa 1887 births:** 21 pages with exact entry counts and 7 known people.
-  - **Glavan 1912 keys:** 12 key images, labels checked on the images (see 8.4), with 9 known Cholak mentions.
-- **Images.** Each page was cut into 2×2 overlapping tiles (`New-Tiles.ps1`, 6% overlap).
+  - **Glavan 1912 keys:** 12 key images, labels checked on the images (see 12.4), with 9 known Cholak mentions.
+- **Images.** Each page was cut into 2×2 overlapping tiles (`tiles.py`, 6% overlap).
 - **Blind reading.** Claude agents read the tiles under neutral names (k01–k12), so the file names could not reveal the answer.
 - **Gemini.** It received only the image bytes. Costs come from `usageMetadata`.
-- **Scoring.** `Score-Calibration.ps1` counts known people found, extra Cholak readings, phantom entries and false surnames.
+- **Scoring.** `score_calibration.py` counts known people found, extra Cholak readings, phantom entries and false surnames.
 
-### 8.2 Results vs Opus: Glavan 1912, the same 12 pages
+### 12.2 Results vs Opus: Glavan 1912, the same 12 pages
 
 | Model | Cholak mentions found (of 9) | Name quality | Cost / page | Cost vs Opus | Time / page |
 |---|---|---|---|---|---|
@@ -147,13 +250,13 @@ Move the Drive cache from C: to D:, and use `rclone copy` with a backup folder, 
 | Gemini Pro | not tested | No free tier (429) | — | — | — |
 
 **Notes:**
-- **Claude costs** come from agent token counts (~25k tokens per page, including agent overhead), so they are approximate. Direct API calls would cost less, but the ratios hold.
+- **Claude costs** come from agent token counts (~25k tokens per page, including agent overhead), so they are approximate.
 - **Prices per million tokens (input/output):**
   - Opus $4/$20, Sonnet $2/$10, Haiku $0.10/$0.50;
   - Gemini Flash-Lite $0.30/$2.50;
   - Gemini Flash $0.75/$3.75 until 31 Dec 2026.
 
-### 8.3 Results: Golitsa 1887 births (21 pages)
+### 12.3 Results: Golitsa 1887 births (21 pages)
 
 | Model | Entry counts exact | Named people found (of 7) | Phantom entries | False surnames |
 |---|---|---|---|---|
@@ -170,12 +273,12 @@ Move the Drive cache from C: to D:, and use `rclone copy` with a backup folder, 
 | Flash-Lite, tiles | 42% | 37% |
 | Flash (4 pages) | 22% | 19% |
 
-### 8.4 Findings
+### 12.4 Findings
 
-1. **Tiles beat resolution.** Gemini caps each image at about 1,100 tokens, and `mediaResolution` doesn't change that. Cutting the page into four tiles raised Flash-Lite from 2 to 7 of 7 names on Golitsa.
-2. **No invented entries.** On a blank form and on a monthly-totals page, every Claude model answered "0 entries", and no model produced phantom entries on Golitsa.
-3. **Declared confidence is not proof.** Flash-Lite gave 0.9 confidence to a wrong name. Confidence must be measured against known pages, not taken from the model.
-4. **Sonnet matches Opus for reading.** It found the same entries with the same Cyrillic transcriptions at half the cost.
+1. **Tiles beat resolution.** Gemini caps each image at about 1,100 tokens. Four tiles raised Flash-Lite from 2 to 7 of 7 names on Golitsa.
+2. **No invented entries.** On a blank form and a monthly-totals page, every Claude model answered "0 entries", and no model produced phantom entries on Golitsa.
+3. **Declared confidence is not proof.** Flash-Lite gave 0.9 confidence to a wrong name.
+4. **Sonnet matches Opus for reading** at half the cost. That is why Sonnet builds the shared index.
 5. **Six of the 12 Glavan 1912 key images are mislabeled.** Verified on the images:
 
 | File label | What the image actually holds |
@@ -191,27 +294,27 @@ Move the Drive cache from C: to D:, and use `rclone copy` with a backup folder, 
 
 **The pattern:** births are shifted 2 images, deaths 1.
 
-**Not yet located** (perhaps on p181, p184 and p213, but this is unverified):
+**Not yet located:**
 - the births of Vasiliy, son of Ivan Vasiliev Cholakoglu, and Georgiy, son of Stefan Panteleimonov Cholak;
 - the birth of Maria, daughter of Filipp Georgiev Cholak;
 - the death of Maria, daughter of Ivan Vasiliev Cholak.
 
-### 8.5 Decision
+### 12.5 Decision
 
 | Job | Model | Why |
 |---|---|---|
-| Page triage (type, year, entry count, blank) | Gemini Flash-Lite, 2×2 tiles, Batch API | Exact counts, ~$0.002 per page |
-| Names and transcription | Sonnet | Same result as Opus at half the cost |
-| Double read of key entries, judgment | Opus | Reference quality |
+| Page triage | Gemini Flash-Lite, 2×2 tiles, Batch API | Exact counts, ~$0.002 per page |
+| Shared index (names, transcription) | Sonnet | Same result as Opus at half the cost |
+| Judgment, double read, quality sample | Opus | Reference quality |
 | Not used for names | Haiku, Gemini Flash-Lite whole page | Lost or misread names |
 | To retest on a paid key | Gemini Flash, Gemini Pro | The free tier blocked the test; it also lets Google use the data |
 
-### 8.6 Reproduce
+### 12.6 Reproduce
 
 ```powershell
 cd tools\index
-.\Run-Calibration.ps1 -Model gemini-flash-lite-latest -TileCols 2 -TileRows 2 -Sets keys
-.\Score-Calibration.ps1 -Files (Get-ChildItem D:\Claude\index\calib\keys12\*.jsonl).FullName -Truth .\calibration\truth.json -HitsOut hits.csv
+..\..\.venv\Scripts\python.exe run_calibration.py --model gemini-flash-lite-latest --tiles 2x2 --sets keys
+..\..\.venv\Scripts\python.exe score_calibration.py D:\Claude\index\calib\keys12\*.jsonl --hits-out hits.csv
 ```
 
 The raw outputs are in `D:\Claude\index\calib\`; `blind-map.json` maps k01–k12 to the file names.

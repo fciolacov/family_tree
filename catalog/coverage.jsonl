@@ -1,0 +1,12 @@
+{"image": "keys-1912/p149", "level": "double-read", "readers": ["claude-opus", "claude-sonnet"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-20"}
+{"image": "keys-1912/p183", "level": "double-read", "readers": ["claude-opus", "claude-sonnet"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-20"}
+{"image": "keys-1912/p185", "level": "double-read", "readers": ["claude-opus", "claude-sonnet"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-20"}
+{"image": "keys-1912/p186", "level": "double-read", "readers": ["claude-opus", "claude-sonnet"], "entries": 0, "entry_counts_agree": true, "date": "2026-12-20"}
+{"image": "keys-1912/p187", "level": "double-read", "readers": ["claude-opus", "claude-sonnet"], "entries": 0, "entry_counts_agree": true, "date": "2026-12-20"}
+{"image": "keys-1912/p190", "level": "double-read", "readers": ["claude-opus", "claude-sonnet"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-20"}
+{"image": "keys-1912/p192", "level": "double-read", "readers": ["claude-opus", "claude-sonnet"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-20"}
+{"image": "keys-1912/p194", "level": "double-read", "readers": ["claude-opus", "claude-sonnet"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-20"}
+{"image": "keys-1912/p214", "level": "double-read", "readers": ["claude-opus", "claude-sonnet"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-20"}
+{"image": "keys-1912/p215", "level": "double-read", "readers": ["claude-opus", "claude-sonnet"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-20"}
+{"image": "keys-1912/p219", "level": "double-read", "readers": ["claude-opus", "claude-sonnet"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-20"}
+{"image": "keys-1912/p222", "level": "double-read", "readers": ["claude-opus", "claude-sonnet"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-20"}

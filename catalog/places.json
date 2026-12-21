@@ -1,0 +1,13 @@
+{
+  "places": [
+    {
+      "id": "glavan",
+      "name": "Glavan",
+      "as_written": ["Главань"],
+      "latin": ["Glavan'", "Glavan"],
+      "kind": "colony",
+      "parent": "Akkerman uezd, Bessarabia governorate (Russian Empire)",
+      "evidence": "Seal \"Колония Главань\" (Koloniya Glavan', Glavan colony), 1850 census (research/04-sources-searched.md)"
+    }
+  ]
+}

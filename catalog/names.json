@@ -1,0 +1,13 @@
+{
+  "_about": "Surname clusters. A cluster groups spellings of one surname; it is not a family (families are concluded in families.json, with evidence). An explicit cluster groups spellings that research has shown to be one surname; every other surname gets an automatic cluster from its base form (feminine -a dropped, transliteration folded). Add a cluster here only with evidence, and note it.",
+  "clusters": [
+    {
+      "id": "cholak",
+      "label": "Cholak",
+      "variants": ["Cholak", "Chelak", "Chulak", "Chalak", "Cholakov", "Cholakoglu", "Cholakoglo", "Chelakoglu", "Chulakoglu", "Ciolac", "Ciolacov"],
+      "latin_regex": "^(ch[eaoui]l[aoy]?k|ciol)",
+      "cyrillic_regex": "(чол[ао]к|чел[ао]к|чул[ао]к|чал[ао]к)",
+      "evidence": "Spellings of one surname in Glavan: Cholak, Cholakov, Cholakoglu, Chelak, Chulakov (research/03-glavan-cholak-branches.md). A surname cluster, not one family: several unrelated or distantly related Glavan families carried the name."
+    }
+  ]
+}

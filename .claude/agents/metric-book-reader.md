@@ -23,9 +23,9 @@ Read `.claude\skills\familysearch-records\reference\reading.md` (relative to the
 
 ## Method
 
-1. Look at one page whole (or a `heads.ps1` strip) to confirm the book part and column layout. If the caller's description is wrong, say so.
+1. Look at one page whole (or a `heads.py` strip) to confirm the book part and column layout. If the caller's description is wrong, say so.
 2. Make crops of the name columns, 3 pages per image, with
-   `& ".claude\skills\familysearch-records\scripts\trio.ps1" <Dir> <Pages> <OutPrefix> X0 X1 Y0`.
+   `.venv\Scripts\python.exe .claude\skills\familysearch-records\scripts\trio.py <Dir> --pages <Pages> --out-prefix <OutPrefix> --x0 X0 --x1 X1 --y0 Y0` (PowerShell tool, from the repo root).
    Write the crop PNGs next to the images. Read every crop. Don't skip pages, and keep a list of the pages you covered.
 3. For any entry that matches (any surname variant, or a person of interest), crop a tighter window around that entry and read it again. Then read the other columns of the same entry (dates, ages, godparents or sureties, priest).
 4. Also note near-misses: similar surnames (e.g. Morakova vs Sarakova), the same given name with a different patronymic, and people of interest who appear as godparents or sureties.

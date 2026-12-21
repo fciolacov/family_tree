@@ -9,12 +9,12 @@ Reference files (read them when needed):
 - `reference/api.md`: endpoints that work, errors, collection ids.
 - `reference/reading.md`: column layouts of metric books, old orthography, Romanian terms, name equivalences, Julian dates, how to transcribe.
 
-Scripts live in `scripts/` next to this file. Run them with the **PowerShell tool** as `& "<skill dir>\scripts\x.ps1" ...`, because `powershell -File` is blocked by the execution policy. Python is not installed: don't use it.
+Scripts live in `scripts/` next to this file. They are Python 3: run them with the repo venv, `.venv\Scripts\python.exe <skill dir>\scripts\x.py ...` (from the repo root; `python -m venv .venv` + `pip install -r requirements.txt` sets it up). Each script has `--help`.
 
 ## 1. Session token: rules
 
 - The user pastes a fresh `fssessionid` value from their signed-in browser. Use it as `Authorization: Bearer <token>`.
-- **Never write the token to any file**: not to scripts, notes, memory, handoff files or logs. Pass it only as a command argument (`-Token`) or in a curl header.
+- **Never write the token to any file**: not to scripts, notes, memory, handoff files or logs. Pass it only as a command argument (`--token`) or in a curl header.
 - **Never pass the token to a subagent.** Download first, then give the agent local image paths.
 - A **401 "Bad or Expired session"** means it expired. Ask the user for a new one, and don't retry in a loop.
 - At the end of the session, remind the user to **sign out of FamilySearch** so the token stops working.
@@ -30,24 +30,24 @@ Scripts live in `scripts/` next to this file. Run them with the **PowerShell too
 The goal is to look at as few full images as possible: each one costs a lot of context.
 
 1. **Page list**
-   `& scripts\fs_pages.ps1 -GroupId TH-xxxx -OutDir D:\Claude\<task>\<book> -Token <t>`
+   `python scripts\fs_pages.py TH-xxxx --out-dir D:\Claude\<task>\<book> --token <t>`
    This writes `<GroupId>.txt` with one "order apid" pair per line.
 2. **Map of the book**
-   - `& scripts\fs_download.ps1 -ListFile <txt> -OutDir <dir>\th -Kind thumb` downloads every thumbnail (no token needed).
-   - `& scripts\thsheet.ps1 <dir>\th <dir>\map.jpg 20` builds a contact sheet.
+   - `python scripts\fs_download.py <txt> --out-dir <dir>\th --kind thumb` downloads every thumbnail (no token needed).
+   - `python scripts\thsheet.py <dir>\th --out <dir>\map.jpg --cols 20` builds a contact sheet.
    - Look at the map and find the title pages (large centred text), the section starts (births / marriages / deaths) and the blank pages.
-3. **Title pages**: download the full images of the candidate title pages only, then read them with `heads.ps1` (top strip of each page, stacked) to identify the village and year of each section.
+3. **Title pages**: download the full images of the candidate title pages only, then read them with `heads.py` (top strip of each page, stacked) to identify the village and year of each section.
 4. **Full images of the needed section only**
-   `& scripts\fs_download.ps1 -ListFile <txt> -OutDir <dir>\full -Orders (140..187) -Kind full -Token <t>`
+   `python scripts\fs_download.py <txt> --out-dir <dir>\full --orders 140-187 --kind full --token <t>`
    The script skips files it already has and flags small (probably blank) pages.
 5. **Read** with crops instead of whole spreads:
-   `& scripts\trio.ps1 <dir>\full 140,141,142,143,144,145 <dir>\r X0 X1 Y0`
+   `python scripts\trio.py <dir>\full --pages 140-145 --out-prefix <dir>\r --x0 X0 --x1 X1 --y0 Y0`
    This puts the same column of 3 pages side by side in one PNG; `reference/reading.md` has the X/Y values for each book part. Then Read the PNGs.
    For many pages, or when only a list of matches is needed, delegate the reading to the `metric-book-reader` agent (section 5).
-6. **Zoom** into a single entry when a name is unclear: crop a narrower window (e.g. `trio.ps1 <dir> 149 <out> 0.30 0.45 0.40`) before deciding.
+6. **Zoom** into a single entry when a name is unclear: crop a narrower window (e.g. `trio.py <dir> --pages 149 --out-prefix <out> --x0 0.30 --x1 0.45 --y0 0.40`) before deciding.
 
 For **image arks in waypoint folders** (Moldova collection 1943763 and similar):
-- Fetch the folder JSON from `api.familysearch.org/platform/records/waypoints/...` (curl with the token), save it, and list it with `scripts\list.ps1`.
+- Fetch the folder JSON from `api.familysearch.org/platform/records/waypoints/...` (curl with the token), save it, and list it with `scripts\waypoints.py <saved.json>`.
 - If the order looks wrong, walk the `images/<ark>` "next" links.
 - Download each image with the deepzoom URL.
 

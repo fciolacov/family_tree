@@ -1,7 +1,7 @@
 # 03 · The Cholak branches of Glavan
 
 Glavan was founded in 1830 by Bulgarian colonists from **Glavan in Thrace** (Haskovo region, Bulgaria). Several unrelated or distantly related families there carried the name **Cholak** ("one-armed" in Turkish/Bulgarian), with the forms Cholakov, Cholakoglu, Chelak and Chulakov.
-Main sources: the Glavan censuses of 1835, 1850 and 1859 (Izmail archive, f.624 op.1), and the colony parish registers of 1832–1858 (FamilySearch collection 1943763).
+Main sources: the 1850 Glavan census (all pages held as photos, Dec 2026; see [04](04-sources-searched.md)), the Glavan censuses of 1835 and 1859 (source of the reading not documented; the reference "Izmail archive, f.624 op.1" is unconfirmed), and the colony parish registers of 1832–1858 (FamilySearch collection 1943763).
 
 ## Branch 1: Prodan Nikolaev → Nyagul Prodanov ("Pasev" / "Cholakov")
 
@@ -46,6 +46,7 @@ Main sources: the Glavan censuses of 1835, 1850 and 1859 (Izmail archive, f.624 
 - **Minchev Cholak** family (1911–1916 lists): Damyan Minchev, 55 in 1911; his son Ignatiy Damyanov, 25; and probably Georgiy "Min.", 49 in 1916. Their link to the branches above is unknown. Prodan's grandson was called Mincho Draganov (b. ~1828), so this family may descend from branch 1.
 
 ---
+- **Stoika Chulakova** (Стойка Чулакова), widow, 53 in the 1850 census (b. ~1797), mother of Yanko Stanov Vlaev († 1848) and Stoyu Stanov Vlaev (21); family 38. Probably a daughter of one of the first Cholak settlers (Prodan's household had 10 people in 1835). Not yet placed.
 
 ## Which branch is the line from? (updated 6 Dec 2026)
 

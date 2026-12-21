@@ -1,2 +1,8 @@
 # Full family tree with private data (living people): kept local only
 Cholak - Family Tree.html
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+build/

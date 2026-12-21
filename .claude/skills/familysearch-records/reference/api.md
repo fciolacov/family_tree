@@ -10,22 +10,22 @@ Use **only** `api.familysearch.org` and `sg30p0.familysearch.org`. `www.familyse
 | Full image | `https://sg30p0.familysearch.org/service/records/storage/deepzoomcloud/dz/v1/<ark-or-apid>/dist.jpg` | needs token. `<ark>` is like `3:1:3QS7-89SL-MQNW` |
 | Thumbnail | `https://sg30p0.familysearch.org/service/records/storage/dascloud/das/v2/<apid>/thumb_p200.jpg` | works without a session |
 | das/v2 dist.jpg | — | returns 302: don't use, use deepzoom |
-| Page list of a TH- image group | `https://sg30p0.familysearch.org/service/records/storage/dascloud/das/v2/<groupId>/children` | XML with `apid="..." order="N"`; `scripts/fs_pages.ps1` parses it |
+| Page list of a TH- image group | `https://sg30p0.familysearch.org/service/records/storage/dascloud/das/v2/<groupId>/children` | XML with `apid="..." order="N"`; `scripts/fs_pages.py` parses it |
 | Folder and neighbours of any image | `https://api.familysearch.org/platform/records/images/3:1:<ark>` (Accept: application/json) | returns the waypoint chain and next/prev image links |
 
 ## Browsing collections (waypoints)
 
 - Collection root: `https://api.familysearch.org/platform/records/collections/<cc>/waypoints`
 - Folder: `https://api.familysearch.org/platform/records/waypoints/<wc-id>?cc=<cc>&start=N&count=1000`
-  - The response lists child folders and the ordered image arks; `scripts/list.ps1 <saved.json>` prints them.
+  - The response lists child folders and the ordered image arks; `scripts/waypoints.py <saved.json>` prints them.
   - Large folders need several calls with `start=0,1000,2000...`.
   - **In some volumes the order is scrambled.** If the pages don't follow each other, walk the image API's "next" links instead.
 
 ## Family Tree
 
-- Search: `https://api.familysearch.org/platform/tree/search?q.surname=X&q.givenName=Y` (`q.surname` works; `q=` is obsolete). Summarise with `scripts/tree_summary.ps1`.
-- Person with family: `.../platform/tree/persons/<PID>/families`; sources: `.../platform/tree/persons/<PID>/sources`. Use `scripts/person_summary.ps1`.
-- Record persona: `.../platform/records/personas/<id>`. Use `scripts/record_brief.ps1`.
+- Search: `https://api.familysearch.org/platform/tree/search?q.surname=X&q.givenName=Y` (`q.surname` works; `q=` is obsolete). Summarise with `scripts/tree_summary.py`.
+- Person with family: `.../platform/tree/persons/<PID>/families`; sources: `.../platform/tree/persons/<PID>/sources`. Use `scripts/person_summary.py`.
+- Record persona: `.../platform/records/personas/<id>`. Use `scripts/record_brief.py`.
 - The records **search** API (`/platform/records/search`) returns 404 with this token type: don't rely on it.
 
 ## Errors

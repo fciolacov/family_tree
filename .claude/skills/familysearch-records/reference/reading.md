@@ -1,8 +1,8 @@
 # Reading Russian-Empire and Romanian-era metric books (Bessarabia)
 
-## Where to crop (fractions of a full two-page spread, for `trio.ps1 X0 X1 Y0`)
+## Where to crop (fractions of a full two-page spread, for `trio.py --x0 --x1 --y0`)
 
-The column positions shift between volumes: check one page with `heads.ps1` first, then adjust.
+The column positions shift between volumes: check one page with `heads.py` first, then adjust.
 
 | Book part | Columns, left to right | Crop to read names |
 |---|---|---|

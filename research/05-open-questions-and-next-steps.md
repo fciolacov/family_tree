@@ -13,6 +13,8 @@
 | Where and when did Afanasiy marry Matrona? | Neighbouring parishes or Romanian civil registers, 1916–1922 (1913–1922 Glavan read, nothing found) |
 | Who was Matrona's first husband (a Gulov), and where were Vasiliy and Fekla Morakov from? | The birth of Eufrosinia (Rosina) Gulova (~1915) and Matrona's first marriage |
 | Where are "Carbalja" (birthplace of Sofia 1922 and Anna 1925), "Moscovei" (last residence) and "Pazarji" (Afanasiy's birthplace on a 1943 certificate)? | Gazetteers of interwar Bessarabia; the Romanian civil registers of 1922–25 |
+| Whose daughter was **Stoika Chulakova** (b. ~1797, widow of a Vlaev; 1850 Glavan census, family 38)? | Glavan parish registers 1832–1840 (her children's baptisms name her father only rarely); the 1835 Glavan census |
+| Which Topal was Nikolai's father? (no Nikolai Topal in 1850; candidates Kosta, Todor, Koya or Velcho Topal) | The 1859 Glavan census; Glavan births of the 1850s–1860s |
 | Where are the villager's books kept? | Ask the villager for the archive, fond, opis and file, and a photo of the title page |
 
 ## Next steps, in priority order

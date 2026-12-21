@@ -1,5 +1,5 @@
 {
-  "title": "Family Archive Plan",
+  "title": "Bessarabian Families Archive Plan",
   "headFont": "Cambria",
   "bodyFont": "Calibri",
   "palette": {
@@ -10,213 +10,285 @@
   "slides": [
     {
       "type": "cover", "bg": "ink",
-      "eyebrow": "Cholak family research · December 2026",
-      "title": "Family Archive Plan",
-      "lead": "How to store, protect, catalog and link every record, photo and finding, with a download and extraction pipeline that spends tokens only where they matter.",
-      "notes": "A plan for turning the research folders into a sustainable archive: storage, rights, catalog, search, extraction, links, backups, growth and the order of work."
+      "eyebrow": "From the Cholak line to the Bulgarian colonies · December 2026",
+      "title": "Bessarabian Families Archive",
+      "lead": "Start in Glavan and read each church book once, for every family in it. Invited families set their own villages and choose their connected families.",
+      "notes": "The Cholak research grows into a shared archive for the families of the Bessarabian colonies: Glavan first, then Staryi Troyan, Golitsa and the neighbouring villages."
     },
     {
       "type": "stats",
-      "eyebrow": "Starting point", "title": "Where the files are today",
+      "eyebrow": "Starting point", "title": "One family proven, three villages found",
       "cards": [
-        { "big": "4.1 GB", "text": "Raw work files in the research work folder: page lists, thumbnails, crops, JSON." },
-        { "big": "3,449", "text": "Downloaded church-book page images, organized by year and book." },
-        { "big": "99", "text": "Key record images saved in Downloads, named by place, year, event, people and page." },
-        { "big": "2", "text": "Tree pages, private and public, both edited by hand and mirrored manually." }
+        { "big": "5", "text": "Generations of the Cholak line, proven or very probable: Doycho to João (Glavan 1912)." },
+        { "big": "3", "text": "Villages with sources: Glavan, Staryi Troyan and Golitsa." },
+        { "big": "3,449", "text": "Church-book page images already downloaded." },
+        { "big": "27", "text": "Books and image groups mapped: 13 on FamilySearch (1887–1925), 14 Moldova files (1832–1858)." }
       ],
-      "lead": "The gaps: there is no single catalog, so where each fact came from lives in file names, the checked list and the handoff notes. The record images can’t be linked from the pages.",
-      "notes": "Today’s state. The work is good, but its memory is scattered across file names, CHECKED.md and the handoff file, and the public page is a hand-edited copy of the private one."
+      "lead": "The gap: every page was read for one surname. The other families on the same page (Topal, Morakov, Prodanov, Nastradin, Arabadzhi, Vaziyan) were seen and dropped.",
+      "notes": "Numbers from research/04-sources-searched.md and the download folders."
     },
     {
       "type": "cards", "bg": "paper2",
-      "eyebrow": "What we want", "title": "Four goals for the archive",
+      "eyebrow": "Why expand", "title": "The families shared one village",
       "cards": [
-        { "title": "Sustainable", "text": "One source of truth. Every page, note and list is generated from it, so nothing is mirrored by hand." },
-        { "title": "Protected", "text": "Living people, applications and archive copies stay private. Public pages show only what may be shared." },
-        { "title": "Linkable", "text": "Every fact on the tree points to its evidence: a FamilySearch page, a photo or an archive citation." },
-        { "title": "Lean", "text": "Scripts do the mechanical work. Small models triage, and the large model only judges." }
+        { "title": "Same books", "text": "The colonists were baptized, married and buried in the same parish. One reading of a book serves every family in it." },
+        { "title": "Linked families", "text": "Marriages, godparents and sureties tie the families together. One family's records help prove another's line." },
+        { "title": "Scattered descendants", "text": "Moves between colonies, then emigration to Brazil and elsewhere. Descendants have the stories but not the books or the script." }
       ],
-      "notes": "These four goals drive every choice in the rest of the plan."
+      "notes": "Example of a move: the Cholak widow Todora and her sons went from Staryi Troyan to Glavan in 1847."
     },
     {
-      "type": "table",
-      "eyebrow": "Storage", "title": "Three storage layers",
-      "cols": [18, 28, 28, 26],
-      "header": ["Layer", "What it holds", "Where", "Protection"],
-      "rows": [
-        ["**Raw**\nabout 4 GB, can be downloaded again", "Whole books, thumbnails, crops, page lists", "Local disk, by book: raw/<TH-group>/full/0140.jpg", "Never in git, never linked"],
-        ["**Evidence**\n100 to 500 files", "Family photos, documents, archive copies that prove a fact", "Cloudflare R2, private bucket (10 GB free, no download fees)", "Worker + Cloudflare Access: only invited emails, one-time code login"],
-        ["**Catalog**\na few MB of text", "Metadata, transcriptions, coverage, people", "The git repository, folder catalog/", "Fields visibility and living decide what reaches the public page"]
-      ],
-      "note": "Evidence files are stored under their SHA-256 hash, with web (1600 px) and thumbnail versions: no duplicates, and links that can’t be guessed. The readable name lives in the catalog. R2 keys are DPAPI-encrypted, like the Gemini key.",
-      "notes": "FamilySearch images don’t need the evidence layer: they are linked, not hosted. That keeps the R2 bucket small: mainly photos and archive copies."
-    },
-    {
-      "type": "cards", "bg": "paper2",
-      "eyebrow": "Rights and privacy", "title": "Link what we don’t own, host what we do",
+      "type": "grid",
+      "eyebrow": "Goals", "title": "Six goals for a shared archive",
       "cards": [
-        { "title": "FamilySearch", "text": "Link to the exact page, even on the public page. Never re-host copies. Viewers need a free account, and some images open only at a Family History Center." },
-        { "title": "Family photos", "text": "Ours to host, noting who took each one. In Brazil a photo is protected for 70 years after publication, so most photos taken before about 1955 are free." },
-        { "title": "Archive copies", "text": "Each state archive has its own terms. Its copies stay private by default, and the public page shows only the citation: fond, opis, file, sheet." }
+        { "title": "Sustainable", "text": "One catalog as the source of truth. Every page is generated from it." },
+        { "title": "Protected", "text": "Living people, applications and archive copies stay private." },
+        { "title": "Linkable", "text": "Every fact points to its evidence: an image, a photo or a citation." },
+        { "title": "Lean", "text": "Scripts do the mechanical work, small models triage, the large model judges." },
+        { "title": "Shared", "text": "A page is indexed once for every person on it. A new family costs nothing in books already read." },
+        { "title": "Invited, scoped", "text": "Families join by invitation, set their own villages and choose their connected families." }
       ],
-      "lead": "Living people stay private everywhere. **Pending:** check these rules under Brazilian law (copyright, image rights, LGPD) and European law (GDPR, deceased persons, simple-photo rights), and under Ukrainian and Moldovan law.",
-      "notes": "The catalog gets a rights field per item, so when the legal check is done the rule changes in one place and the build applies it everywhere. This is a general reading of the law, not legal advice."
-    },
-    {
-      "type": "table",
-      "eyebrow": "Catalog", "title": "One catalog as the source of truth",
-      "cols": [22, 20, 58],
-      "header": ["File in catalog/", "One entry per", "Key fields"],
-      "rows": [
-        ["**sources.jsonl**", "Book or image group", "TH id, archive fond/opis/file, village, year, record type, FamilySearch link"],
-        ["**coverage.jsonl**", "Reading done", "Source, pages, book part, surnames searched, result; replaces the checked list, negative results included"],
-        ["**images.jsonl**", "Image or photo", "SHA-256, source, scan, entry number, people, fs_ark, fs_access, photographer, rights, visibility"],
-        ["**entries.jsonl**", "Extracted record", "Original Cyrillic + Latin + translation, Julian and Gregorian dates, confidence, model that read it, who checked it"],
-        ["**people.json**", "Person", "Id, names, relations, living flag, evidence ids"],
-        ["**names.json**", "Name group", "Spelling variants and equivalents, such as Cholak, Ciolac, Ciolacov, Чолак (Cholak), and Ioann = Ivan = João"]
-      ],
-      "note": "Plain text in git: every change has a history and can be compared. The confidence field keeps proven, probable and hypothesis apart.",
-      "notes": "JSONL means one JSON object per line: easy to append, easy to diff, and readable by scripts without a database server."
+      "notes": "The last two goals are new with the expansion."
     },
     {
       "type": "flow", "bg": "paper2",
-      "eyebrow": "Build", "title": "Every page is generated from the catalog",
+      "eyebrow": "Method", "title": "The village book is the unit of work",
       "steps": [
-        { "title": "catalog/", "text": "Sources, coverage, images, entries, people, names" },
-        { "title": "build.ps1", "text": "Applies the visibility, living and rights rules, then writes the outputs" }
+        { "title": "Shared index", "text": "Every entry and every person on each page, as written. Built once, used by all families." },
+        { "title": "Family trees", "text": "Each family links the index's names to its own people, with evidence and confidence." }
       ],
-      "outputs": ["Private tree page", "Public tree page (filtered)", "“Latest discoveries” panel", "research/*.md notes", "SQLite search index"],
-      "lead": "This ends the manual mirroring of the public copy, the most fragile step today. A fix made once in the catalog reaches every page in four languages.",
-      "notes": "The SQLite index is derived, not versioned: it can be rebuilt from the JSONL files at any time."
-    },
-    {
-      "type": "rows",
-      "eyebrow": "Search", "title": "Names first, embeddings later",
-      "rows": [
-        { "k": "Phonetic keys", "v": "Daitch-Mokotoff Soundex, made for Slavic and Eastern European names, computed on the Latin transliteration. Cholak, Chelak and Chulakov land together." },
-        { "k": "Name table", "v": "names.json lists spellings and equivalents across scripts and languages. It powers search and is reused by every reader." },
-        { "k": "Full-text index", "v": "SQLite FTS5 over transcriptions and notes. One small file, rebuilt by the build, with no server needed." },
-        { "k": "Embeddings", "v": "Not now. Hundreds of records, mostly proper names, which embeddings match poorly; image embeddings don’t help with handwriting. Revisit for free-text notes, where Gemini embeddings are cheap." }
-      ],
-      "notes": "The real search problem here is spelling variation of the same name across Russian, Romanian, Bulgarian and Portuguese records. Phonetic keys plus an equivalence table solve it directly."
-    },
-    {
-      "type": "table", "bg": "paper2",
-      "eyebrow": "Download and extraction", "title": "A tiered pipeline: cheap first, costly last",
-      "cols": [20, 30, 50],
-      "header": ["Tier", "Who", "Task"],
-      "rows": [
-        ["**0 · No model**", "PowerShell scripts (existing)", "Download, thumbnails, contact sheets, blank pages, hashes, crops. Checks coverage first."],
-        ["**1 · Triage**", "Gemini Flash-Lite on 2×2 tiles (Batch API)", "Page type, year, entry count and blank pages, as fixed-schema JSON."],
-        ["**2 · Transcription**", "Sonnet reader agent", "Transcribe only the flagged entries, on tiles or crops."],
-        ["**3 · Judgment**", "Opus, the main session", "Prove relationships and update the catalog. Never reads whole pages."],
-        ["**Double read**", "Opus + Sonnet", "Key entries only, read independently. Disagreements go to review."]
-      ],
-      "highlight": [5],
-      "notes": "Most pages never reach tier 2: triage discards them. The model choice per tier comes from the calibration on the next two slides."
+      "outputs": ["Hub of families", "Village pages", "Family pages", "Person pages", "Name search", "GEDCOM 7 export"],
+      "lead": "Coverage records how deeply a page was read, not which surname was searched. An indexed page never needs a surname search again.",
+      "notes": "Today coverage is per surname. The change to full-page indexing is what makes the expansion affordable."
     },
     {
       "type": "table",
+      "eyebrow": "Data model", "title": "What is written stays apart from what we conclude",
+      "cols": [18, 34, 20, 28],
+      "header": ["Layer", "What it is", "Made by", "Example"],
+      "rows": [
+        ["**Index entry**", "One register entry: date, number, page and every person in it", "Pipeline", "Glavan 1912 births, no. 103"],
+        ["**Record person**", "A name as written in one entry, with its role", "Pipeline, never merged", "Nikolai Filippov Cholak, father"],
+        ["**Tree person**", "One real person, linked to the record persons that prove them", "Researcher, with evidence", "Afanasiy Ivanov Cholak, b. 1887"],
+        ["**Family group**", "Surnames, spellings, home villages and stewards", "Families, with consent", "Cholak, Chulakov, Ciolacov"]
+      ],
+      "note": "The index only states what is written. A claim that two names are the same person lives in one family's tree, with its evidence, and can be reviewed or undone.",
+      "notes": "This mirrors the persona versus person split used in GEDCOM X and in FamilySearch itself."
+    },
+    {
+      "type": "table", "bg": "paper2",
+      "eyebrow": "Scope", "title": "Glavan first, then each family's own villages",
+      "cols": [18, 30, 52],
+      "header": ["Family", "Villages in scope", "Why"],
+      "rows": [
+        ["**Cholak**", "Glavan, Staryi Troyan, Golitsa", "Born and married in Glavan; came from Staryi Troyan in 1847 (censuses 1835, 1850); Golitsa searched for the 1887 birth"],
+        ["**Topal** (pilot)", "Glavan, then where the line leads", "Anastasia Nikolaeva Topal married Afanasiy Cholak in Glavan, 1909"],
+        ["**Morakov** (pilot)", "Glavan, then where the line leads", "Matrona Morakova, daughter of Vasiliy and Fekla, Afanasiy's second wife"]
+      ],
+      "note": "Glavan is indexed first, as the shared base. A village joins a family's scope only when its line leads there; its books are then indexed once, for every invited family.",
+      "notes": "Scope is a property of each family in families.json, not a global list of villages."
+    },
+    {
+      "type": "cards",
+      "eyebrow": "Connected families", "title": "Each connection is a choice",
+      "cards": [
+        { "title": "Found", "text": "The index lists the families linked by marriage, as godparents, sureties or witnesses, or as census neighbours." },
+        { "title": "Selected", "text": "A selected family's line is followed in the index and in new books. One only listed is not researched." },
+        { "title": "Shown", "text": "On a family page, the viewer switches each selected family's branches on or off. Only invited, consenting families appear." }
+      ],
+      "lead": "**Cholak example:** Topal and Morakov selected (marriage); Prodanov and Nastradin listed (sureties) until selected.",
+      "notes": "The selection is stored per family in families.json, with the type of link and the evidence for it."
+    },
+    {
+      "type": "table", "bg": "paper2",
+      "eyebrow": "Catalog", "title": "One catalog for every village and family",
+      "cols": [24, 18, 58],
+      "header": ["File in catalog/", "One entry per", "Key fields"],
+      "rows": [
+        ["**places.json**", "Village", "Names in Russian, Bulgarian, Romanian, Ukrainian; parish; today's country; archive fonds"],
+        ["**sources.jsonl**", "Book", "TH id, fond/opis/file, village, years, record types, FamilySearch link"],
+        ["**entries.jsonl** + **record-persons.jsonl**", "Entry, name", "Transcription, Julian and Gregorian dates, role, Latin form, phonetic key, model, confidence"],
+        ["**people.json**", "Tree person", "Relations, living flag, linked record persons, evidence, family ids"],
+        ["**families.json**", "Family group", "Surnames, villages in scope, connected families (selected or listed), stewards, invitation, consent"],
+        ["**coverage.jsonl**", "Reading done", "Source, pages, level: triaged, indexed or double-read"]
+      ],
+      "note": "Also kept: names.json (Cholak = Ciolac = Чолак (Cholak); Ioann = Ivan = Yanko = João) and images.jsonl (hash, rights, visibility, family).",
+      "notes": "Plain text in git until several stewards edit at once; then Cloudflare D1 with an edit screen."
+    },
+    {
+      "type": "rows",
+      "eyebrow": "Pages", "title": "Four kinds of page, all generated",
+      "rows": [
+        { "k": "Hub", "v": "The villages, the invited families, the latest finds and the name search. Lists only the families that chose public." },
+        { "k": "Village page", "v": "History, the surviving books and how much of each is indexed, a map. Public." },
+        { "k": "Family page", "v": "Tree, branches, evidence, open questions, and a selector for the connected families' branches. Public filtered version and full private version." },
+        { "k": "Person page", "v": "Every record that mentions the person, each linked to its FamilySearch image." }
+      ],
+      "notes": "The current Cholak pages become the first family page. The journey map and the latest-discoveries panel are reused for every family."
+    },
+    {
+      "type": "table", "bg": "paper2",
+      "eyebrow": "Storage", "title": "Three storage layers, one access group per family",
+      "cols": [18, 30, 26, 26],
+      "header": ["Layer", "What it holds", "Where", "Protection"],
+      "rows": [
+        ["**Raw**\n~4 GB, grows by village", "Whole books, thumbnails, tiles, page lists", "Local disk, by book", "Never in git, never linked"],
+        ["**Evidence**", "Photos, documents, archive copies, one folder per family", "Cloudflare R2, private bucket", "Worker + Access, one group per family"],
+        ["**Catalog**", "Index, trees, metadata", "git", "Visibility, living flag and family consent filter the public pages"]
+      ],
+      "note": "Evidence files are stored under their SHA-256 hash, so links can't be guessed and nothing is stored twice.",
+      "notes": "Cloudflare R2 holds the files, the Worker serves them by link, and Access asks for an email code and lets in only the members of that family's group."
+    },
+    {
+      "type": "cards",
+      "eyebrow": "Rights and consent", "title": "Link what we don't own, publish what families allow",
+      "cards": [
+        { "title": "FamilySearch", "text": "Link to the exact image, never re-host. Before scaling up, check its terms on automated downloads and on publishing an index built from its images." },
+        { "title": "Families", "text": "A tree is published only with its steward's consent. Living people stay private. Contributors sign a short agreement for each photo." },
+        { "title": "Archives and law", "text": "Archive copies stay private; pages show the citation. Legal check pending: Brazil (LGPD), EU (GDPR), Ukraine and Moldova." }
+      ],
+      "notes": "Other families' data raises the stakes of the legal check: it now covers people who are not ours."
+    },
+    {
+      "type": "steps", "bg": "paper2",
+      "eyebrow": "Onboarding", "title": "Bringing in a new family",
+      "steps": [
+        "Invitation: the invited descendant becomes steward, brings names, places, stories and photos, and agrees to the terms",
+        "Locate and scope: find the village and years, set the family's villages and select its connected families",
+        "Search the index: books already indexed answer at once, at no new reading cost",
+        "Targeted reading: triage and index only the books not yet read",
+        "Proof: link record persons to tree persons, with a double read of key entries",
+        "Family page: the steward reviews it and chooses private or public"
+      ],
+      "note": "First pilots: Topal and Morakov, joined to the Cholak line by marriage (Anastasia Nikolaeva Topal, Matrona Morakova).",
+      "notes": "The pilots need no outside contributor: their records are in the books already read for the Cholak."
+    },
+    {
+      "type": "table",
+      "eyebrow": "Extraction", "title": "A tiered pipeline that indexes every name once",
+      "cols": [20, 32, 48],
+      "header": ["Tier", "Who", "Task"],
+      "rows": [
+        ["**0 · No model**", "Python scripts", "Download, thumbnails, blank pages, hashes, tiles. Checks coverage first."],
+        ["**1 · Triage**", "Gemini Flash-Lite, 2×2 tiles, batch", "Page type, year, entry count, blank pages."],
+        ["**2 · Index**", "Sonnet", "Every entry and every person on non-blank pages, as fixed-schema JSON."],
+        ["**3 · Judgment**", "Opus, the main session", "Links record persons to tree persons and proves relationships."],
+        ["**Double read**", "Opus + Sonnet", "Key entries of a family's line. Disagreements go to review."],
+        ["**Quality check**", "Opus, 5% sample per book", "Measures each book's error rate. A book above the limit is re-read."]
+      ],
+      "highlight": [3],
+      "notes": "The model per tier comes from the calibration on the next two slides."
+    },
+    {
+      "type": "table", "bg": "paper2",
       "eyebrow": "Model calibration", "title": "Measured against Opus on the same pages",
       "cols": [27, 19, 15, 12, 27],
       "header": ["Model", "Cholak found (of 9)", "Cost / page", "vs Opus", "Use for"],
       "rows": [
         ["**Opus 5.5**", "9", "~$0.14", "—", "Judgment, double read"],
-        ["**Sonnet 5.5**", "9, same text", "~$0.07", "−50%", "Names and transcription"],
+        ["**Sonnet 5.5**", "9, same text", "~$0.07", "−50%", "The shared index"],
         ["**Haiku 5.5**", "3, drops surnames", "~$0.004", "−97%", "Not for names"],
         ["**Flash-Lite, 2×2 tiles**", "2; entry counts exact", "~$0.002 batch", "−98%", "Page triage"],
         ["**Flash-Lite, whole page**", "1, misread at 0.9", "~$0.003", "−98%", "Not used"]
       ],
       "highlight": [2],
       "note": "12 Glavan 1912 pages, file names hidden, results checked on the images. Gemini Flash and Pro could not run on the free tier (429): retest with a paid key.",
-      "notes": "Claude costs come from agent token counts, about 25k tokens per page, so they are approximate. On Golitsa 1887, every model counted the entries exactly; Flash-Lite found 2 of 7 names on the whole page and 7 of 7 with tiles. Full tables are in docs/plan/family-archive-plan.md, section 8."
+      "notes": "Claude costs come from agent token counts, about 25k tokens per page, so they are approximate. On Golitsa 1887 every model counted the entries exactly; Flash-Lite found 2 of 7 names on the whole page and 7 of 7 with tiles."
     },
     {
-      "type": "cards", "bg": "paper2",
+      "type": "cards",
       "eyebrow": "Model calibration", "title": "What the test taught us",
       "cards": [
         { "title": "Tiles beat resolution", "text": "Gemini caps each image at about 1,100 tokens. Four overlapping tiles took Flash-Lite from 2 to 7 of 7 names on Golitsa 1887." },
         { "title": "No invented entries", "text": "On a blank form and a totals page, every Claude model answered 0 entries. But declared confidence is not proof: a 0.9 reading was wrong." },
         { "title": "Labels need checking", "text": "6 of the 12 Glavan 1912 key images were mislabeled: births shifted 2 images, deaths 1. The blind test caught it." }
       ],
-      "lead": "**Rule:** a cheap model sorts the pages, Sonnet reads the names, and Opus double-reads the key entries.",
-      "notes": "Three records from the mislabeled keys still have to be located, probably on the images two or one before their labels."
+      "lead": "**Rule:** a cheap model sorts the pages, Sonnet builds the index, and Opus judges and double-reads the key entries.",
+      "notes": "Three records from the mislabeled keys still have to be located."
+    },
+    {
+      "type": "stats", "bg": "paper2",
+      "eyebrow": "Cost", "title": "Indexing everything downloaded today",
+      "cards": [
+        { "big": "~$7", "text": "Triage of all 3,449 pages with Flash-Lite tiles in batch (~$0.002 a page)." },
+        { "big": "~$120", "text": "Sonnet index of every page in batch (~$240 run as agents)." },
+        { "big": "~$24", "text": "Opus quality check on a 5% sample of every book." },
+        { "big": "$0", "text": "Extra reading cost for each new family found in books already indexed." }
+      ],
+      "lead": "Estimates from the measured per-page costs. Blank, title and totals pages drop out at triage, so the real cost is lower.",
+      "notes": "Agent costs include agent overhead; direct API calls in batch are the cheaper route for a full index."
     },
     {
       "type": "grid",
       "eyebrow": "Token economy", "title": "Six rules for scripts and agents",
       "cards": [
+        { "title": "Index once", "text": "A page is read once for all names, never once per surname." },
         { "title": "Never re-read", "text": "A page already in coverage.jsonl is skipped before any model call." },
-        { "title": "Structured output", "text": "Every model answers in JSON with a fixed schema, written straight to the catalog." },
-        { "title": "Small images", "text": "Column crops of three pages, about 1500 px, instead of whole spreads." },
-        { "title": "Short reports", "text": "Agents write their findings to files and return ten lines at most to the chat." },
-        { "title": "Right-sized models", "text": "Triage on Gemini Flash-Lite tiles, the metric-book reader on Sonnet." },
-        { "title": "Token stays home", "text": "The FamilySearch session token is used only in tier 0 and never reaches an agent." }
+        { "title": "Structured output", "text": "Every model answers in fixed-schema JSON, written straight to the catalog." },
+        { "title": "Tiles, not spreads", "text": "Four overlapping tiles per page, not whole spreads." },
+        { "title": "Short reports", "text": "Agents write findings to files and return ten lines at most." },
+        { "title": "Token stays home", "text": "The FamilySearch session token is used only in tier 0, never by an agent." }
       ],
-      "notes": "These rules keep the large model’s context for reasoning, not for pixels."
+      "notes": "These rules keep the large model's context for reasoning, not for pixels."
     },
     {
-      "type": "cards", "bg": "paper2",
-      "eyebrow": "Links", "title": "What each page links to",
-      "cards": [
-        { "title": "Private tree", "text": "FamilySearch facts link to the exact image page.\nPhotos and archive copies open from the evidence store, files.<domain>/e/<hash>, after a one-time email code.\nShows everyone, living people included." },
-        { "title": "Public tree", "text": "FamilySearch facts link to the image page too.\nArchive copies show only the citation. Old photos without living people can appear when their rights allow.\nNo living people, applications or certificate numbers." }
-      ],
-      "lead": "Both pages come from the same catalog, so a link added once appears in both, filtered by the visibility and rights fields.",
-      "notes": "Restricted FamilySearch images get a small note, “opens at a Family History Center”, from the fs_access field."
-    },
-    {
-      "type": "tablecards",
-      "eyebrow": "Backup", "title": "3-2-1: three copies, two media, one off-site",
-      "cols": [24, 38, 38],
-      "header": ["Copy", "What", "Where"],
+      "type": "rows", "bg": "paper2",
+      "eyebrow": "Search", "title": "Finding people across families",
       "rows": [
-        ["**1 · Working**", "Everything", "Local disk D: (300 GB free)"],
-        ["**2 · Cloud**", "Raw files, evidence, photos", "Google Drive (G:)"],
-        ["**3 · Evidence store**", "Photos and evidence", "Cloudflare R2"],
-        ["**Catalog**", "All text and metadata", "git, pushed to GitHub"]
+        { "k": "Name search", "v": "Daitch-Mokotoff phonetic keys plus names.json. Cholak, Chelak and Chulakov land together, and so do Ioann, Ivan and Yanko." },
+        { "k": "Family network", "v": "Who stood as godparent, surety or witness for whom, by village and decade. It points to related families and to the page of a missing record." },
+        { "k": "Migrations", "v": "Moves between colonies (Staryi Troyan to Glavan, 1847) and emigration records link to the same tree persons." },
+        { "k": "Embeddings", "v": "Not now: the records are mostly proper names. Revisit for the free-text stories families contribute." }
       ],
-      "cards": [
-        { "title": "Drive space", "text": "Move Drive’s cache from C: (6 GB free) to D:. Check the account quota: the raw 4.1 GB nearly fills 6 GB." },
-        { "title": "Copy, don’t mirror", "text": "Drive sync deletes what you delete. Use rclone copy with a backup folder, on a schedule, for both Drive and R2." }
-      ],
-      "notes": "rclone works with Google Drive and R2, so one scheduled script covers both cloud copies and never deletes anything."
+      "notes": "Full-text search over transcriptions uses SQLite FTS5, rebuilt by the build."
     },
     {
-      "type": "table", "bg": "paper2",
+      "type": "table",
       "eyebrow": "Growth", "title": "Each part has room, and a next step",
-      "cols": [20, 26, 26, 28],
+      "cols": [18, 26, 26, 30],
       "header": ["Part", "Room today", "Tight when", "Next step"],
       "rows": [
-        ["**Catalog**", "Tens of thousands of records", "Several people edit at once", "Cloudflare D1 + an edit screen"],
-        ["**Evidence store**", "10 GB free", "Many photos", "About $0.015 per GB a month"],
-        ["**Tree page**", "A few thousand people", "The page gets heavy", "One JSON per person: an app"],
-        ["**Extraction**", "Triage before reading", "Many books", "Batch API, parallel agents"],
-        ["**Other families**", "Prefixed ids", "Sharing with other sites", "GEDCOM 7 export and import"]
+        ["**Catalog**", "Tens of thousands of entries", "Other stewards edit", "Cloudflare D1 + an edit screen with review"],
+        ["**Index**", "One village", "Several villages", "Batch API, parallel agents, one book at a time"],
+        ["**Pages**", "One family", "Dozens of families", "One JSON per family and village: an app"],
+        ["**Evidence**", "10 GB free", "Many contributed photos", "About $0.015 per GB a month"],
+        ["**Exchange**", "—", "Families keep trees elsewhere", "GEDCOM 7 export and import per family"]
       ],
-      "note": "Because the catalog is the single source, moving from JSONL to D1 or from a page to an app changes no data.",
-      "notes": "GEDCOM 7 is the standard exchange format read by FamilySearch, MyHeritage and Ancestry."
+      "note": "Backups stay 3-2-1: local D:, Google Drive (G:) and R2, with the catalog in git. rclone copy, never a mirror.",
+      "notes": "Because the catalog is the single source, moving to D1 or to an app changes no data."
     },
     {
-      "type": "steps",
-      "eyebrow": "Order of work", "title": "Six steps, then growth",
+      "type": "steps", "bg": "paper2",
+      "eyebrow": "Roadmap", "title": "Six steps from one family to many",
       "steps": [
-        "Catalog schema, then migrate the 99 key images, the checked list and the handoff",
-        "build.ps1: both tree pages, the discoveries panel and the research notes",
-        "Split the agents (triage on Flash-Lite tiles, reader on Sonnet) and add the coverage filter",
-        "R2 + Worker + Access: needs a Cloudflare account and, ideally, a domain",
-        "Backups: move the Drive cache to D:, check the quota, schedule rclone",
-        "Legal check of the rights rules under Brazilian and European law"
+        "Cholak catalog: migrate the 99 key images after checking each label on its image",
+        "build.py with templates for the hub, village, family and person pages",
+        "Glavan village index: the books already read for the Cholak and the censuses",
+        "Pilot families: Topal and Morakov, built from the index",
+        "Invite families: intake, terms, access groups, stewards, connected-family selector",
+        "Villages per family: follow each line out of Glavan (Cholak: Staryi Troyan, Golitsa)"
       ],
-      "note": "Later, when needed: Cloudflare D1 with an edit screen, a per-person app, GEDCOM 7 export.",
-      "notes": "Steps 1 to 3 need nothing new. Step 4 needs your Cloudflare account. Step 6 can run in parallel at any time."
+      "note": "In parallel: the legal check including FamilySearch's terms, a Cloudflare account and domain, and the Drive cache moved to D:.",
+      "notes": "Steps 1 to 4 need no outside contributor. Step 5 needs the legal check and the private family groups."
+    },
+    {
+      "type": "cards",
+      "eyebrow": "Decisions", "title": "Decided on 20 December 2026",
+      "cards": [
+        { "title": "Focus", "text": "Glavan now, as the shared base." },
+        { "title": "Villages", "text": "Set per family, following its line. Cholak: Staryi Troyan, Golitsa." },
+        { "title": "Connections", "text": "Connected families are selectable, for research and on the pages." },
+        { "title": "Who joins", "text": "Invited families only." }
+      ],
+      "lead": "**Still open:** the monthly indexing budget, and a domain with Cloudflare for the private family groups.",
+      "notes": "Neither open point blocks steps 1 to 4."
     },
     {
       "type": "statement", "bg": "accent",
       "eyebrow": "Next",
-      "title": "Start with the catalog",
-      "lead": "Step 1 is already under way: the scan numbers in the key image names match the saved page lists, so each image can get its exact FamilySearch link without a new download or a session token. Each label is checked against its image first: 6 of 12 in Glavan 1912 were wrong.",
-      "notes": "Once the catalog exists, every later step reads from it: the build, the agents, the links and the backups."
+      "title": "Index Glavan once, for all",
+      "lead": "Start with the Cholak catalog and the page templates, then index the Glavan books already in hand. The first village page shows what every family of Glavan can find.",
+      "notes": "The village index is the shared asset: each new family adds a tree on top of it, not another reading of the books."
     }
   ]
 }
