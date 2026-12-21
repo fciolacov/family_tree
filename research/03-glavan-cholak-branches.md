@@ -1,7 +1,7 @@
 # 03 · The Cholak branches of Glavan
 
 Glavan was founded in 1830 by Bulgarian colonists from **Glavan in Thrace** (Haskovo region, Bulgaria). Several unrelated or distantly related families there carried the name **Cholak** ("one-armed" in Turkish/Bulgarian), with the forms Cholakov, Cholakoglu, Chelak and Chulakov.
-Main sources: the 1850 Glavan census (all pages held as photos, Dec 2026; see [04](04-sources-searched.md)), the Glavan censuses of 1835 and 1859 (source of the reading not documented; the reference "Izmail archive, f.624 op.1" is unconfirmed), and the colony parish registers of 1832–1858 (FamilySearch collection 1943763).
+Main sources: the 1850 Glavan census (all pages held as photos, Dec 2026; see [04](04-sources-searched.md)), the 1859 Glavan census (10th revision, 20 Feb 1859; photos of several pages from a friend in Bulgaria, Dec 2026), the 1835 Glavan census (source of the reading not documented; the reference "Izmail archive, f.624 op.1" is unconfirmed), and the colony parish registers of 1832–1858 (FamilySearch collection 1943763).
 
 ## Branch 1: Prodan Nikolaev → Nyagul Prodanov ("Pasev" / "Cholakov")
 
@@ -36,9 +36,24 @@ Main sources: the 1850 Glavan census (all pages held as photos, Dec 2026; see [0
   - **Confirmed (Dec 2026)**: the **1835 census of Staryi Troyan**, family 113, lists "Господинъ Данчовъ Чулаковъ" (Gospodin Danchov Chulakov), 21, with his brothers Mito (first read as Milo), 16, and **Yani, 12** (b. ~1823), and their widowed mother Todora, 63. The 1850 census of Staryi Troyan (ff. 180v–181) records the three brothers and Todora as transferred to Glavan in 1847, and the 1850 Glavan census has Mito (31, family 91) and Yani (27, family 92) arriving from Staryi Troyan in 1847. So *Dancho* and *Doycho* are the same man, dead by 1835. See [01](01-direct-line.md#generation-5-doycho-dancho-cholakov-and-todora).
 - **Yanko (Ioann) Doychev Cholakov**, b. ~1823. In the 1850 Glavan census, family 92, as "Яни Дойчевъ Чулаковъ" (Yani Doychev Chulakov), 27, **moved from Staryi Troyan in 1847**; wife "Стоя Станева" (Stoya Staneva), 25 (called Stefanida Staneva in 1853); daughters Nedelya, 4, and Nastasia, 2.
   - **Ioann, b. 19 Oct 1861**, baptised 29 Oct 1861, son of "(Янку) Іоаннъ Дойчевъ Чолаковъ" (Yanku Ioann Doychev Cholakov) and Stefanida Konstantinova; godparents Konstantin Trifonov Arabadzhi and his daughter Elena (1861 register, photo from a Glavan villager, Dec 2026). This is very probably **Ivan Ivanov Cholak**, Afanasiy's father.
+  - **Dimitriy, b. 18 Oct 1850**, baptised 29 Oct 1850, son of Yanko Doychev Cholakov and Stefanida Todorova (1850 births, f. 1075, no. 17).
 - **Mito (Dimitriy) Dochev Cholakov**, b. ~1819, Yanko's brother. 1850 Glavan census, family 91: "Митю Дойчевъ Чулаковъ" (Mityu Doychev Chulakov), 31, from Staryi Troyan in 1847; wife "Минка Танасова" (Minka Tanasova), 25 (Minka Atanasova of the church books); sons Ivan, 12 (b. 1838?; perhaps of an earlier marriage), and Efim(?), 7 months. Children born 1838?–1853.
+  - **1850 births, f. 1064, no. 4**: **Filip**, b. 20 Jan, baptised 22 Jan 1850, son of Mito Doychov Cholakov and Minka (Zhechova?). So the son "of 7 months" in the 1850 census is Filip, not Efim.
+  - **1859 Glavan census, family 141** (1850 no. 91; ff. 174v–175): Mito Doychev Cholakov, 31 → 40; wife Minka Tanasova, 34; son Ivan, 12 → 21 (Ivan Mitev); Filip died in 1851.
 - **Gospodin Danchov Chulakov**, b. ~1814, eldest brother; left Staryi Troyan for Glavan in 1847 with his mother Todora; not yet found in Glavan.
 - None of them can be a son of Dobri Gochov, whose sons were 9–16 in 1850.
+
+## Related families: Topal (Anastasia's side) and Morak (Matrona's side)
+
+Sources: the 1850 and 1859 Glavan censuses and the 1850 Glavan births (photos from a friend in Bulgaria, Dec 2026).
+
+- **Yani Gospodinov Topal**, b. ~1777 (73 in 1850), from Glavan in Thrace; **died 1854** (1859 census). Sons:
+  - **Velcho Yanev Topal**, b. ~1815, **died 1856** (1850 family 6 → 1859 family 12). Children: Elena (17 in 1859), Petko (d. 1852), Feodor (b. ~1851).
+  - **Kosta (Konstantin) Yanev Topal**, b. ~1819, ∞ **Doika (Boika) Dimitrieva**, b. ~1825 (1859 family 11). Children: Ivan (12 in 1859), Anna (11), **Nikola (b. ~1851)**, Dimo (~1853), Petr (~1855), Pena (1).
+  - **Todor Yanev Topal**, b. ~1822, ∞ Mara (Maria) Todorova (1859 family 9). Children: Yana (13), Elena (11), Dimitriy (b. Oct 1850; godparent Gospodin Dichov Dakov), Domna (4), Ivan (1).
+  - **Koya Yanev Topal**, b. ~1826, ∞ Rada Andreeva (1859 family 10). Son Konstantin (~1852).
+- **Nikolai, b. 1 Dec, baptised 10 Dec 1850**, son of "Константинъ Яневъ Топаловъ" (Konstantin Yanev Topalov) and Boika (Doika) Dimitrieva (1850 births, f. 1077, no. 20); godparents Gospodin Dichov Dakov and Rada Andreeva Topalova. He is the only Nikolai among the Topal households of 1859, so he is **very probably Nikolai Topal, father of Anastasia (Hristina) Nikolaeva Topal** (b. ~1887). Still needed: a record that links the two directly (Anastasia's baptism, or Nikolai's marriage).
+- **Georgi Draganov Morak** ("Марала", Marala, in 1859), b. ~1804; wife Erina Dyakova, b. ~1810 (1850 family 19 → 1859 family 28). Children in 1859: Matrona 18, Todora 14, Dina 12, Maria 2, and **Georgi, b. ~1849** (1 year in 1850, 10 in 1859). There is **no Vasiliy** in 1859, and the mother was 49, so Vasiliy Morakov (father of Matrona, b. 1892) is more probably a **son of Georgi Georgiev Morak** (b. ~1849) than of Georgi Draganov. Unproven.
 
 ## Other Cholak families
 

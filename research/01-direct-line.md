@@ -66,6 +66,8 @@
 - **Very probable** (Dec 2026). *Yanko* (Янко, Янку) is the Bulgarian everyday form of *Ivan / Ioann*, so his son is "Ivan Ivanov".
 - **1861 baptism** (above): the father is written "(Янку) Іоаннъ Дойчевъ Чолаковъ", that is Yanko, officially Ioann, son of Doycho.
 - **1850 Glavan census, family 92** (ff. 395v–396): "Яни Дойчевъ Чулаковъ" (Yani Doychev Chulakov), 27 (b. ~1823), **moved from Staryi Troyan in 1847**; wife "Стоя Станева" (Stoya Staneva), 25; daughters Nedelya, 4, and Nastasia, 2.
+- **1850 Glavan births, f. 1075, no. 17**: Dimitriy, b. 18 Oct, baptised 29 Oct 1850, son of "Янко Дойчевъ Чолаковъ" (Yanko Doychev Cholakov) and Stefanida Todorova; godparents Mito Kostov Dimitriev (Staryi Troyan) and Zlata Doycheva Novakova (Glavan). Photo from a friend in Bulgaria, Dec 2026. The mother's patronymic is Todorova here, Konstantinova in 1861 and Staneva in the 1850 census; the reading of Stoya's father's name is still open.
+- **1859 Glavan census**: Yanko's household was not on the pages received (it should be on ff. 175v–176, after Mito's family 141).
 - **Stoya = Stefanida**: the 1853 register calls her "Stefanida Staneva"; in 1861 her patronymic is given as Konstantinova, probably the church form of her father's everyday name Stan.
 - His brother **Mito (Dimitriy) Dochev Cholakov**, b. ~1819, also came from Staryi Troyan in 1847 (1850 Glavan census, family 91) and had children in Glavan in 1838?–1853. His son **Ivan Mitev**, b. ~1838, is another Ivan Cholak old enough to be the father of some of the 'Ivanov Cholak' men of 1911–16.
 - The Arabadzhi family were godparents to this family in 1861, 1910 (Dimitriy) and 1912 (João), which links the 1861 baptism to Afanasiy's household.

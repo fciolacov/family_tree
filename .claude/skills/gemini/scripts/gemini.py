@@ -91,7 +91,7 @@ def generate(prompt: str, files=(), model: str = "gemini-flash-latest", system: 
         gen["temperature"] = temperature
     if schema:
         gen["responseMimeType"] = "application/json"
-        gen["responseSchema"] = json.loads(Path(schema).read_text(encoding="utf-8"))
+        gen["responseSchema"] = schema if isinstance(schema, dict) else json.loads(Path(schema).read_text(encoding="utf-8"))
     if media_resolution:
         gen["mediaResolution"] = "MEDIA_RESOLUTION_" + media_resolution.upper()
     if gen:

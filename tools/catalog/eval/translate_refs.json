@@ -1,0 +1,289 @@
+[
+ {
+  "id": "t01",
+  "text": "1, ум.",
+  "ref_en": "1, died",
+  "src": "research",
+  "kind": "phrase"
+ },
+ {
+  "id": "t02",
+  "text": "дѣти ихъ",
+  "ref_en": "their children",
+  "src": "research",
+  "kind": "phrase"
+ },
+ {
+  "id": "t03",
+  "text": "его братья",
+  "ref_en": "his brothers",
+  "src": "research",
+  "kind": "phrase"
+ },
+ {
+  "id": "t04",
+  "text": "Перечисленъ въ колонию Глована въ 1847 году",
+  "ref_en": "transferred to the colony of Glavan in 1847",
+  "src": "research",
+  "kind": "phrase"
+ },
+ {
+  "id": "t05",
+  "text": "Господина Данчова мать Тодора",
+  "ref_en": "Gospodin Danchov's mother Todora",
+  "src": "research",
+  "kind": "phrase"
+ },
+ {
+  "id": "t06",
+  "text": "перечисленъ изъ Старо-Троянъ въ 1847 году",
+  "ref_en": "transferred from Staryi Troyan in 1847",
+  "src": "research",
+  "kind": "phrase"
+ },
+ {
+  "id": "t07",
+  "text": "по 9-й народной переписи",
+  "ref_en": "by the 9th census",
+  "src": "research",
+  "kind": "phrase"
+ },
+ {
+  "id": "t08",
+  "text": "по последней ревизии",
+  "ref_en": "at the last revision",
+  "src": "research",
+  "kind": "phrase"
+ },
+ {
+  "id": "t09",
+  "text": "Продана Чолака внук Минчо",
+  "ref_en": "Prodan Cholak's grandson Mincho",
+  "src": "research",
+  "kind": "phrase"
+ },
+ {
+  "id": "t10",
+  "text": "Янка Влаева мать вдова Стойка Чулакова",
+  "ref_en": "mother of Yanko Vlaev, the widow Stoika Chulakova",
+  "src": "research",
+  "kind": "phrase"
+ },
+ {
+  "id": "t11",
+  "text": "Чолакъ Иванъ Ивановъ 49, жена его Анна Афанасiева 48, дѣти ихъ Дамьянъ 8, Анна 12",
+  "ref_en": "Cholak Ivan Ivanov 49, his wife Anna Afanasieva 48, their children Damyan 8, Anna 12",
+  "src": "research",
+  "kind": "line"
+ },
+ {
+  "id": "t12",
+  "text": "Чолакъ Афанасiй Ивановъ 22, жена его Христина Николаева 22, сынъ ихъ Димитрiй 1 (ум.)",
+  "ref_en": "Cholak Afanasiy Ivanov 22, his wife Hristina Nikolaeva 22, their son Dimitriy 1, died",
+  "src": "research",
+  "kind": "line"
+ },
+ {
+  "id": "t13",
+  "text": "Чолакъ Иванъ Ивановъ 54, жена его Анна Афанас. 52, дѣти ихъ Дамьянъ 13, Анна 17",
+  "ref_en": "Cholak Ivan Ivanov 54, his wife Anna Afanas[ieva] 52, their children Damyan 13, Anna 17",
+  "src": "research",
+  "kind": "line"
+ },
+ {
+  "id": "t14",
+  "text": "Чолакъ Афанасiй Ивановъ 27, жена его Христина Ник. 27, сынъ ихъ Iоаннъ 4",
+  "ref_en": "Cholak Afanasiy Ivanov 27, his wife Hristina Nik[olaeva] 27, their son Ioann 4",
+  "src": "research",
+  "kind": "line"
+ },
+ {
+  "id": "t15",
+  "text": "1850 года Сентября 10 дня, Бессарабской области Кагульского уезда Нижнебуджакского округа колонии Старотроянъ",
+  "ref_en": "10 Sep 1850, Bessarabia oblast, Kagul uezd, Lower Budzhak district, colony of Staryi Troyan",
+  "src": "research",
+  "kind": "line"
+ },
+ {
+  "id": "t16",
+  "text": "1916 года [Апр?] 20 дня, свидѣтельствовалъ Благочинный 4-го окр., Аккер. уѣз. Свящ. [signature]",
+  "ref_en": "On [April?] 20, 1916, certified by the dean of the 4th district, Akkerman uezd. Priest [signature]",
+  "src": "research",
+  "kind": "line"
+ },
+ {
+  "id": "t17",
+  "text": "Засновано на березі озера Китай: історія та сьогодення села Старі Трояни",
+  "ref_en": "Founded on the shore of Lake Kytai: the history and present of the village of Stari Troiany",
+  "src": "research",
+  "kind": "line"
+ },
+ {
+  "id": "t18",
+  "text": "колонистъ",
+  "ref_en": "colonist",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t19",
+  "text": "поселянинъ",
+  "ref_en": "settler",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t20",
+  "text": "запасный рядовой",
+  "ref_en": "reserve soldier",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t21",
+  "text": "вдова",
+  "ref_en": "widow",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t22",
+  "text": "вдовецъ",
+  "ref_en": "widower",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t23",
+  "text": "девица",
+  "ref_en": "maiden",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t24",
+  "text": "холостъ",
+  "ref_en": "bachelor",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t25",
+  "text": "первымъ бракомъ",
+  "ref_en": "first marriage",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t26",
+  "text": "вторымъ бракомъ",
+  "ref_en": "second marriage",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t27",
+  "text": "законнаго брака",
+  "ref_en": "legitimate",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t28",
+  "text": "незаконнорожденный",
+  "ref_en": "illegitimate",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t29",
+  "text": "горячка",
+  "ref_en": "fever",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t30",
+  "text": "чахотка",
+  "ref_en": "consumption",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t31",
+  "text": "оспа",
+  "ref_en": "smallpox",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t32",
+  "text": "коклюшъ",
+  "ref_en": "whooping cough",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t33",
+  "text": "поносъ",
+  "ref_en": "diarrhoea",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t34",
+  "text": "отъ старости",
+  "ref_en": "old age",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t35",
+  "text": "родами",
+  "ref_en": "childbirth",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t36",
+  "text": "născut",
+  "ref_en": "born",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t37",
+  "text": "botezat",
+  "ref_en": "baptised",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t38",
+  "text": "naşii",
+  "ref_en": "godparents",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t39",
+  "text": "înmormântat",
+  "ref_en": "buried",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t40",
+  "text": "fiica",
+  "ref_en": "daughter",
+  "src": "reading.md glossary",
+  "kind": "term"
+ },
+ {
+  "id": "t41",
+  "text": "văduvă",
+  "ref_en": "widow",
+  "src": "reading.md glossary",
+  "kind": "term"
+ }
+]

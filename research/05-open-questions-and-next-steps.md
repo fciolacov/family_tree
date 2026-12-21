@@ -11,10 +11,10 @@
 | When was Afanasiy born? (12 Aug 1887 per his 1939 Brazilian registration) | His baptism record (Glavan, 1887) |
 | When did Hristina (Anastasia) Nikolaeva die? (after spring 1916) | Glavan deaths 1916–1925 (1916–1922 already read, nothing found), or another parish |
 | Where and when did Afanasiy marry Matrona? | Neighbouring parishes or Romanian civil registers, 1916–1922 (1913–1922 Glavan read, nothing found) |
-| Who was Matrona's first husband (a Gulov), and where were Vasiliy and Fekla Morakov from? | The birth of Eufrosinia (Rosina) Gulova (~1915) and Matrona's first marriage |
+| Who was Matrona's first husband (a Gulov), and where were Vasiliy and Fekla Morakov from? Is Vasiliy a son of Georgi Georgiev Morak (b. ~1849)? (no Vasiliy in Georgi Draganov's family in 1859) | The birth of Eufrosinia (Rosina) Gulova (~1915) and Matrona's first marriage |
 | Where are "Carbalja" (birthplace of Sofia 1922 and Anna 1925), "Moscovei" (last residence) and "Pazarji" (Afanasiy's birthplace on a 1943 certificate)? | Gazetteers of interwar Bessarabia; the Romanian civil registers of 1922–25 |
 | Whose daughter was **Stoika Chulakova** (b. ~1797, widow of a Vlaev; 1850 Glavan census, family 38)? | Glavan parish registers 1832–1840 (her children's baptisms name her father only rarely); the 1835 Glavan census |
-| Which Topal was Nikolai's father? (no Nikolai Topal in 1850; candidates Kosta, Todor, Koya or Velcho Topal) | The 1859 Glavan census; Glavan births of the 1850s–1860s |
+| Is the Nikolai b. 1 Dec 1850, son of Kosta (Konstantin) Yanev Topal, the father of Anastasia (Hristina)? (very probable: the only Nikolai among the Topals in 1859) | Anastasia's baptism (~1887) or Nikolai's marriage (~1870s–1880s) |
 | Where are the villager's books kept? | Ask the villager for the archive, fond, opis and file, and a photo of the title page |
 
 ## Next steps, in priority order
@@ -25,7 +25,7 @@
    - title pages;
    - other confession lists (1860s–1890s);
    - metric books for 1887 and 1916–1925.
-2. **Staryi Troyan**: the 1835 and 1850 censuses are in hand (photos, Dec 2026) and settle Dancho = Doycho. Next: ask the villager for their archive references, for the **other pages of the 1850 Glavan census** (Gospodin and Todora) and the **1859 Glavan census** (Yanko's and Mito's households), and find Staryi Troyan's parish registers for the 1810s–1840s (Doycho's death before 1835).
+2. **Staryi Troyan**: the 1835 and 1850 censuses are in hand (photos, Dec 2026) and settle Dancho = Doycho. Next: ask the villager for their archive references, for the **other pages of the 1850 Glavan census** (Gospodin and Todora) and the rest of the **1859 Glavan census** (Mito's and the Topal and Morak households received Dec 2026; still needed: ff. 175v–176, Yanko's household), and find Staryi Troyan's parish registers for the 1810s–1840s (Doycho's death before 1835).
 3. **Izmail archive, fond 624** (dean of the 4th district of Akkerman uezd):
    - find its inventory, on FamilySearch or by asking the archive;
    - look for confession lists and metric-book copies of Glavan for 1855–1890 (Yanko's household; the births of the 1860s);

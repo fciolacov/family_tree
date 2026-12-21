@@ -85,7 +85,19 @@ Two more photos from the same villager:
   - The column "по последней ревизии" (at the last revision) gives the **1835 ages** of the men. They match the tree's 1835 data: Prodan Nikolov 63, Nyagul 21, Mincho 7, Petko 45, Ivan Petkov 6, Nikolai Petkov 3. So the 1835 ages are confirmed, even though the 1835 Glavan census itself is still not held.
   - Cholak entries: family 3 Петко Янчев Чолакогло (Petko Yanchev Cholakoglo) 60; family 18 Нягул Проданов (Nyagul Prodanov) 36, with "Продана Чолака внук Минчо" (Prodan Cholak's grandson Mincho) 22, and Продан Николов Чолак (Prodan Nikolov Cholak) listed as died 1835; family 85 Добри Гочов Чулаков (Dobri Gochov Chulakov) 41; families 91–92 Mito and Yani Doychev Chulakov. All already in the tree; one correction: "family of 18 in 1850" for Nyagul was the **family number** (7 people).
   - New leads: family 38, "Янка Влаева мать вдова Стойка Чулакова" (mother of Yanko Vlaev, the widow Stoika Chulakova), 53 (b. ~1797), a Cholak daughter married into the Vlaev family; families 5–6, the Topal households (Yani Gospodinov Topal 73 with sons Kosta 31, Todor 28, Koya 24; Velcho Yanev Topal 35), no Nikolai Topal yet; family 19 (Georgi Draganov Morak) has a daughter **Matrona**, 9.
-  - Readings still uncertain: Mito's son of 7 months (Efim per the church books); Georgi Morak junior's age (1 year or 1 month); Petko's son Vasiliy is "born 1840, 10" in the census, but b. 17 Jan 1838 in the church book.
+  - Correction (Dec 2026): Mito's son of 7 months is **Filip**, b. 20 Jan 1850 (1850 births, f. 1064).
+  - Readings still uncertain: Mito's son of 7 months (Efim per the church books; **Filip** per the 1850 births); Georgi Morak junior's age (1 year or 1 month); Petko's son Vasiliy is "born 1840, 10" in the census, but b. 17 Jan 1838 in the church book.
+- **1859 Glavan census** (10th revision, 20 Feb 1859; photos of seven pages from a friend in Bulgaria, Dec 2026; local copies in `D:\Downloads\Glavan_1859_census\`, named by folio). Ages are given as 1850 → 1859.
+  - ff. 127v–128, families 8–9: Yani Kostov Choban; **Todor Yanev Topal** (28 → 37) with his family; Yani Gospodinov Topal marked as died 1854.
+  - ff. 128v–129, families 10–12: **Koya**, **Kosta** (with son **Nikola**, b. ~1851) and the late **Velcho** Topal.
+  - ff. 135v–136, families 28–30: **Georgi Draganov** "Марала" (Marala; Morak), no Vasiliy.
+  - ff. 174v–175, families 139–141: **Mito Doychev Cholakov** (31 → 40), wife Minka Tanasova, son Ivan 21; Filip died 1851.
+  - Not yet received: ff. 175v–176 (should hold Yanko's family, 1850 no. 92).
+- **1850 Glavan births** (Dormition church of Devlet-Agach; priest Georgii Stoichev; photos from the same friend, Dec 2026):
+  - f. 1064, no. 4: Filip, b. 20 Jan 1850, son of Mito Doychov Cholakov and Minka.
+  - f. 1075, no. 16: Dimitriy, b. 15 Oct 1850, son of Todor Yanev Topalov and Maria Todorova.
+  - f. 1075, no. 17: Dimitriy, b. 18 Oct 1850, son of **Yanko Doychev Cholakov** and Stefanida Todorova.
+  - f. 1077, no. 20: **Nikolai, b. 1 Dec 1850**, son of **Konstantin Yanev Topalov** and Boika (Doika) Dimitrieva.
   - Also sent: four pages from the 1850 census of the colony of **Kiriutnia** (Кирютня; families 75–76, Kostu Vasilev Chavdarov and Stoiko Kirchev Mlechkov) with 1854 extracts transferring them to Glavan. Not related as far as known.
 
 ## 7. Other sources
