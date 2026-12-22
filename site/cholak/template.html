@@ -102,6 +102,14 @@
   .s-probable{border-color:var(--probable);border-style:dashed;background:var(--probable-bg)} .s-probable .badge{background:var(--probable);color:#fff}
   .s-hyp{border-color:var(--hyp);border-style:dotted;background:var(--hyp-bg)} .s-hyp .badge{background:var(--hyp);color:#fff}
   .s-ghost{border-color:var(--ghost);border-style:dotted;background:var(--ghost-bg);color:#5b544c} .s-ghost .badge{background:#e7e1d7;color:#5b544c}
+  /* Family cards: a side family folded into one card; it opens in place into small cards, one per person */
+  .s-fam{border-color:var(--ink);border-style:double;border-width:4px;background:var(--panel)} .s-fam .badge{background:var(--ink);color:var(--panel)}
+  .card .fold-tog{margin-top:7px;font-size:12px;font-weight:600;color:var(--muted)}
+  .card .fold-list{display:none;margin-top:8px;flex-direction:column;gap:6px}
+  .card.open .fold-list{display:flex}
+  .mini{position:relative;border:2px solid var(--line);border-radius:7px;padding:5px 7px;font-size:12.5px;cursor:pointer}
+  .mini .nm{font-weight:600;line-height:1.2} .mini .dt{font-size:11.5px;color:var(--muted)}
+  .mini:hover{box-shadow:0 2px 8px rgba(0,0,0,.12)} .mini.sel{box-shadow:0 0 0 3px rgba(138,59,43,.35)}
   .card.key{box-shadow:0 0 0 2px var(--accent) inset}
   .card.key .nm{color:var(--accent);font-size:15px}
 
@@ -386,7 +394,7 @@ const tierOf = (...ids) => Math.max(...ids.map(i => TIER[i] || 1));
 
 const DIRECT = @@DIRECT@@;
 const HTML_LANG = {pt:"pt-BR",en:"en",uk:"uk",bg:"bg",ro:"ro"};
-const BUILD = {v:11, date:"2026-12-21T21:12:57-03:00"};  // version stamp: written by .githooks/pre-commit at each commit
+const BUILD = {v:12, date:"2026-12-22T19:00:39-03:00"};  // version stamp: written by .githooks/pre-commit at each commit
 
 /* ---------- Countries / colony per person ----------
    Codes: ot = Ottoman Empire (Bulgarian lands), ru = Russian Empire (Bessarabia), ro = Kingdom of Romania (Bessarabia),
@@ -435,6 +443,7 @@ const L = o => (o && typeof o === "object") ? (o[lang] ?? o.pt) : (o ?? "");
 
 const ROWS_COUNT = UI.pt.rows.length;
 const WIDE = new Set(["joao","desc","bros","dobrisons"]);   // full width in the phone list view
+const openF = new Set();                                     // family cards (people with "fold") that are open
 const mobileMQ = matchMedia("(max-width:760px)");
 const isMobile = () => mobileMQ.matches;
 const wrap = document.getElementById("chartWrap");
@@ -448,49 +457,77 @@ for (let i = 0; i < ROWS_COUNT; i++){
   d.className = "rowlabel";
   d.style.setProperty("--r", i+1); d.style.setProperty("--c", 1);
   chart.appendChild(d); rowEls.push(d);
-  for (const [id,p] of Object.entries(P).filter(([,p]) => p.row === i).sort((a,b) => a[1].col - b[1].col)){
+  // People with "in" live inside a family card (renderCards draws them there).
+  for (const [id,p] of Object.entries(P).filter(([,p]) => p.row === i && !p.in).sort((a,b) => a[1].col - b[1].col)){
     const c = document.createElement("div");
-    c.className = `card s-${p.status}` + (p.key?" key":"") + (DIRECT.has(id)?" direct":"") + (WIDE.has(id)?" wide":"") + " tier" + tierOf(id);
+    c.className = `card s-${p.status}` + (p.key?" key":"") + (DIRECT.has(id)?" direct":"") + (WIDE.has(id)?" wide":"") + (openF.has(id)?" open":"") + " tier" + tierOf(id);
     c.style.setProperty("--r", p.row+1);
     c.style.setProperty("--c", `${p.col+1} / span ${p.span||1}`);
     c.dataset.id = id; c.tabIndex = 0;
-    c.addEventListener("click",()=>show(id,true));
-    c.addEventListener("keydown",e=>{if(e.key==="Enter")show(id,true)});
+    const tap = () => { if (p.fold) setFold(id, !openF.has(id)); show(id,true); };
+    c.addEventListener("click",tap);
+    c.addEventListener("keydown",e=>{if(e.key==="Enter")tap()});
     chart.appendChild(c); els[id] = c;
   }
 }
 
+const foldTog = id => `${openF.has(id)?"▾":"▸"} ${P[id].fold.length} ${UI[lang].fold.people}`;
 function renderCards(){
   for (const [id,p] of Object.entries(P)){
+    if (p.in) continue;
     els[id].innerHTML = `<div class="nm">${L(p.name)}</div>` +
       (p.alt?`<div class="alt">${L(p.alt)}</div>`:"") +
       (p.dt?`<div class="dt">${L(p.dt)}</div>`:"") +
       (p.pl?`<div class="pl">${L(p.pl)}</div>`:"") +
       (CTRY[id]?`<div class="ctry">${ctryChips(id)}</div>`:"") +
-      `<span class="badge">${L(p.badge)}</span>`;
+      `<span class="badge">${L(p.badge)}</span>` +
+      (p.fold ? `<div class="fold-tog">${foldTog(id)}</div><div class="fold-list">` +
+        p.fold.map(m => `<div class="mini s-${P[m].status}" data-id="${m}" tabindex="0"><div class="nm">${L(P[m].name)}</div>` +
+          (P[m].dt?`<div class="dt">${L(P[m].dt)}</div>`:"") + `</div>`).join("") + `</div>` : "");
+    if (p.fold) els[id].querySelectorAll(".mini").forEach(m => {
+      const mid = m.dataset.id; els[mid] = m;
+      m.addEventListener("click", e => { e.stopPropagation(); show(mid, true); });
+      m.addEventListener("keydown", e => { if (e.key==="Enter"){ e.stopPropagation(); show(mid, true); } });
+    });
   }
+  if (els[selected]) els[selected].classList.add("sel");
+}
+function setFold(id, on){
+  if (on) openF.add(id); else openF.delete(id);
+  els[id].classList.toggle("open", on);
+  els[id].querySelector(".fold-tog").textContent = foldTog(id);
+  draw();
 }
 
 // Card position inside the chart, in unscaled chart pixels (offset* ignores CSS transforms, so zoom doesn't matter).
+// A person inside a closed family card takes the family card's place; inside an open one, their small card's.
 function box(id){
-  const e = els[id], l = e.offsetLeft, t = e.offsetTop, w = e.offsetWidth, h = e.offsetHeight;
-  return {l, r:l+w, t, b:t+h, cx:l+w/2};
+  const h = P[id].in;
+  if (h && !openF.has(h)) return box(h);
+  const e = els[id]; let l = e.offsetLeft, t = e.offsetTop;
+  if (h){ const F = els[h]; l += F.offsetLeft + F.clientLeft; t += F.offsetTop + F.clientTop; }
+  const w = e.offsetWidth, hh = e.offsetHeight;
+  return {l, r:l+w, t, b:t+hh, cx:l+w/2};
 }
+// Lines between people of the same family card are not drawn (the card's texts give those relations).
+const sameFold = ids => { const f = P[ids[0]].in; return !!f && ids.every(x => P[x].in === f); };
 const MAR_Y = 34;
 
 function draw(){
   if (isList()) return;  // no connectors in list view
-  svg.setAttribute("width", chart.offsetWidth);
-  svg.setAttribute("height", chart.offsetHeight);
+  svg.setAttribute("width", Math.max(chart.offsetWidth, chart.scrollWidth));
+  svg.setAttribute("height", Math.max(chart.offsetHeight, chart.scrollHeight));
   const labels = UI[lang].links;
   let s = "";
   for (const [a,b,type,label] of MARRIAGES){
+    if (sameFold([a,b])) continue;
     const A = box(a), B2 = box(b), y = Math.max(A.t,B2.t)+MAR_Y;
     const dir = DIRECT.has(a)&&DIRECT.has(b)?" direct":"";
     s += `<path class="lk t-mar${type==="probable"?" dash":""}${dir} tier${tierOf(a,b)}" d="M${A.r} ${y} H${B2.l}"/>`;
     if (label) s += `<text class="mar" x="${(A.r+B2.l)/2}" y="${y-7}" text-anchor="middle">${label}</text>`;
   }
   for (const Lk of LINKS){
+    if (sameFold([Lk.t, ...(Lk.u || [Lk.f])])) continue;
     const T = box(Lk.t), ex = T.cx + (Lk.toOff||0), ey = T.t;
     let d, lx, ly, sx, anchor = "middle";
     const dir = (Lk.f?DIRECT.has(Lk.f):Lk.u.every(x=>DIRECT.has(x))) && DIRECT.has(Lk.t) ? " direct":"";
@@ -514,7 +551,8 @@ function draw(){
 function show(id, fromTap){
   selected = id;
   const p = P[id], u = UI[lang];
-  document.querySelectorAll(".card.sel").forEach(e=>e.classList.remove("sel"));
+  if (p.in && !openF.has(p.in)) setFold(p.in, true);   // a person inside a closed family card: open it
+  document.querySelectorAll(".card.sel,.mini.sel").forEach(e=>e.classList.remove("sel"));
   els[id].classList.add("sel");
   if (fromTap && isMobile()) aside.classList.add("open");
   aside.innerHTML =
@@ -572,7 +610,8 @@ const view = {s:1, x:0, y:0};
 let touched = false;                       // once the user moves the tree, don't reset the view on font/resize events
 const zLvl = document.getElementById("zLvl");
 const W = () => wrap.clientWidth, H = () => wrap.clientHeight;
-const CW = () => chart.offsetWidth, CH = () => chart.offsetHeight;
+// The grid can be wider than the CSS width (12 columns of at least 150px), so measure what it really holds.
+const CW = () => Math.max(chart.offsetWidth, chart.scrollWidth), CH = () => Math.max(chart.offsetHeight, chart.scrollHeight);
 const fitScale = () => Math.min(W()/CW(), H()/CH()) * 0.98;
 const clampS = s => Math.min(2, Math.max(Math.min(0.35, fitScale()), s));
 

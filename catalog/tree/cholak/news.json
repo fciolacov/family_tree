@@ -1,5 +1,61 @@
 [
  {
+  "id": "registers-1840-1857",
+  "date": "2026-12-22",
+  "ids": [
+   "koyna",
+   "yanitopal",
+   "gospodinarab",
+   "mikharab53",
+   "pelagiatopal",
+   "todoryanko"
+  ],
+  "title": {
+   "pt": "Livros de 1840 a 1857: Koyna era filha de Yani Topal",
+   "en": "Registers of 1840–1857: Koyna was Yani Topal's daughter",
+   "uk": "Книги 1840–1857 рр.: Койна була дочкою Яні Топала",
+   "bg": "Книги от 1840–1857 г.: Койна е дъщеря на Яни Топал",
+   "ro": "Registrele din 1840–1857: Koyna era fiica lui Yani Topal"
+  },
+  "text": {
+   "pt": "Novas fotos dos livros de Glavan de 1840, 1847, 1850, 1851, 1853 e 1857. O casamento de 10 nov 1840 <b>comprova</b> que Koyna, esposa de Gospodin Trifonov Arabadzhi, era filha de Yani Gospodinov Topal. O censo de 1835 mostra Yani como manco da perna direita — por isso «Topal», «o manco». Novos cartões: os filhos de Gospodin (Dimitriy 1851, os gêmeos Dimitriy e Mikhail de 1853) e as filhas de Todor Arabadzhi. <b>Correção:</b> as páginas que eu tinha datado de 1856 são de 1857; Pelagia Topal nasceu em 7 set 1857, e o filho de Yanko batizado em maio de 1857 talvez não seja Todor (o censo diz 1856).",
+   "en": "New photos of the Glavan registers of 1840, 1847, 1850, 1851, 1853 and 1857. The marriage of 10 Nov 1840 <b>proves</b> that Koyna, wife of Gospodin Trifonov Arabadzhi, was the daughter of Yani Gospodinov Topal. The 1835 census shows Yani as lame in the right leg — hence «Topal», «the lame». New cards: Gospodin's children (Dimitriy 1851, the twins Dimitriy and Mikhail of 1853) and Todor Arabadzhi's daughters. <b>Correction:</b> the pages I had dated 1856 are of 1857; Pelagia Topal was born on 7 Sep 1857, and the son of Yanko baptised in May 1857 may not be Todor (the census says 1856).",
+   "uk": "Нові фото метричних книг Главані 1840, 1847, 1850, 1851, 1853 і 1857 рр. Шлюб 10 листопада 1840 р. <b>доводить</b>, що Койна, дружина Господина Трифонова Арабаджі, була дочкою Яні Господинова Топала. Ревізія 1835 р. показує Яні кульгавим на праву ногу — звідси «Топал», «кульгавий». Нові картки: діти Господина (Димитрій 1851, близнюки Димитрій і Михаїл 1853) і доньки Тодора Арабаджі. <b>Виправлення:</b> сторінки, які я датував 1856 р., — з 1857 р.; Пелагея Топал народилася 7 вересня 1857 р., а син Янка, хрещений у травні 1857 р., можливо, не Тодор (ревізія каже 1856).",
+   "bg": "Нови снимки на метричните книги на Главан от 1840, 1847, 1850, 1851, 1853 и 1857 г. Бракът от 10 ноември 1840 г. <b>доказва</b>, че Койна, съпругата на Господин Трифонов Арабаджи, е дъщеря на Яни Господинов Топал. Ревизията от 1835 г. показва Яни като куц с десния крак — оттук „Топал“, „куция“. Нови карти: децата на Господин (Димитър 1851, близнаците Димитър и Михаил от 1853) и дъщерите на Тодор Арабаджи. <b>Поправка:</b> страниците, които бях датирал 1856 г., са от 1857 г.; Пелагия Топал е родена на 7 септември 1857 г., а синът на Янко, кръстен през май 1857 г., може да не е Тодор (ревизията казва 1856).",
+   "ro": "Fotografii noi ale registrelor din Glavan din 1840, 1847, 1850, 1851, 1853 și 1857. Căsătoria din 10 nov 1840 <b>dovedește</b> că Koyna, soția lui Gospodin Trifonov Arabadzhi, era fiica lui Yani Gospodinov Topal. Recensământul din 1835 îl arată pe Yani șchiop de piciorul drept — de aici «Topal», «șchiopul». Carduri noi: copiii lui Gospodin (Dimitriy 1851, gemenii Dimitriy și Mikhail din 1853) și fiicele lui Todor Arabadzhi. <b>Corectură:</b> paginile pe care le datasem 1856 sunt din 1857; Pelagia Topal s-a născut la 7 sep 1857, iar fiul lui Yanko botezat în mai 1857 poate nu e Todor (recensământul spune 1856)."
+  }
+ },
+ {
+  "id": "census-1859-full",
+  "date": "2026-12-22",
+  "ids": [
+   "todoryanko",
+   "nedelya",
+   "zinoviya",
+   "zlata",
+   "famarab",
+   "gospodinarab",
+   "elenaarab",
+   "stefan",
+   "ivanmito",
+   "famtopal"
+  ],
+  "title": {
+   "pt": "Censo de 1859 completo; família Arabadzhi",
+   "en": "Full 1859 census; the Arabadzhi family",
+   "uk": "Повна ревізія 1859 р.; родина Арабаджі",
+   "bg": "Цялата ревизия от 1859 г.; семейство Арабаджи",
+   "ro": "Recensământul complet din 1859; familia Arabadzhi"
+  },
+  "text": {
+   "pt": "Lemos o censo de Glavan de 1859 inteiro (171 famílias). A casa de Yanko (família 142) traz um filho novo, <b>Todor</b> (n. 1856), e a filha Nedelya. Livros de 1847–1853 deram Zinoviya, filha de Yanko (1853), e Stefan, filho de Mito (1847). <b>Zlata Doycheva</b>, madrinha de dois filhos de Yanko, é provavelmente irmã dele. Entram os <b>Arabadzhi</b>, padrinhos de Ivan Ivanov em 1861: Gospodin Trifonov casou com Koyna, uma Topal. Novos cartões de família (Topal, Morak, Arabadzhi) abrem com um clique.",
+   "en": "We read the whole 1859 Glavan census (171 families). Yanko's house (family 142) shows a new son, <b>Todor</b> (b. 1856), and his daughter Nedelya. Registers of 1847–1853 gave Zinoviya, Yanko's daughter (1853), and Stefan, Mito's son (1847). <b>Zlata Doycheva</b>, godmother of two of Yanko's children, is probably his sister. The <b>Arabadzhi</b>, Ivan Ivanov's godparents in 1861, are added: Gospodin Trifonov married Koyna, a Topal. New family cards (Topal, Morak, Arabadzhi) open with a click.",
+   "uk": "Ми прочитали всю ревізію Главані 1859 р. (171 родина). У домі Янка (родина 142) є новий син, <b>Тодор</b> (нар. 1856), і донька Неделя. Метричні книги 1847–1853 рр. дали Зиновію, доньку Янка (1853), і Стефана, сина Міто (1847). <b>Злата Дойчева</b>, хрещена двох дітей Янка, імовірно, його сестра. Додано <b>Арабаджі</b>, хрещених Івана Іванова 1861 р.: Господин Трифонов одружився з Койною з роду Топалів. Нові картки родин (Топал, Морак, Арабаджі) розгортаються одним натиском.",
+   "bg": "Прочетохме цялата ревизия на Главан от 1859 г. (171 семейства). В къщата на Янко (семейство 142) има нов син, <b>Тодор</b> (род. 1856), и дъщерята Неделя. Метричните книги от 1847–1853 г. дадоха Зиновия, дъщеря на Янко (1853), и Стефан, син на Мито (1847). <b>Злата Дойчева</b>, кръстница на две от децата на Янко, вероятно е негова сестра. Добавени са <b>Арабаджи</b>, кръстници на Иван Иванов през 1861 г.: Господин Трифонов се жени за Койна, родена Топал. Новите семейни карти (Топал, Морак, Арабаджи) се разгъват с едно щракване.",
+   "ro": "Am citit tot recensământul din Glavan din 1859 (171 de familii). Casa lui Yanko (familia 142) arată un fiu nou, <b>Todor</b> (n. 1856), și fiica Nedelya. Registrele din 1847–1853 au dat-o pe Zinoviya, fiica lui Yanko (1853), și pe Stefan, fiul lui Mito (1847). <b>Zlata Doycheva</b>, nașa a doi copii ai lui Yanko, este probabil sora lui. Intră familia <b>Arabadzhi</b>, nașii lui Ivan Ivanov în 1861: Gospodin Trifonov s-a căsătorit cu Koyna, o Topal. Cardurile noi de familie (Topal, Morak, Arabadzhi) se deschid cu un clic."
+  }
+ },
+ {
   "id": "census-1859",
   "date": "2026-12-21",
   "ids": [

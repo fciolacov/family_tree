@@ -47,6 +47,18 @@
    "carmen",
    "proven",
    "∞"
+  ],
+  [
+   "trifon0",
+   "rada",
+   "probable",
+   ""
+  ],
+  [
+   "gospodinarab",
+   "koyna",
+   "proven",
+   ""
   ]
  ],
  "LINKS": [
@@ -190,9 +202,7 @@
   {
    "f": "kosta",
    "t": "topalsibs",
-   "type": "proven",
-   "toOff": -34,
-   "myOff": -14
+   "type": "proven"
   },
   {
    "f": "koya",
@@ -207,8 +217,7 @@
   {
    "f": "todor",
    "t": "topalcous",
-   "type": "proven",
-   "myOff": -12
+   "type": "proven"
   },
   {
    "f": "todor",
@@ -268,6 +277,156 @@
    ],
    "t": "desc",
    "type": "proven"
+  },
+  {
+   "f": "mito",
+   "t": "ivanmito",
+   "type": "proven"
+  },
+  {
+   "f": "mito",
+   "t": "stefan",
+   "type": "proven"
+  },
+  {
+   "f": "yanko",
+   "t": "nedelya",
+   "type": "proven"
+  },
+  {
+   "u": [
+    "yanko",
+    "stoya"
+   ],
+   "t": "zinoviya",
+   "type": "proven"
+  },
+  {
+   "f": "yanko",
+   "t": "todoryanko",
+   "type": "proven"
+  },
+  {
+   "u": [
+    "docho0",
+    "todora"
+   ],
+   "t": "zlata",
+   "type": "probable"
+  },
+  {
+   "f": "koya",
+   "t": "konstkoya",
+   "type": "proven"
+  },
+  {
+   "f": "velcho",
+   "t": "petrvel",
+   "type": "proven"
+  },
+  {
+   "f": "velcho",
+   "t": "zinvel",
+   "type": "proven"
+  },
+  {
+   "f": "todor",
+   "t": "annatod",
+   "type": "proven"
+  },
+  {
+   "f": "todor",
+   "t": "stefanidatod",
+   "type": "proven"
+  },
+  {
+   "f": "kosta",
+   "t": "demyantopal",
+   "type": "proven"
+  },
+  {
+   "f": "kosta",
+   "t": "pelagiatopal",
+   "type": "proven"
+  },
+  {
+   "u": [
+    "trifon0",
+    "rada"
+   ],
+   "t": "todorarab",
+   "type": "proven"
+  },
+  {
+   "u": [
+    "trifon0",
+    "rada"
+   ],
+   "t": "slavarab",
+   "type": "proven"
+  },
+  {
+   "u": [
+    "trifon0",
+    "rada"
+   ],
+   "t": "gospodinarab",
+   "type": "proven"
+  },
+  {
+   "f": "yanitopal",
+   "t": "koyna",
+   "type": "proven"
+  },
+  {
+   "u": [
+    "gospodinarab",
+    "koyna"
+   ],
+   "t": "ioannarab",
+   "type": "proven"
+  },
+  {
+   "u": [
+    "gospodinarab",
+    "koyna"
+   ],
+   "t": "elenaarab",
+   "type": "proven"
+  },
+  {
+   "u": [
+    "gospodinarab",
+    "koyna"
+   ],
+   "t": "dimarab51",
+   "type": "proven"
+  },
+  {
+   "u": [
+    "gospodinarab",
+    "koyna"
+   ],
+   "t": "dimarab53",
+   "type": "proven"
+  },
+  {
+   "u": [
+    "gospodinarab",
+    "koyna"
+   ],
+   "t": "mikharab53",
+   "type": "proven"
+  },
+  {
+   "f": "todorarab",
+   "t": "mariaarab",
+   "type": "proven"
+  },
+  {
+   "f": "todorarab",
+   "t": "stoykaarab",
+   "type": "proven"
   }
  ],
  "TIER": {
@@ -305,7 +464,36 @@
   "gocho0": 3,
   "ivannyag": 4,
   "dobrisons": 4,
-  "ivanpetkov": 4
+  "ivanpetkov": 4,
+  "ivanmito": 2,
+  "stefan": 2,
+  "nedelya": 2,
+  "zinoviya": 2,
+  "todoryanko": 2,
+  "zlata": 2,
+  "konstkoya": 3,
+  "petrvel": 3,
+  "zinvel": 3,
+  "annatod": 3,
+  "stefanidatod": 3,
+  "demyantopal": 3,
+  "famtopal": 3,
+  "fammorak": 3,
+  "famarab": 3,
+  "trifon0": 3,
+  "rada": 3,
+  "todorarab": 3,
+  "slavarab": 3,
+  "gospodinarab": 3,
+  "koyna": 3,
+  "ioannarab": 3,
+  "elenaarab": 3,
+  "pelagiatopal": 3,
+  "dimarab51": 3,
+  "dimarab53": 3,
+  "mikharab53": 3,
+  "stoykaarab": 3,
+  "mariaarab": 3
  },
  "DIRECT": {
   "$set": [

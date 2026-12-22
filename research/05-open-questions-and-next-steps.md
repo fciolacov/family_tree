@@ -6,8 +6,11 @@
 |---|---|
 | Is Ivan Ivanov the **Ioann b. 19 Oct 1861**, son of Yanko (Ioann) Doychev Cholakov? (very probable) | The rest of the Glavan births for 1861–63 (no other Ioann Cholak?); a confession list or census of ~1860–1890 showing Yanko's household |
 | When did Doycho's family come to Staryi Troyan, and when did Doycho die? (Where they lived before 1847 is **answered**: Staryi Troyan, family 113 in 1835.) | Staryi Troyan parish registers of the 1830s; probably the 1830 emigration, like Glavan's founders (see [07](07-staryi-troyan.md)) |
-| Where did **Gospodin** Danchov Chulakov (b. ~1814) and his mother **Todora** go after moving to Glavan in 1847? (Yani of 1835 = Yanko: **answered**, Dec 2026, by the 1850 censuses of Staryi Troyan and Glavan) | The rest of the 1850 Glavan census (not in families 88–95); Glavan deaths 1847–1850 |
-| Are any of the "Ivanov Cholak" men of 1911–16 sons of **Ivan Mitev** Cholakov (b. ~1838, son of Mito)? | The 1859 Glavan census; Glavan births of the 1860s |
+| Where did **Gospodin** Danchov Chulakov (b. ~1814) and his mother **Todora** go after moving to Glavan in 1847? They are **not in the 1859 Glavan census**. Is he the "Gospodin Doychov/Dichov Dakov" of Staryi Troyan, godfather of the Topal children in 1850–53? (hypothesis) | The 1859 census of Staryi Troyan; the rest of the 1850 Glavan census; Glavan deaths 1847–1850 |
+| Are any of the "Ivanov Cholak" men of 1911–16 sons of **Ivan Mitev** Cholakov (b. ~1838, son of Mito; 21 in 1859)? | Glavan births of the 1860s–1870s |
+| Is **Zlata Doycheva** (wife of Vlaiu Novakov Dundev, godmother of Yanko's children) Yanko's sister? (probable) | Her marriage record, or a Staryi Troyan census before 1835 |
+| Is **Gospodin** Trifonov Arabadzhi the "Konstantin Trifonov Arabadzhi" of the 1861 baptism? (very probable since the May 1857 baptism: same father and maiden daughter Elena) — Koyna Yaneva is now **proven** a daughter of Yani Gospodinov Topal (marriage 10 Nov 1840) | Glavan confession lists or censuses of the 1860s; Koyna's marriage (~1840) |
+| What became of Yanko's son **Todor** (b. 1856 by the census) and daughter **Nedelya** (b. ~1846)? Is the son baptised 16 May 1857 (f. 636) Todor or another son? Read the 1856 births and f. 637 of 1857 | Glavan marriages of the 1860s–1870s |
 | When was Afanasiy born? (12 Aug 1887 per his 1939 Brazilian registration) | His baptism record (Glavan, 1887) |
 | When did Hristina (Anastasia) Nikolaeva die? (after spring 1916) | Glavan deaths 1916–1925 (1916–1922 already read, nothing found), or another parish |
 | Where and when did Afanasiy marry Matrona? | Neighbouring parishes or Romanian civil registers, 1916–1922 (1913–1922 Glavan read, nothing found) |
@@ -25,7 +28,7 @@
    - title pages;
    - other confession lists (1860s–1890s);
    - metric books for 1887 and 1916–1925.
-2. **Staryi Troyan**: the 1835 and 1850 censuses are in hand (photos, Dec 2026) and settle Dancho = Doycho. Next: ask the villager for their archive references, for the **other pages of the 1850 Glavan census** (Gospodin and Todora) and the rest of the **1859 Glavan census** (Mito's and the Topal and Morak households received Dec 2026; still needed: ff. 175v–176, Yanko's household), and find Staryi Troyan's parish registers for the 1810s–1840s (Doycho's death before 1835).
+2. **Staryi Troyan**: the 1835 and 1850 censuses are in hand (photos, Dec 2026) and settle Dancho = Doycho. Next: ask the villager for their archive references, for the **other pages of the 1850 Glavan census** (Gospodin and Todora) (the **1859 Glavan census** is now complete, Dec 2026; Yanko is family 142), and find Staryi Troyan's parish registers for the 1810s–1840s (Doycho's death before 1835).
 3. **Izmail archive, fond 624** (dean of the 4th district of Akkerman uezd):
    - find its inventory, on FamilySearch or by asking the archive;
    - look for confession lists and metric-book copies of Glavan for 1855–1890 (Yanko's household; the births of the 1860s);

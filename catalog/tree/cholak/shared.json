@@ -151,6 +151,34 @@
    "uk": "Запис про шлюб 1909 р. (Одеса, ф. 37 оп. 8 спр. 74); хрещення в Главані 1850 р., арк. 1077; перепис Главані 1859 р., арк. 128 зв.–129.",
    "bg": "Акт за брак от 1909 г. (Одеса, ф. 37 оп. 8 д. 74); кръщение в Главан от 1850 г., л. 1077; преброяване на Главан от 1859 г., л. 128 об.–129.",
    "ro": "Căsătoria din 1909 (Odesa f.37 op.8 d.74); botezul din Glavan din 1850, f. 1077; recensământul din Glavan din 1859, ff. 128v–129."
+  },
+  "c1859": {
+   "pt": "Censo de Glavan de 1859 (10ª revisão, 20 fev 1859, ff. 124–193): fotos de todas as páginas, dez 2026.",
+   "en": "Glavan census of 1859 (10th revision, 20 Feb 1859, ff. 124–193): photos of every page, Dec 2026.",
+   "uk": "Ревізька казка колонії Главань 1859 р. (10-та ревізія, 20 лютого 1859, арк. 124–193): фото всіх сторінок, грудень 2026.",
+   "bg": "Ревизия на колония Главан от 1859 г. (10-а ревизия, 20 февруари 1859, л. 124–193): снимки на всички страници, декември 2026 г.",
+   "ro": "Recensământul din Glavan din 1859 (a 10-a revizie, 20 feb 1859, f. 124–193): fotografii ale tuturor paginilor, dec 2026."
+  },
+  "par": {
+   "pt": "Livros paroquiais de Glavan: 1840 (igreja de São Jorge de Kod-Kitai), 1847, 1850, 1851, 1853 e 1857 (Dormição de Devlet-Agach; 1857 na casa de oração da Ascensão de Glavan) — nascimentos, casamentos e óbitos. Fotos, dez 2026.",
+   "en": "Glavan parish registers: 1840 (St George church of Kod-Kitai), 1847, 1850, 1851, 1853 and 1857 (Dormition church of Devlet-Agach; 1857 at the Ascension prayer house of Glavan) — births, marriages and deaths. Photos, Dec 2026.",
+   "uk": "Метричні книги Главані: 1840 (Георгіївська церква Код-Китаю), 1847, 1850, 1851, 1853 і 1857 рр. (Успенська церква Девлет-Агача; 1857 — у Вознесенському молитовному домі Главані) — народження, шлюби й смерті. Фото, грудень 2026.",
+   "bg": "Метрични книги на Главан: 1840 (църквата „Св. Георги“ в Код-Китай), 1847, 1850, 1851, 1853 и 1857 г. (църквата „Успение“ в Девлет-Агач; 1857 — в молитвения дом „Възнесение“ в Главан) — раждания, бракове и смърти. Снимки, декември 2026 г.",
+   "ro": "Registrele parohiale din Glavan: 1840 (biserica Sf. Gheorghe din Cod-Chitai), 1847, 1850, 1851, 1853 și 1857 (biserica Adormirii din Devlet-Agaci; 1857 la casa de rugăciune a Înălțării din Glavan) — nașteri, căsătorii și decese. Fotografii, dec 2026."
+  },
+  "arab": {
+   "pt": "Censo de Glavan de 1859 (ff. 164v–166, famílias 114–117); rol de confissão de Glavan de 1839 (f. 700); livros paroquiais de Glavan de 1840, 1847, 1850, 1851, 1853 e 1857; batismo de Ioann Cholakov, out 1861. Fotos, dez 2026.",
+   "en": "Glavan census of 1859 (ff. 164v–166, families 114–117); Glavan confession list of 1839 (f. 700); Glavan parish registers of 1840, 1847, 1850, 1851, 1853 and 1857; baptism of Ioann Cholakov, Oct 1861. Photos, Dec 2026.",
+   "uk": "Ревізька казка Главані 1859 р. (арк. 164зв–166, родини 114–117); сповідна відомість Главані 1839 р. (арк. 700); метричні книги Главані 1840, 1847, 1850, 1851, 1853 і 1857 рр.; хрещення Іоанна Чолакова, жовтень 1861. Фото, грудень 2026.",
+   "bg": "Ревизия на Главан от 1859 г. (л. 164об–166, семейства 114–117); изповедна ведомост на Главан от 1839 г. (л. 700); метрични книги на Главан от 1840, 1847, 1850, 1851, 1853 и 1857 г.; кръщение на Йоан Чолаков, октомври 1861. Снимки, декември 2026 г.",
+   "ro": "Recensământul din Glavan din 1859 (f. 164v–166, familiile 114–117); lista de spovedanie din Glavan din 1839 (f. 700); registrele parohiale din Glavan din 1840, 1847, 1850, 1851, 1853 și 1857; botezul lui Ioann Cholakov, oct 1861. Fotografii, dec 2026."
+  },
+  "isp1839": {
+   "pt": "Rol de confissão de 1839 dos colonos de Glavan (igreja de São Jorge, ff. 695–701); fotos, dez 2026.",
+   "en": "Confession list of 1839 of the Glavan colonists (St George church, ff. 695–701); photos, Dec 2026.",
+   "uk": "Сповідна відомість колоністів Главані 1839 р. (Георгіївська церква, арк. 695–701); фото, грудень 2026.",
+   "bg": "Изповедна ведомост на колонистите от Главан от 1839 г. (църквата „Св. Георги“, л. 695–701); снимки, декември 2026 г.",
+   "ro": "Lista de spovedanie din 1839 a coloniștilor din Glavan (biserica Sf. Gheorghe, f. 695–701); fotografii, dec 2026."
   }
  },
  "TH_GL": {

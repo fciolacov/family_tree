@@ -31,9 +31,16 @@ Full reference: `site/README.md`. Run everything from the repo root with `.venv\
 - `{"$ref": "SRC.b1850"}` points to a shared object in `shared.json`; reuse it instead of copying the text.
   `{"$js": "..."}` is a small function kept as code; `{"$set": [...]}` is a JavaScript Set (e.g. `DIRECT`).
 - A person (`people.json`, keyed by a short id such as `"filip"`): `row` (generation row), `col` (grid column),
-  `status` (`proven`, `probable`, `hyp`, `ghost`), `pl` (place, usually a `$ref`), `src` (source `$ref` or texts),
+  `status` (`proven`, `probable`, `hyp`, `ghost`, `fam`), `pl` (place, usually a `$ref`), `src` (source `$ref` or texts),
   `dt`, `badge`, `name`, `alt` (original-script name and a short relation), `notes` (HTML paragraphs).
   Copy a similar existing card as the starting point.
+- **Family cards** (expandable, for side families such as Topal, Morak, Arabadzhi): a head card with
+  `status: "fam"`, its own `row`/`col` and `fold: [member ids]`. Each member keeps its full card data but has
+  `"in": "<head id>"` and **no `col`**; it is shown as a small card inside the head when the family is opened
+  (click the head). Links and marriages to a member are drawn to its small card when the family is open and to the
+  head when closed; links between two members of the same family are not drawn. Selecting a member (search,
+  news, a link) opens its family. Use a family card when a side family would need many grid cells; a proven
+  member still counts as its own card. Existing heads: `famtopal`, `fammorak`, `famarab`.
 - A link (`relations.json` → `LINKS`): `{"f": parent, "t": child, "type": ...}` or, from a couple,
   `{"u": [father, mother], "t": child, "type": ...}`; types `proven`, `probable`, `hyp`, `ghost`. `myOff` and `toOff`
   shift a line sideways when lines would cross. `MARRIAGES`: `[husband, wife, status, label]`.
