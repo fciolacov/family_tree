@@ -1,2 +1,3 @@
 pillow>=11
 pywin32>=308
+mini-racer>=0.12

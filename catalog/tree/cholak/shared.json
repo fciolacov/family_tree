@@ -1,0 +1,163 @@
+{
+ "GLAVAN": {
+  "pt": "Glavan",
+  "en": "Glavan",
+  "uk": "Главань",
+  "bg": "Главан",
+  "ro": "Glavan"
+ },
+ "GL_SP": {
+  "pt": "Glavan → São Paulo",
+  "en": "Glavan → São Paulo",
+  "uk": "Главань → Сан-Паулу",
+  "bg": "Главан → Сао Пауло",
+  "ro": "Glavan → São Paulo"
+ },
+ "GL_SPq": {
+  "pt": "Glavan → São Paulo?",
+  "en": "Glavan → São Paulo?",
+  "uk": "Главань → Сан-Паулу?",
+  "bg": "Главан → Сао Пауло?",
+  "ro": "Glavan → São Paulo?"
+ },
+ "SP": {
+  "pt": "São Paulo",
+  "en": "São Paulo",
+  "uk": "Сан-Паулу",
+  "bg": "Сао Пауло",
+  "ro": "São Paulo"
+ },
+ "BESS": {
+  "pt": "Bessarábia",
+  "en": "Bessarabia",
+  "uk": "Бессарабія",
+  "bg": "Бесарабия",
+  "ro": "Basarabia"
+ },
+ "B": {
+  "proven": {
+   "pt": "comprovado",
+   "en": "proven",
+   "uk": "доведено",
+   "bg": "доказано",
+   "ro": "dovedit"
+  },
+  "probable": {
+   "pt": "provável",
+   "en": "probable",
+   "uk": "ймовірно",
+   "bg": "вероятно",
+   "ro": "probabil"
+  },
+  "patr": {
+   "pt": "patronímico",
+   "en": "patronymic",
+   "uk": "по батькові",
+   "bg": "бащино име",
+   "ro": "patronimic"
+  },
+  "half": {
+   "pt": "meia-irmã",
+   "en": "half-sister",
+   "uk": "єдинокровна сестра",
+   "bg": "полусестра",
+   "ro": "soră vitregă (după tată)"
+  },
+  "son": {
+   "pt": "filho",
+   "en": "son",
+   "uk": "син",
+   "bg": "син",
+   "ro": "fiu"
+  },
+  "dau": {
+   "pt": "filha de Matrona",
+   "en": "Matrona's daughter",
+   "uk": "донька Матрони",
+   "bg": "дъщеря на Матрона",
+   "ro": "fiica Matronei"
+  }
+ },
+ "SRC": {
+  "col": {
+   "$js": "(y)=>({pt:`Livros paroquiais das colônias ${y}.`,en:`Colony parish registers ${y}.`,uk:`Метричні книги колоній ${y}.`,bg:`Метрични книги на колониите ${y}.`,ro:`Registre parohiale ale coloniilor ${y}.`})"
+  },
+  "m1909": {
+   "pt": "Casamento de 1909 (Odessa f.37 op.8 d.74).",
+   "en": "1909 marriage (Odesa f.37 op.8 d.74).",
+   "uk": "Запис про шлюб 1909 р. (ДАОО ф.37 оп.8 спр.74).",
+   "bg": "Акт за брак от 1909 г. (Одески архив ф.37 оп.8 д.74).",
+   "ro": "Căsătorie 1909 (Odesa f.37 op.8 d.74)."
+  },
+  "ship": {
+   "pt": "Lista de passageiros do Atlanta, 1926.",
+   "en": "Passenger list of the Atlanta, 1926.",
+   "uk": "Список пасажирів «Atlanta», 1926.",
+   "bg": "Списък на пътниците на „Atlanta“, 1926.",
+   "ro": "Listă de pasageri a vaporului Atlanta, 1926."
+  },
+  "conf": {
+   "pt": "Róis de confissão de Glavan de 1911 e 1916 (o de 1916 certificado pelo decano do 4º distrito de Akkerman); fotos de um morador de Glavan, dez 2026.",
+   "en": "Glavan confession lists of 1911 and 1916 (the 1916 one certified by the dean of the 4th district of Akkerman); photos from a Glavan villager, Dec 2026.",
+   "uk": "Сповідні відомості Главані 1911 і 1916 рр. (відомість 1916 р. засвідчена благочинним 4-го округу Акерманського повіту); фото від мешканця Главані, грудень 2026.",
+   "bg": "Изповедни ведомости на Главан от 1911 и 1916 г. (тази от 1916 г. е заверена от благочинния на 4-ти окръг на Акерманска околия); снимки от жител на Главан, декември 2026 г.",
+   "ro": "Liste de spovedanie din Glavan din 1911 și 1916 (cea din 1916 certificată de protopopul circumscripției a 4-a Akkerman); fotografii de la un sătean din Glavan, dec 2026."
+  },
+  "b1861": {
+   "pt": "Livro de nascimentos de Glavan de 1861 (época moldava), outubro, f. 18, registro 24; foto de um morador de Glavan, dez 2026. Censo de Glavan de 1850, família 92 (ff. 395v–396). Livros das colônias de 1850 e 1853.",
+   "en": "Glavan birth register 1861 (Moldavian era), October, folio 18, entry 24; photo from a Glavan villager, Dec 2026. 1850 Glavan census, family 92 (ll. 395v–396). Colony registers 1850 and 1853.",
+   "uk": "Метрична книга Главані 1861 р. (молдавський період), жовтень, арк. 18, запис 24; фото від мешканця Главані, грудень 2026. Перепис Главані 1850 р., родина 92 (арк. 395 зв.–396). Метричні книги колоній 1850 і 1853 рр.",
+   "bg": "Метрична книга на Главан от 1861 г. (молдовски период), октомври, л. 18, акт 24; снимка от жител на Главан, декември 2026 г. Преброяване на Главан от 1850 г., семейство 92 (л. 395 об.–396). Метрични книги на колониите от 1850 и 1853 г.",
+   "ro": "Registrul de nașteri din Glavan 1861 (epoca moldovenească), octombrie, foaia 18, înregistrarea 24; fotografie de la un sătean din Glavan, dec 2026. Recensământul din 1850 din Glavan, familia 92 (ll. 395v–396). Registrele coloniei 1850 și 1853."
+  },
+  "r1835": {
+   "pt": "Censo de 1835 da colônia de Staryi Troyan, ff. 379v–380, família 113; foto de um morador de Glavan, dez 2026.",
+   "en": "1835 census of the colony of Staryi Troyan, ff. 379v–380, family 113; photo from a Glavan villager, Dec 2026.",
+   "uk": "Перепис 1835 р. колонії Старий Троян, арк. 379 зв.–380, родина 113; фото від мешканця Главані, грудень 2026.",
+   "bg": "Преброяване от 1835 г. на колонията Стари Троян, л. 379 об.–380, семейство 113; снимка от жител на Главан, декември 2026.",
+   "ro": "Recensământul din 1835 al coloniei Staryi Troyan, ff. 379v–380, familia 113; fotografie de la un sătean din Glavan, dec 2026."
+  },
+  "r1850st": {
+   "pt": "Censos da colônia de Staryi Troyan: 1835 (ff. 379v–380, família 113) e 1850 (ff. 180v–181); censo de Glavan de 1850 (ff. 394v–396, famílias 91 e 92); fotos de um morador de Glavan, dez 2026.",
+   "en": "Censuses of the colony of Staryi Troyan: 1835 (ff. 379v–380, family 113) and 1850 (ff. 180v–181); 1850 census of Glavan (ff. 394v–396, families 91 and 92); photos from a Glavan villager, Dec 2026.",
+   "uk": "Переписи колонії Старий Троян: 1835 р. (арк. 379 зв.–380, родина 113) і 1850 р. (арк. 180 зв.–181); перепис Главані 1850 р. (арк. 394 зв.–396, родини 91 і 92); фото від мешканця Главані, грудень 2026.",
+   "bg": "Преброявания на колонията Стари Троян: 1835 г. (л. 379 об.–380, семейство 113) и 1850 г. (л. 180 об.–181); преброяване на Главан от 1850 г. (л. 394 об.–396, семейства 91 и 92); снимки от жител на Главан, декември 2026.",
+   "ro": "Recensămintele coloniei Staryi Troyan: 1835 (ff. 379v–380, familia 113) și 1850 (ff. 180v–181); recensământul din 1850 din Glavan (ff. 394v–396, familiile 91 și 92); fotografii de la un sătean din Glavan, dec 2026."
+  },
+  "cens": {
+   "pt": "Censo de Glavan de 1850 (9ª revisão, ff. 366a–399, famílias 1–101; fotos de todas as páginas, de um morador de Glavan, dez 2026). Censo de Glavan de 1859 (10ª revisão, 20 fev 1859): fotos de várias páginas, enviadas por um amigo na Bulgária, dez 2026. Censo de Glavan de 1835: origem da leitura não documentada (referência Izmail, f. 624 op. 1, não confirmada); as idades de 1835 conferem com a coluna «última revisão» do censo de 1850. Livros paroquiais das colônias, FamilySearch 1943763.",
+   "en": "1850 Glavan census (9th revision, ff. 366a–399, families 1–101; photos of every page from a Glavan villager, Dec 2026). 1859 Glavan census (10th revision, 20 Feb 1859): photos of several pages sent by a friend in Bulgaria, Dec 2026. 1835 Glavan census: source of the reading not documented (reference Izmail, f. 624 op. 1, unconfirmed); the 1835 ages match the \"last revision\" column of the 1850 census. Colony parish registers, FamilySearch 1943763.",
+   "uk": "Перепис Главані 1850 р. (9-та ревізія, арк. 366а–399, родини 1–101; фото всіх сторінок від мешканця Главані, грудень 2026). Перепис Главані 1859 р. (10-та ревізія, 20 лютого 1859): фото кількох сторінок від друга з Болгарії, грудень 2026. Перепис Главані 1835 р.: джерело прочитання не задокументоване (посилання Ізмаїл, ф. 624 оп. 1, не підтверджене); вік 1835 р. збігається з графою «за останньою ревізією» перепису 1850 р. Метричні книги колоній, FamilySearch 1943763.",
+   "bg": "Преброяване на Главан от 1850 г. (9-а ревизия, л. 366а–399, семейства 1–101; снимки на всички страници от жител на Главан, декември 2026). Преброяване на Главан от 1859 г. (10-а ревизия, 20 февруари 1859 г.): снимки на няколко страници от приятел от България, декември 2026. Преброяване на Главан от 1835 г.: източникът на прочита не е документиран (препратка Измаил, ф. 624 оп. 1, непотвърдена); възрастите от 1835 г. съвпадат с колоната „по последната ревизия“ в преброяването от 1850 г. Метрични книги на колониите, FamilySearch 1943763.",
+   "ro": "Recensământul din 1850 din Glavan (revizia a 9-a, ff. 366a–399, familiile 1–101; fotografii ale fiecărei pagini de la un sătean din Glavan, dec 2026). Recensământul din Glavan din 1859 (revizia a 10-a, 20 feb 1859): fotografii ale mai multor pagini trimise de un prieten din Bulgaria, dec 2026. Recensământul din Glavan din 1835: sursa lecturii nu este documentată (trimitere Izmail, f. 624 op. 1, neconfirmată); vârstele din 1835 corespund coloanei „ultima revizie” din recensământul din 1850. Registrele parohiale ale coloniei, FamilySearch 1943763."
+  },
+  "topal": {
+   "pt": "Censos de Glavan de 1850 (famílias 5–6) e 1859 (ff. 127v–129, famílias 8–12); livro de batismos de Glavan de 1850, ff. 1075 e 1077; fotos de um morador de Glavan e de um amigo na Bulgária, dez 2026.",
+   "en": "Glavan censuses of 1850 (families 5–6) and 1859 (ff. 127v–129, families 8–12); 1850 Glavan baptism register, ff. 1075 and 1077; photos from a Glavan villager and a friend in Bulgaria, Dec 2026.",
+   "uk": "Перепис Главані 1850 року (родини 5–6) і 1859 року (арк. 127зв–129, родини 8–12); книга хрещень Главані 1850 року, арк. 1075 і 1077; фото від мешканця Главані та друга в Болгарії, грудень 2026.",
+   "bg": "Преброяване на Главан от 1850 г. (семейства 5–6) и от 1859 г. (л. 127об–129, семейства 8–12); книга за кръщенията на Главан от 1850 г., л. 1075 и 1077; снимки от жител на Главан и от приятел в България, декември 2026 г.",
+   "ro": "Recensămintele din Glavan din 1850 (familiile 5–6) și 1859 (ff. 127v–129, familiile 8–12); registrul de botezuri din Glavan din 1850, ff. 1075 și 1077; fotografii de la un locuitor din Glavan și de la un prieten din Bulgaria, dec 2026."
+  },
+  "b1850": {
+   "pt": "Livro de batismos de Glavan de 1850 (igreja da Dormição de Devlet-Agach), ff. 1064, 1075 e 1077; fotos enviadas por um amigo na Bulgária, dez 2026.",
+   "en": "1850 Glavan baptism register (Dormition church of Devlet-Agach), ff. 1064, 1075 and 1077; photos sent by a friend in Bulgaria, Dec 2026.",
+   "uk": "Метрична книга Главані 1850 р. (Успенська церква Девлет-Агача), арк. 1064, 1075 і 1077; фото від друга з Болгарії, грудень 2026.",
+   "bg": "Метрична книга на Главан от 1850 г. (Успенската църква в Девлет-Агач), л. 1064, 1075 и 1077; снимки от приятел от България, декември 2026.",
+   "ro": "Registrul de botezuri din Glavan din 1850 (biserica Adormirii din Devlet-Agach), ff. 1064, 1075 și 1077; fotografii trimise de un prieten din Bulgaria, dec 2026."
+  },
+  "nik": {
+   "pt": "Casamento de 1909 (Odessa f.37 op.8 d.74); batismo de Glavan de 1850, f. 1077; censo de Glavan de 1859, ff. 128v–129.",
+   "en": "1909 marriage (Odesa f.37 op.8 d.74); 1850 Glavan baptism, f. 1077; 1859 Glavan census, ff. 128v–129.",
+   "uk": "Запис про шлюб 1909 р. (Одеса, ф. 37 оп. 8 спр. 74); хрещення в Главані 1850 р., арк. 1077; перепис Главані 1859 р., арк. 128 зв.–129.",
+   "bg": "Акт за брак от 1909 г. (Одеса, ф. 37 оп. 8 д. 74); кръщение в Главан от 1850 г., л. 1077; преброяване на Главан от 1859 г., л. 128 об.–129.",
+   "ro": "Căsătoria din 1909 (Odesa f.37 op.8 d.74); botezul din Glavan din 1850, f. 1077; recensământul din Glavan din 1859, ff. 128v–129."
+  }
+ },
+ "TH_GL": {
+  "pt": "Glavan (Trácia) → Glavan (Bessarábia)",
+  "en": "Glavan (Thrace) → Glavan (Bessarabia)",
+  "uk": "Главан (Фракія) → Главань (Бессарабія)",
+  "bg": "Главан (Тракия) → Главан (Бесарабия)",
+  "ro": "Glavan (Tracia) → Glavan (Basarabia)"
+ }
+}

@@ -1,0 +1,325 @@
+{
+ "MARRIAGES": [
+  [
+   "prodan",
+   "zoya",
+   "proven",
+   ""
+  ],
+  [
+   "petko",
+   "mitra",
+   "proven",
+   ""
+  ],
+  [
+   "docho0",
+   "todora",
+   "proven",
+   ""
+  ],
+  [
+   "yanko",
+   "stoya",
+   "proven",
+   ""
+  ],
+  [
+   "ivan",
+   "anna1",
+   "proven",
+   ""
+  ],
+  [
+   "matrona",
+   "afanasiy",
+   "proven",
+   "∞2"
+  ],
+  [
+   "afanasiy",
+   "anastasia",
+   "proven",
+   "∞1"
+  ],
+  [
+   "joao",
+   "carmen",
+   "proven",
+   "∞"
+  ]
+ ],
+ "LINKS": [
+  {
+   "f": "nikolai0",
+   "t": "prodan",
+   "type": "ghost"
+  },
+  {
+   "f": "yanko0",
+   "t": "petko",
+   "type": "ghost"
+  },
+  {
+   "f": "gocho0",
+   "t": "dobri",
+   "type": "ghost"
+  },
+  {
+   "f": "prodan",
+   "t": "nyagul",
+   "type": "proven"
+  },
+  {
+   "f": "petko",
+   "t": "ivanpetkov",
+   "type": "proven"
+  },
+  {
+   "u": [
+    "docho0",
+    "todora"
+   ],
+   "t": "gospodin",
+   "type": "proven"
+  },
+  {
+   "u": [
+    "docho0",
+    "todora"
+   ],
+   "t": "mito",
+   "type": "proven"
+  },
+  {
+   "u": [
+    "docho0",
+    "todora"
+   ],
+   "t": "yanko",
+   "type": "proven"
+  },
+  {
+   "f": "dobri",
+   "t": "dobrisons",
+   "type": "proven"
+  },
+  {
+   "f": "moraksr",
+   "t": "morakjr",
+   "type": "proven"
+  },
+  {
+   "f": "morakjr",
+   "t": "vasmorak",
+   "type": "hyp"
+  },
+  {
+   "f": "vasmorak",
+   "t": "matrona",
+   "type": "proven",
+   "myOff": -18
+  },
+  {
+   "f": "nyagul",
+   "t": "ivannyag",
+   "type": "proven"
+  },
+  {
+   "f": "yanko",
+   "t": "ivan",
+   "type": "probable",
+   "label": "d"
+  },
+  {
+   "f": "ivanpetkov",
+   "t": "uncles",
+   "type": "hyp"
+  },
+  {
+   "f": "yanko",
+   "t": "uncles",
+   "type": "hyp"
+  },
+  {
+   "f": "yanko",
+   "t": "dimyanko",
+   "type": "proven"
+  },
+  {
+   "f": "mito",
+   "t": "filip",
+   "type": "proven",
+   "myOff": -14
+  },
+  {
+   "f": "ivan",
+   "t": "afanasiy",
+   "type": "proven"
+  },
+  {
+   "f": "ivan",
+   "t": "bros",
+   "type": "proven"
+  },
+  {
+   "f": "yanitopal",
+   "t": "kosta",
+   "type": "proven"
+  },
+  {
+   "f": "yanitopal",
+   "t": "koya",
+   "type": "proven"
+  },
+  {
+   "f": "yanitopal",
+   "t": "velcho",
+   "type": "proven"
+  },
+  {
+   "f": "yanitopal",
+   "t": "todor",
+   "type": "proven"
+  },
+  {
+   "f": "kosta",
+   "t": "topal",
+   "type": "probable"
+  },
+  {
+   "f": "kosta",
+   "t": "topalsibs",
+   "type": "proven",
+   "toOff": -34,
+   "myOff": -14
+  },
+  {
+   "f": "koya",
+   "t": "topalcous",
+   "type": "proven"
+  },
+  {
+   "f": "velcho",
+   "t": "topalcous",
+   "type": "proven"
+  },
+  {
+   "f": "todor",
+   "t": "topalcous",
+   "type": "proven",
+   "myOff": -12
+  },
+  {
+   "f": "todor",
+   "t": "dimtopal",
+   "type": "proven"
+  },
+  {
+   "f": "topal",
+   "t": "anastasia",
+   "type": "proven",
+   "myOff": -18
+  },
+  {
+   "u": [
+    "afanasiy",
+    "anastasia"
+   ],
+   "t": "dimitriy",
+   "type": "proven"
+  },
+  {
+   "u": [
+    "afanasiy",
+    "anastasia"
+   ],
+   "t": "joao",
+   "type": "proven"
+  },
+  {
+   "u": [
+    "matrona",
+    "afanasiy"
+   ],
+   "t": "sofia",
+   "type": "proven"
+  },
+  {
+   "u": [
+    "matrona",
+    "afanasiy"
+   ],
+   "t": "annab",
+   "type": "proven"
+  },
+  {
+   "u": [
+    "matrona",
+    "afanasiy"
+   ],
+   "t": "maria",
+   "type": "proven"
+  },
+  {
+   "u": [
+    "joao",
+    "carmen"
+   ],
+   "t": "desc",
+   "type": "proven"
+  }
+ ],
+ "TIER": {
+  "mito": 2,
+  "gospodin": 2,
+  "anna1": 2,
+  "bros": 2,
+  "uncles": 2,
+  "dimyanko": 2,
+  "filip": 2,
+  "dimtopal": 3,
+  "matrona": 2,
+  "sofia": 2,
+  "annab": 2,
+  "maria": 2,
+  "dimitriy": 2,
+  "yanitopal": 2,
+  "kosta": 2,
+  "koya": 3,
+  "velcho": 3,
+  "todor": 3,
+  "topalsibs": 3,
+  "topalcous": 3,
+  "vasmorak": 2,
+  "moraksr": 3,
+  "morakjr": 3,
+  "prodan": 3,
+  "zoya": 3,
+  "nikolai0": 3,
+  "nyagul": 3,
+  "petko": 3,
+  "mitra": 3,
+  "yanko0": 3,
+  "dobri": 3,
+  "gocho0": 3,
+  "ivannyag": 4,
+  "dobrisons": 4,
+  "ivanpetkov": 4
+ },
+ "DIRECT": {
+  "$set": [
+   "desc",
+   "carmen",
+   "joao",
+   "afanasiy",
+   "anastasia",
+   "ivan",
+   "topal",
+   "kosta",
+   "yanitopal",
+   "yanko",
+   "stoya"
+  ]
+ }
+}

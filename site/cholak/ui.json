@@ -1,0 +1,1365 @@
+{
+ "UI": {
+  "pt": {
+   "langLabel": "Idioma",
+   "theme": [
+    "Escuro",
+    "Claro"
+   ],
+   "tiers": [
+    "linha direta e família próxima",
+    "outros ramos Cholak de Glavan (contexto)",
+    "descartados ou pouco prováveis",
+    "passe o mouse ou toque num cartão para vê-lo normal"
+   ],
+   "dateKey": "Datas: <b>n.</b> = nascimento · <b>†</b> = morte · <b>∞</b> = casamento · <b>~</b> = aproximadamente · anos à esquerda = nascimentos de cada geração",
+   "h1": "Árvore genealógica Cholak: João Ciolacov (Ioann Cholak)",
+   "sub": "Da colônia búlgara de <b>Glavan</b> (Главань, distrito de Akkerman, Bessarábia; hoje Hlavani, Ucrânia) a São Paulo. A árvore mostra a linha já comprovada por documentos e, acima dela, os ramos Cholak de Glavan que podem ser os ancestrais mais antigos. Clique em uma pessoa para ver as fontes.",
+   "lg": [
+    "Comprovado",
+    "Provável",
+    "Hipótese a testar",
+    "Deduzido só do patronímico",
+    "Casamento"
+   ],
+   "focus": "Destacar a linha direta",
+   "view": [
+    "Ver em lista",
+    "Ver árvore"
+   ],
+   "close": "Fechar",
+   "z": {
+    "in": "Aproximar",
+    "out": "Afastar",
+    "fit": "Ajustar à tela",
+    "center": "Centralizar em João",
+    "hint": "Arraste para mover · pinça ou Ctrl + roda para zoom"
+   },
+   "ph": "Clique em uma pessoa da árvore para ver datas, evidências e o que ainda falta provar.",
+   "f": {
+    "dates": "Datas",
+    "place": "Lugar",
+    "status": "Status",
+    "src": "Fonte"
+   },
+   "st": {
+    "proven": "Comprovado",
+    "probable": "Provável",
+    "hyp": "Hipótese",
+    "ghost": "Deduzido do patronímico"
+   },
+   "rows": [
+    [
+     "séc. XVIII",
+     "deduzidos do patronímico"
+    ],
+    [
+     "~1756–1810",
+     "colonos de Glavan e Staryi Troyan (1830–1847)"
+    ],
+    [
+     "~1804–1835",
+     "avô de Afanasiy"
+    ],
+    [
+     "~1841–1865",
+     "pai de Afanasiy"
+    ],
+    [
+     "~1885–1895",
+     ""
+    ],
+    [
+     "1910–1929",
+     ""
+    ],
+    [
+     "depois de 1937",
+     ""
+    ]
+   ],
+   "links": {
+    "a": "(a) mesma pessoa?",
+    "b": "(b) pai provável",
+    "c": "(c) pai?",
+    "d": "(d) pai muito provável",
+    "m": "avô?"
+   },
+   "ver": [
+    "Versão",
+    "commit de"
+   ],
+   "footer": "Baseado em livros paroquiais de Glavan, censos e listas de imigração (pesquisa atualizada em dez 2026). Versão pública: dados de pessoas vivas ou falecidas recentemente foram omitidos. Datas antes de 1918 seguem o calendário juliano, como nos livros paroquiais.",
+   "info": "\n<div class=\"box\"><h2>Linha direta</h2><table>\n<tr><th>Ger.</th><th>Pessoa</th><th>Status</th></tr>\n<tr><td>1</td><td><b>João (Ioann) Cholak / Ciolacov</b>, n. 1 mar 1912, Glavan; † 9 jan 1987, São Paulo</td><td><span class=\"tag p\">comprovado</span></td></tr>\n<tr><td>2</td><td><b>Afanasiy (Atanas) Ivanov Cholak</b>, n. 12 ago 1887</td><td><span class=\"tag p\">comprovado</span></td></tr>\n<tr><td>3</td><td><b>Ivan Ivanov Cholak</b>, n. 19 out 1861 (muito provável), e <b>Anna Afanasieva</b>, n. ~1863 (o \"Joan Ciolacov, 64\" e a \"Anna, 63\" do navio)</td><td><span class=\"tag p\">comprovado (róis de confissão 1911 e 1916)</span></td></tr>\n<tr><td>4</td><td><b>Yanko (Ioann) Doychev Cholakov</b>, n. ~1823, veio de Staryi Troyan em 1847, e <b>Stoya (Stefanida) Staneva</b>, n. ~1825</td><td><span class=\"tag q\">muito provável (batismo de 1861, censo de 1850)</span></td></tr>\n<tr><td>5</td><td><b>Doycho (Dancho) Cholakov</b>, † antes de 1835, e <b>Todora</b>, de Staryi Troyan</td><td><span class=\"tag p\">pais de Yanko comprovados (censos de 1835 e 1850)</span></td></tr>\n</table></div>\n<div class=\"box\"><h2>A descoberta de dez 2026: os róis de confissão</h2><p>Um morador de Glavan fotografou páginas de dois <b>róis de confissão</b> (исповѣдныя вѣдомости, ispovednye vedomosti), as listas anuais em que o padre registrava a paróquia casa por casa, com as idades. O de 1916 é certificado pelo decano do 4º distrito de Akkerman.</p><table>\n<tr><th>Pessoa</th><th>1911</th><th>1916</th></tr>\n<tr><td><b>Ivan Ivanov Cholak</b></td><td>49</td><td>54</td></tr>\n<tr><td>a esposa <b>Anna Afanasieva</b></td><td>48</td><td>52</td></tr>\n<tr><td>os filhos Damyan / Anna</td><td>8 / 12</td><td>13 / 17</td></tr>\n<tr><td><b>Afanasiy Ivanov Cholak</b></td><td>22</td><td>27</td></tr>\n<tr><td>a esposa <b>Hristina Nikolaeva</b></td><td>22</td><td>27</td></tr>\n<tr><td>o filho Dimitriy / Ioann</td><td>1 (morto)</td><td>— / <b>4</b></td></tr>\n</table><p class=\"note\">Isso prova que Afanasiy era filho de Ivan Ivanov e de Anna, e que Hristina ainda vivia em 1916. As idades batem com o navio de 1926 (Joan 64, Anna 63).</p></div>\n<div class=\"box\"><h2>Quem foi o pai de Ivan Ivanov? Yanko (Ioann) Doychev Cholakov</h2><p>Duas fotos novas do mesmo morador de Glavan (dez 2026) respondem à pergunta:</p><ul>\n<li><b>Batismo, Glavan, out 1861</b> (livro da época moldava, f. 18): <b>Ioann</b>, nascido em <b>19 out</b> e batizado em 29 out 1861, filho do colono \"(Янку) Іоаннъ Дойчевъ Чолаковъ\" (Yanku Ioann Doychev Cholakov) e da esposa legítima <b>Stefanida Konstantinova</b>. Padrinhos: Konstantin Trifonov <b>Arabadzhi</b> e a filha Elena.</li>\n<li><b>Censo de Glavan de 1850</b>, família 92: <b>Яни Дойчевъ Чулаковъ, 27</b> (Yani Doychev Chulakov; n. ~1823), \"transferido de Staryi Troyan em 1847\"; esposa <b>Стоя Станева</b> (Stoya Staneva), 25; filhas Nedelya (4) e Nastasia (2).</li>\n</ul><p><b>Por que é ele:</b> Yanko e Yani são formas búlgaras de Ivan/Ioann, então o filho é Ivan <i>Ivanov</i>. Nascido em out 1861, teria 49 anos em 1911, 54 em 1916 e \"64\" no navio em jan 1926: tudo bate. Os livros de 1850 e 1853 dão a esposa de Yanko como Stefanida Todorova e Stefanida <b>Staneva</b>: a mesma Stoya. E os <b>Arabadzhi</b> eram os padrinhos da família: Mikhail Feodorov Arabadzhi batizou João em 1912.</p><ul>\n<li><b>(d) Yanko Doychev</b>: <b>muito provável</b>. Antes descartado por engano: \"Yankov\" e \"Ivanov\" são o mesmo patronímico.</li>\n<li><b>(b) Ivan Petkov Cholakov</b>, n. ~1829: agora <b>pouco provável</b> como pai de Ivan Ivanov. Mas o Nikolai Ivanov de 67 anos em 1916 (n. ~1849) não pode ser filho de Yanko (que em 1850 só tinha filhas) e combina com Nikolai, filho de Ivan Petkov (n. 1851).</li>\n<li><b>(a) Ivan Nyagulov</b> e <b>(c) filhos de Dobri Gochov</b>: <b>descartados</b>.</li>\n</ul><p class=\"note\">Falta conferir: que não nasceu outro Ioann Cholak em Glavan em 1861–63 (a foto só mostra outubro de 1861). Confirmado (censos de 1850): <b>Yani Chulakov, 12 anos</b> no censo de 1835 de Staryi Troyan (família 113, com os irmãos Gospodin e Mito e a mãe viúva Todora), é o nosso Yanko. O censo de 1850 de Staryi Troyan anota que os três irmãos foram transferidos para Glavan em 1847, e em Glavan estão Mito Doychev (31) e Yani Doychev (27). O pai, já morto em 1835, aparece como <b>Dancho</b> em Staryi Troyan e <b>Doycho</b> em Glavan.</p></div>\n<div class=\"box\"><h2>Lacunas abertas</h2><ul>\n<li>Ivan Ivanov = Ioann de 19 out 1861: conferir os nascimentos de Glavan de 1861–63 (mais algum Ioann Cholak?).</li><li>Gospodin e a mãe Todora: o censo de Staryi Troyan os dá como transferidos para Glavan em 1847, mas não estão em nenhuma das 101 famílias do censo de Glavan de 1850. Procurar o óbito de Todora (1847–50) e o destino de Gospodin.</li><li>Batismo de Afanasiy (1886–88): não encontrado online (nem em Golitsa, 1887).</li><li>Origem dos róis de confissão de 1911 e 1916: arquivo e número do fundo ainda desconhecidos (perguntar ao morador). Um extrato oficial do rol de 1916 seria uma prova formal.</li>\n<li>2º casamento de Afanasiy com Matrona Morakova (n. 18 mar 1892, filha de Vasile e Fekla Morakov, segundo o registro brasileiro de 1945): não está em Glavan entre 1913 e 1922. Matrona provavelmente era viúva de um Gulov (a filha Eufrosinia Gulova, ~1915, viajou com eles).</li>\n<li>Óbito de Anastasia/Hristina (née Topal): viva em 1916; não está em Glavan entre 1913 e 1922.</li>\n<li>Nikolai Topal, filho de Kosta (n. 1 dez 1850), é mesmo o pai de Anastasia? O casamento dele (~1870–86) ou o batismo de Anastasia (~1887) dariam a prova.</li>\n<li>Pedir a página seguinte do censo de 1859 (ff. 175v–176): a família de Yanko Doychev Cholakov (nº 92 em 1850) mostraria se o filho Dimitriy (n. 1850) estava vivo e quem eram os outros filhos.</li>\n<li>Vasiliy e Fekla Morakov, pais de Matrona: Vasiliy é filho de Georgi Georgiev Morak (n. ~1849)? O batismo de Matrona (18 mar 1892) ou o casamento dos pais responderiam.</li>\n<li>Stoika Chulakova (n. ~1797, viúva de um Vlaev; censo de 1850, família 38): de qual ramo Cholak ela vem?</li>\n<li>Identificar \"Carbalja\" (nascimento de Sofia em 1922 e de Anna em 1925) e \"Moscovei\" (última residência na Romênia), e o \"Pazarji\" que um certificado brasileiro de 1943 dá como local de nascimento de Afanasiy. Os nascimentos das filhas devem estar nos registros civis romenos de 1922–25.</li>\n</ul><p class=\"note\">Variantes do sobrenome: Чолак (Cholak), Чолаков (Cholakov), Чолакогло (Cholakoglo), Челак (Chelak), Чулаков (Chulakov), Чолакоглу (Cholakoglu); em documentos romenos e brasileiros: Ciolacov, Ciolac, Celac. Nos livros de 1830–1850 as mesmas famílias também aparecem como <i>Pasev</i> (linha de Nyagul) e <i>Yanchev</i> (linha de Petko).</p></div>"
+  },
+  "en": {
+   "langLabel": "Language",
+   "theme": [
+    "Dark",
+    "Light"
+   ],
+   "tiers": [
+    "direct line and close family",
+    "other Cholak branches in Glavan (context)",
+    "ruled out or unlikely",
+    "hover over or tap a card to see it clearly"
+   ],
+   "dateKey": "Dates: <b>b.</b> = born · <b>†</b> = died · <b>∞</b> = married · <b>~</b> = about · years on the left = births in each generation",
+   "h1": "Cholak family tree: João Ciolacov (Ioann Cholak)",
+   "sub": "From the Bulgarian colony of <b>Glavan</b> (Главань, Akkerman uezd, Bessarabia; now Hlavani, Ukraine) to São Paulo. The tree shows the line already proven by documents and, above it, the Glavan Cholak branches that may hold the older ancestors. Click a person to see the sources.",
+   "lg": [
+    "Proven",
+    "Probable",
+    "Hypothesis to test",
+    "Inferred from the patronymic only",
+    "Marriage"
+   ],
+   "focus": "Highlight the direct line",
+   "view": [
+    "Show as list",
+    "Show tree"
+   ],
+   "close": "Close",
+   "z": {
+    "in": "Zoom in",
+    "out": "Zoom out",
+    "fit": "Fit to screen",
+    "center": "Center on João",
+    "hint": "Drag to move · pinch or Ctrl + wheel to zoom"
+   },
+   "ph": "Click a person in the tree to see dates, evidence and what still needs to be proven.",
+   "f": {
+    "dates": "Dates",
+    "place": "Place",
+    "status": "Status",
+    "src": "Source"
+   },
+   "st": {
+    "proven": "Proven",
+    "probable": "Probable",
+    "hyp": "Hypothesis",
+    "ghost": "Inferred from the patronymic"
+   },
+   "rows": [
+    [
+     "18th c.",
+     "inferred from patronymics"
+    ],
+    [
+     "~1756–1810",
+     "Glavan and Staryi Troyan colonists (1830–1847)"
+    ],
+    [
+     "~1804–1835",
+     "Afanasiy's grandfather"
+    ],
+    [
+     "~1841–1865",
+     "Afanasiy's father"
+    ],
+    [
+     "~1885–1895",
+     ""
+    ],
+    [
+     "1910–1929",
+     ""
+    ],
+    [
+     "after 1937",
+     ""
+    ]
+   ],
+   "links": {
+    "a": "(a) same person?",
+    "b": "(b) probable father",
+    "c": "(c) father?",
+    "d": "(d) very probable father",
+    "m": "grandfather?"
+   },
+   "ver": [
+    "Version",
+    "committed"
+   ],
+   "footer": "Based on Glavan parish registers, censuses and immigration lists (research updated Dec 2026). Public version: details of living or recently deceased people are left out. Dates before 1918 follow the Julian calendar, as in the parish registers.",
+   "info": "\n<div class=\"box\"><h2>Direct line</h2><table>\n<tr><th>Gen.</th><th>Person</th><th>Status</th></tr>\n<tr><td>1</td><td><b>João (Ioann) Cholak / Ciolacov</b>, b. 1 Mar 1912, Glavan; d. 9 Jan 1987, São Paulo</td><td><span class=\"tag p\">proven</span></td></tr>\n<tr><td>2</td><td><b>Afanasiy (Atanas) Ivanov Cholak</b>, b. 12 Aug 1887</td><td><span class=\"tag p\">proven</span></td></tr>\n<tr><td>3</td><td><b>Ivan Ivanov Cholak</b>, b. 19 Oct 1861 (very probable), and <b>Anna Afanasieva</b>, b. ~1863 (the \"Joan Ciolacov, 64\" and \"Anna, 63\" of the ship)</td><td><span class=\"tag p\">proven (confession lists 1911 and 1916)</span></td></tr>\n<tr><td>4</td><td><b>Yanko (Ioann) Doychev Cholakov</b>, b. ~1823, came from Staryi Troyan in 1847, and <b>Stoya (Stefanida) Staneva</b>, b. ~1825</td><td><span class=\"tag q\">very probable (1861 baptism, 1850 census)</span></td></tr>\n<tr><td>5</td><td><b>Doycho (Dancho) Cholakov</b>, d. before 1835, and <b>Todora</b>, of Staryi Troyan</td><td><span class=\"tag p\">proven as Yanko's parents (1835 and 1850 censuses)</span></td></tr>\n</table></div>\n<div class=\"box\"><h2>The December 2026 find: the confession lists</h2><p>A Glavan villager photographed pages of two <b>confession lists</b> (исповѣдныя вѣдомости, ispovednye vedomosti), the yearly lists in which the priest recorded the parish house by house, with ages. The 1916 one is certified by the dean of the 4th district of Akkerman.</p><table>\n<tr><th>Person</th><th>1911</th><th>1916</th></tr>\n<tr><td><b>Ivan Ivanov Cholak</b></td><td>49</td><td>54</td></tr>\n<tr><td>his wife <b>Anna Afanasieva</b></td><td>48</td><td>52</td></tr>\n<tr><td>their children Damyan / Anna</td><td>8 / 12</td><td>13 / 17</td></tr>\n<tr><td><b>Afanasiy Ivanov Cholak</b></td><td>22</td><td>27</td></tr>\n<tr><td>his wife <b>Hristina Nikolaeva</b></td><td>22</td><td>27</td></tr>\n<tr><td>their son Dimitriy / Ioann</td><td>1 (died)</td><td>— / <b>4</b></td></tr>\n</table><p class=\"note\">This proves that Afanasiy was the son of Ivan Ivanov and Anna, and that Hristina was still alive in 1916. The ages match the 1926 ship (Joan 64, Anna 63).</p></div>\n<div class=\"box\"><h2>Who was Ivan Ivanov's father? Yanko (Ioann) Doychev Cholakov</h2><p>Two new photos from the same Glavan villager (Dec 2026) answer the question:</p><ul>\n<li><b>Baptism, Glavan, Oct 1861</b> (Moldavian-era register, folio 18): <b>Ioann</b>, born <b>19 Oct</b> and baptised 29 Oct 1861, son of the colonist \"(Янку) Іоаннъ Дойчевъ Чолаковъ\" (Yanku Ioann Doychev Cholakov) and his lawful wife <b>Stefanida Konstantinova</b>. Godparents: Konstantin Trifonov <b>Arabadzhi</b> and his daughter Elena.</li>\n<li><b>1850 Glavan census</b>, family 92: <b>Яни Дойчевъ Чулаковъ, 27</b> (Yani Doychev Chulakov; b. ~1823), \"moved from Staryi Troyan in 1847\"; wife <b>Стоя Станева</b> (Stoya Staneva), 25; daughters Nedelya (4) and Nastasia (2).</li>\n</ul><p><b>Why it is him:</b> Yanko and Yani are Bulgarian forms of Ivan/Ioann, so his son is Ivan <i>Ivanov</i>. Born in Oct 1861, he would be 49 in 1911, 54 in 1916 and \"64\" on the ship in Jan 1926: all match. The 1850 and 1853 church books give Yanko's wife as Stefanida Todorova and Stefanida <b>Staneva</b>: the same Stoya. And the <b>Arabadzhi</b> were the family's godparents: Mikhail Feodorov Arabadzhi baptised João in 1912.</p><ul>\n<li><b>(d) Yanko Doychev</b>: <b>very probable</b>. Earlier ruled out by mistake: \"Yankov\" and \"Ivanov\" are the same patronymic.</li>\n<li><b>(b) Ivan Petkov Cholakov</b>, b. ~1829: now <b>unlikely</b> as Ivan Ivanov's father. But Nikolai Ivanov, 67 in 1916 (b. ~1849), cannot be Yanko's son (Yanko had only daughters in 1850) and matches Ivan Petkov's son Nikolai (b. 1851).</li>\n<li><b>(a) Ivan Nyagulov</b> and <b>(c) the sons of Dobri Gochov</b>: <b>ruled out</b>.</li>\n</ul><p class=\"note\">Still to check: that no other Ioann Cholak was born in Glavan in 1861–63 (the photo shows only October 1861). Confirmed (1850 censuses): <b>Yani Chulakov, aged 12</b>, in the 1835 census of Staryi Troyan (family 113, with his brothers Gospodin and Mito and their widowed mother Todora), is our Yanko. The 1850 census of Staryi Troyan notes that the three brothers were transferred to Glavan in 1847, and Glavan lists Mito Doychev (31) and Yani Doychev (27). The father, dead by 1835, appears as <b>Dancho</b> in Staryi Troyan and <b>Doycho</b> in Glavan.</p></div>\n<div class=\"box\"><h2>Open gaps</h2><ul>\n<li>Ivan Ivanov = the Ioann of 19 Oct 1861: check the Glavan births of 1861–63 (any other Ioann Cholak?).</li><li>Gospodin and his mother Todora: the Staryi Troyan census has them transferred to Glavan in 1847, but they are in none of the 101 families of the 1850 Glavan census. Look for Todora's death (1847–50) and where Gospodin went.</li><li>Afanasiy's baptism (1886–88): not found online (nor in Golitsa, 1887).</li><li>Where the 1911 and 1916 confession lists are kept: archive and fond not yet known (ask the villager). A certified extract of the 1916 list would be formal proof.</li>\n<li>Afanasiy's second marriage, to Matrona Morakova (b. 18 Mar 1892, daughter of Vasile and Fekla Morakov per her 1945 Brazilian registration): not in Glavan for 1913–1922. Matrona was probably the widow of a Gulov (her daughter Eufrosinia Gulova, ~1915, travelled with them).</li>\n<li>Death of Anastasia/Hristina (née Topal): alive in 1916; not in Glavan for 1913–1922.</li>\n<li>Is Nikolai Topal, Kosta's son (b. 1 Dec 1850), really Anastasia's father? His marriage (~1870–86) or Anastasia's baptism (~1887) would prove it.</li>\n<li>Ask for the next page of the 1859 census (ff. 175v–176): the family of Yanko Doychev Cholakov (no. 92 in 1850) would show whether his son Dimitriy (b. 1850) was alive and who the other children were.</li>\n<li>Vasiliy and Fekla Morakov, Matrona's parents: was Vasiliy a son of Georgi Georgiev Morak (b. ~1849)? Matrona's baptism (18 Mar 1892) or her parents' marriage would answer it.</li>\n<li>Stoika Chulakova (b. ~1797, widow of a Vlaev; 1850 census, family 38): which Cholak branch did she come from?</li>\n<li>Identify \"Carbalja\" (births of Sofia in 1922 and Anna in 1925) and \"Moscovei\" (last residence in Romania), and the \"Pazarji\" that a 1943 Brazilian certificate gives as Afanasiy's birthplace. The daughters' births should be in the Romanian civil registers for 1922–25.</li>\n</ul><p class=\"note\">Surname variants: Чолак (Cholak), Чолаков (Cholakov), Чолакогло (Cholakoglo), Челак (Chelak), Чулаков (Chulakov), Чолакоглу (Cholakoglu); in Romanian and Brazilian documents: Ciolacov, Ciolac, Celac. In the 1830s–1850s registers the same families also appear as <i>Pasev</i> (Nyagul's line) and <i>Yanchev</i> (Petko's line).</p></div>"
+  },
+  "uk": {
+   "langLabel": "Мова",
+   "theme": [
+    "Темна",
+    "Світла"
+   ],
+   "tiers": [
+    "пряма лінія та близькі родичі",
+    "інші гілки Чолаків у Главані (контекст)",
+    "відкинуті або малоймовірні",
+    "наведіть курсор або торкніться картки, щоб побачити її чітко"
+   ],
+   "dateKey": "Дати: <b>нар.</b> = народження · <b>†</b> = смерть · <b>∞</b> = шлюб · <b>бл.</b>, <b>~</b> = близько · роки ліворуч = народження кожного покоління",
+   "h1": "Родовід Чолаків: Жуан Чолаков (Іоанн Чолак)",
+   "sub": "Від болгарської колонії <b>Главань</b> (Аккерманський повіт, Бессарабія; нині Главані Болградського району Одеської області) до Сан-Паулу. Дерево показує лінію, вже доведену документами, а над нею — гілки Чолаків з Главані, серед яких можуть бути давніші предки. Натисніть на особу, щоб побачити джерела.",
+   "lg": [
+    "Доведено",
+    "Ймовірно",
+    "Гіпотеза для перевірки",
+    "Виведено лише з імені по батькові",
+    "Шлюб"
+   ],
+   "focus": "Виділити пряму лінію",
+   "view": [
+    "Показати списком",
+    "Показати дерево"
+   ],
+   "close": "Закрити",
+   "z": {
+    "in": "Збільшити",
+    "out": "Зменшити",
+    "fit": "Умістити на екрані",
+    "center": "Центрувати на Іоанні",
+    "hint": "Перетягуйте, щоб рухати · щипок або Ctrl + коліщатко для масштабу"
+   },
+   "ph": "Натисніть на особу в дереві, щоб побачити дати, докази і те, що ще треба довести.",
+   "f": {
+    "dates": "Дати",
+    "place": "Місце",
+    "status": "Статус",
+    "src": "Джерело"
+   },
+   "st": {
+    "proven": "Доведено",
+    "probable": "Ймовірно",
+    "hyp": "Гіпотеза",
+    "ghost": "Виведено з імені по батькові"
+   },
+   "rows": [
+    [
+     "XVIII ст.",
+     "виведені з імен по батькові"
+    ],
+    [
+     "~1756–1810",
+     "колоністи Главані і Старого Трояна (1830–1847)"
+    ],
+    [
+     "~1804–1835",
+     "дід Афанасія"
+    ],
+    [
+     "~1841–1865",
+     "батько Афанасія"
+    ],
+    [
+     "~1885–1895",
+     ""
+    ],
+    [
+     "1910–1929",
+     ""
+    ],
+    [
+     "після 1937",
+     ""
+    ]
+   ],
+   "links": {
+    "a": "(a) та сама особа?",
+    "b": "(b) імовірний батько",
+    "c": "(c) батько?",
+    "d": "(d) дуже ймовірний батько",
+    "m": "дід?"
+   },
+   "ver": [
+    "Версія",
+    "коміт від"
+   ],
+   "footer": "На основі метричних книг Главані, ревізьких казок і імміграційних списків (дослідження оновлено в грудні 2026 р.). Публічна версія: дані живих і нещодавно померлих людей не наведено. Дати до 1918 р. подано за юліанським календарем, як у метричних книгах.",
+   "info": "\n<div class=\"box\"><h2>Пряма лінія</h2><table>\n<tr><th>Пок.</th><th>Особа</th><th>Статус</th></tr>\n<tr><td>1</td><td><b>Іоанн (Жуан) Чолак / Чолаков</b>, нар. 1 березня 1912, Главань; пом. 9 січня 1987, Сан-Паулу</td><td><span class=\"tag p\">доведено</span></td></tr>\n<tr><td>2</td><td><b>Афанасій (Атанас) Іванов Чолак</b>, нар. 12 серпня 1887</td><td><span class=\"tag p\">доведено</span></td></tr>\n<tr><td>3</td><td><b>Іван Іванов Чолак</b>, нар. 19 жовтня 1861 (дуже ймовірно), і <b>Анна Афанасіївна</b>, нар. бл. 1863 («Joan Ciolacov, 64» і «Anna, 63» з корабля)</td><td><span class=\"tag p\">доведено (сповідні відомості 1911 і 1916 рр.)</span></td></tr>\n<tr><td>4</td><td><b>Янко (Іоанн) Дойчев Чолаков</b>, нар. бл. 1823, переселився зі Старого Трояна 1847 р., і <b>Стоя (Стефаніда) Станева</b>, нар. бл. 1825</td><td><span class=\"tag q\">дуже ймовірно (хрещення 1861 р., перепис 1850 р.)</span></td></tr>\n<tr><td>5</td><td><b>Дойчо (Данчо) Чолаков</b>, † до 1835, і <b>Тодора</b>, зі Старого Трояна</td><td><span class=\"tag p\">доведено, що це батьки Янка (переписи 1835 і 1850 рр.)</span></td></tr>\n</table></div>\n<div class=\"box\"><h2>Знахідка грудня 2026 р.: сповідні відомості</h2><p>Мешканець Главані сфотографував сторінки двох <b>сповідних відомостей</b> (исповѣдныя вѣдомости, ispovednye vedomosti) — щорічних списків, у які священик записував парафію по дворах, з віком. Відомість 1916 р. засвідчена благочинним 4-го округу Акерманського повіту.</p><table>\n<tr><th>Особа</th><th>1911</th><th>1916</th></tr>\n<tr><td><b>Іван Іванов Чолак</b></td><td>49</td><td>54</td></tr>\n<tr><td>дружина <b>Анна Афанасіївна</b></td><td>48</td><td>52</td></tr>\n<tr><td>діти Дам'ян / Анна</td><td>8 / 12</td><td>13 / 17</td></tr>\n<tr><td><b>Афанасій Іванов Чолак</b></td><td>22</td><td>27</td></tr>\n<tr><td>дружина <b>Христина Миколаївна</b></td><td>22</td><td>27</td></tr>\n<tr><td>син Димитрій / Іоанн</td><td>1 (помер)</td><td>— / <b>4</b></td></tr>\n</table><p class=\"note\">Це доводить, що Афанасій був сином Івана Іванова і Анни, а Христина була жива в 1916 р. Вік збігається з корабельним списком 1926 р. (Joan 64, Anna 63).</p></div>\n<div class=\"box\"><h2>Хто був батьком Івана Іванова? Янко (Іоанн) Дойчев Чолаков</h2><p>Дві нові фотографії від того самого мешканця Главані (грудень 2026) відповідають на це питання:</p><ul>\n<li><b>Хрещення, Главань, жовтень 1861 р.</b> (метрична книга молдавського періоду, арк. 18): <b>Іоанн</b>, народжений <b>19 жовтня</b> і хрещений 29 жовтня 1861 р., син колоніста «(Янку) Іоаннъ Дойчевъ Чолаковъ» і законної дружини <b>Стефаніди Костянтинівни</b>. Хрещені: Костянтин Трифонов <b>Арабаджи</b> і його донька Олена.</li>\n<li><b>Перепис Главані 1850 р.</b>, родина 92: <b>Яни Дойчевъ Чулаковъ, 27</b> (нар. бл. 1823), «перечислений зі Старого Трояна 1847 р.»; дружина <b>Стоя Станева</b>, 25; доньки Неделя (4) і Настасія (2).</li>\n</ul><p><b>Чому це він:</b> Янко і Яні — болгарські форми імені Іван/Іоанн, тож його син — Іван <i>Іванов</i>. Народжений у жовтні 1861 р., він мав би 49 років у 1911 р., 54 у 1916 р. і «64» на кораблі в січні 1926 р.: усе збігається. Метричні книги 1850 і 1853 рр. називають дружину Янка Стефанідою Тодоровою і Стефанідою <b>Станевою</b>: це та сама Стоя. А <b>Арабаджи</b> були хрещеними родини: Михайло Федоров Арабаджи хрестив Жуана 1912 р.</p><ul>\n<li><b>(d) Янко Дойчев</b>: <b>дуже ймовірно</b>. Раніше відкинуто помилково: «Янков» і «Іванов» — те саме ім'я по батькові.</li>\n<li><b>(b) Іван Петков Чолаков</b>, нар. бл. 1829: тепер <b>малоймовірний</b> як батько Івана Іванова. Але Микола Іванов, 67 років у 1916 р. (нар. бл. 1849), не може бути сином Янка (у 1850 р. той мав лише доньок) і збігається з Миколою, сином Івана Петкова (нар. 1851).</li>\n<li><b>(a) Іван Нягулов</b> і <b>(c) сини Добрі Гочова</b>: <b>відкинуто</b>.</li>\n</ul><p class=\"note\">Ще перевірити: що в Главані в 1861–63 рр. не народився інший Іоанн Чолак (на фото лише жовтень 1861 р.). Підтверджено (переписи 1850 р.): <b>Яні Чулаков, 12 років</b>, з перепису 1835 р. колонії Старий Троян (родина 113, з братами Господином і Міто та матір'ю-вдовою Тодорою), — це наш Янко. Перепис 1850 р. Старого Трояна зазначає, що трьох братів перечислено до Главані 1847 р., а в Главані записані Міто Дойчев (31) і Яні Дойчев (27). Батько, який помер до 1835 р., у Старому Трояні записаний як <b>Данчо</b>, а в Главані — <b>Дойчо</b>.</p></div>\n<div class=\"box\"><h2>Відкриті питання</h2><ul>\n<li>Іван Іванов = Іоанн від 19 жовтня 1861 р.: перевірити народження в Главані 1861–63 рр. (чи був інший Іоанн Чолак?).</li><li>Господин і мати Тодора: за переписом Старого Трояна їх перечислено до Главані 1847 р., але їх немає в жодній із 101 родини перепису Главані 1850 р. Шукати смерть Тодори (1847–50) і куди подівся Господин.</li><li>Хрещення Афанасія (1886–88): онлайн не знайдено (і в Голиці за 1887 р. теж).</li><li>Де зберігаються сповідні відомості 1911 і 1916 рр.: архів і фонд ще невідомі (запитати мешканця). Завірений витяг з відомості 1916 р. був би офіційним доказом.</li>\n<li>Другий шлюб Афанасія з Матроною Мораковою (нар. 18 березня 1892 р., донька Василя і Феклі Моракових, за бразильською реєстрацією 1945 р.): у Главані за 1913–1922 рр. запису немає. Матрона, імовірно, була вдовою якогось Гулова (її донька Євфросинія Гулова, бл. 1915, їхала з ними).</li>\n<li>Смерть Анастасії/Христини (уроджена Топал): жива в 1916 р.; у Главані за 1913–1922 рр. запису немає.</li>\n<li>Чи справді Микола Топал, син Коста (нар. 1 грудня 1850), є батьком Анастасії? Доказом став би його шлюб (бл. 1870–86) або хрещення Анастасії (бл. 1887).</li>\n<li>Замовити наступну сторінку перепису 1859 року (арк. 175зв–176): родина Янка Дойчева Чолакова (№ 92 у 1850) показала б, чи був живий син Димитрій (нар. 1850) і хто були інші діти.</li>\n<li>Василь і Фекла Моракови, батьки Матрони: чи був Василь сином Георгія Георгієва Морака (нар. бл. 1849)? Відповідь дали б хрещення Матрони (18 березня 1892) або шлюб її батьків.</li>\n<li>Стойка Чулакова (нар. бл. 1797, вдова Влаєва; перепис 1850 р., родина 38): з якої гілки Чолаків вона походить?</li>\n<li>Встановити, що таке «Carbalja» (народження Софії 1922 р. і Анни 1925 р.) і «Moscovei» (Московей, останнє місце проживання в Румунії), а також «Pazarji» (Пазарджи), яке бразильська довідка 1943 р. дає як місце народження Афанасія. Народження доньок мають бути в румунських актах цивільного стану 1922–25 рр.</li>\n</ul><p class=\"note\">Варіанти прізвища: Чолак, Чолаков, Чолакогло, Челак, Чулаков, Чолакоглу; Cholak, Cholakov, Ciolacov, Ciolac, Celac. У книгах 1830–1850-х рр. ті самі родини трапляються також як <i>Пасеви</i> (лінія Нягула) і <i>Янчеви</i> (лінія Петка).</p></div>"
+  },
+  "bg": {
+   "langLabel": "Език",
+   "theme": [
+    "Тъмна",
+    "Светла"
+   ],
+   "tiers": [
+    "пряка линия и близки роднини",
+    "други клонове Чолак в Главан (контекст)",
+    "отхвърлени или малко вероятни",
+    "посочете или докоснете картичка, за да я видите ясно"
+   ],
+   "dateKey": "Дати: <b>род.</b> = раждане · <b>†</b> = смърт · <b>∞</b> = брак · <b>ок.</b>, <b>~</b> = около · годините вляво = раждания на всяко поколение",
+   "h1": "Родословие на Чолакови: Жоао Чолаков (Йоан Чолак)",
+   "sub": "От българската колония <b>Главан</b> (Акерманска околия, Бесарабия; днес Главани, Болградски район, Одеска област, Украйна) до Сао Пауло. Дървото показва линията, вече доказана с документи, а над нея — родовете Чолак от Главан, сред които може да са по-старите предци. Щракнете върху човек, за да видите източниците.",
+   "lg": [
+    "Доказано",
+    "Вероятно",
+    "Хипотеза за проверка",
+    "Изведено само от бащиното име",
+    "Брак"
+   ],
+   "focus": "Открои пряката линия",
+   "view": [
+    "Покажи като списък",
+    "Покажи дървото"
+   ],
+   "close": "Затвори",
+   "z": {
+    "in": "Увеличи",
+    "out": "Намали",
+    "fit": "Побери в екрана",
+    "center": "Центрирай върху Йоан",
+    "hint": "Плъзнете за преместване · щипка или Ctrl + колелце за мащаб"
+   },
+   "ph": "Щракнете върху човек в дървото, за да видите дати, доказателства и какво още трябва да се докаже.",
+   "f": {
+    "dates": "Дати",
+    "place": "Място",
+    "status": "Статус",
+    "src": "Източник"
+   },
+   "st": {
+    "proven": "Доказано",
+    "probable": "Вероятно",
+    "hyp": "Хипотеза",
+    "ghost": "Изведено от бащиното име"
+   },
+   "rows": [
+    [
+     "XVIII в.",
+     "изведени от бащините имена"
+    ],
+    [
+     "~1756–1810",
+     "колонисти в Главан и Стари Троян (1830–1847)"
+    ],
+    [
+     "~1804–1835",
+     "дядото на Атанас"
+    ],
+    [
+     "~1841–1865",
+     "бащата на Атанас"
+    ],
+    [
+     "~1885–1895",
+     ""
+    ],
+    [
+     "1910–1929",
+     ""
+    ],
+    [
+     "след 1937",
+     ""
+    ]
+   ],
+   "links": {
+    "a": "(a) същото лице?",
+    "b": "(b) вероятен баща",
+    "c": "(c) баща?",
+    "d": "(d) много вероятен баща",
+    "m": "дядо?"
+   },
+   "ver": [
+    "Версия",
+    "къмит от"
+   ],
+   "footer": "Въз основа на метричните книги на Главан, преброявания и имиграционни списъци (проучването е обновено през декември 2026 г.). Публична версия: данните за живи и наскоро починали хора са пропуснати. Датите преди 1918 г. са по юлианския календар, както в метричните книги.",
+   "info": "\n<div class=\"box\"><h2>Пряка линия</h2><table>\n<tr><th>Пок.</th><th>Лице</th><th>Статус</th></tr>\n<tr><td>1</td><td><b>Йоан (Жоао) Чолак / Чолаков</b>, род. 1 март 1912, Главан; поч. 9 януари 1987, Сао Пауло</td><td><span class=\"tag p\">доказано</span></td></tr>\n<tr><td>2</td><td><b>Атанас (Афанасий) Иванов Чолак</b>, род. 12 август 1887</td><td><span class=\"tag p\">доказано</span></td></tr>\n<tr><td>3</td><td><b>Иван Иванов Чолак</b>, род. 19 октомври 1861 (много вероятно), и <b>Анна Афанасиева</b>, род. ок. 1863 („Joan Ciolacov, 64“ и „Anna, 63“ от кораба)</td><td><span class=\"tag p\">доказано (изповедни ведомости 1911 и 1916 г.)</span></td></tr>\n<tr><td>4</td><td><b>Янко (Йоан) Дойчев Чолаков</b>, род. ок. 1823, преселен от Стари Троян през 1847 г., и <b>Стоя (Стефанида) Станева</b>, род. ок. 1825</td><td><span class=\"tag q\">много вероятно (кръщение от 1861 г., преброяване от 1850 г.)</span></td></tr>\n<tr><td>5</td><td><b>Дойчо (Данчо) Чолаков</b>, † преди 1835, и <b>Тодора</b>, от Стари Троян</td><td><span class=\"tag p\">доказано, че са родителите на Янко (преброявания от 1835 и 1850 г.)</span></td></tr>\n</table></div>\n<div class=\"box\"><h2>Откритието от декември 2026 г.: изповедните ведомости</h2><p>Жител на Главан снима страници от две <b>изповедни ведомости</b> (исповѣдныя вѣдомости, ispovednye vedomosti) — годишните списъци, в които свещеникът записва енорията по домове, с възрастта. Ведомостта от 1916 г. е заверена от благочинния на 4-ти окръг на Акерманска околия.</p><table>\n<tr><th>Лице</th><th>1911</th><th>1916</th></tr>\n<tr><td><b>Иван Иванов Чолак</b></td><td>49</td><td>54</td></tr>\n<tr><td>съпругата му <b>Анна Афанасиева</b></td><td>48</td><td>52</td></tr>\n<tr><td>децата им Дамян / Анна</td><td>8 / 12</td><td>13 / 17</td></tr>\n<tr><td><b>Атанас Иванов Чолак</b></td><td>22</td><td>27</td></tr>\n<tr><td>съпругата му <b>Христина Николаева</b></td><td>22</td><td>27</td></tr>\n<tr><td>синът им Димитър / Йоан</td><td>1 (починал)</td><td>— / <b>4</b></td></tr>\n</table><p class=\"note\">Това доказва, че Атанас е син на Иван Иванов и Анна и че Христина е жива през 1916 г. Възрастите съвпадат с кораба от 1926 г. (Joan 64, Anna 63).</p></div>\n<div class=\"box\"><h2>Кой е бащата на Иван Иванов? Янко (Йоан) Дойчев Чолаков</h2><p>Две нови снимки от същия жител на Главан (декември 2026) отговарят на въпроса:</p><ul>\n<li><b>Кръщение, Главан, октомври 1861 г.</b> (метрична книга от молдовския период, л. 18): <b>Йоан</b>, роден на <b>19 октомври</b> и кръстен на 29 октомври 1861 г., син на колониста „(Янку) Іоаннъ Дойчевъ Чолаковъ“ и законната му съпруга <b>Стефанида Константинова</b>. Кръстници: Константин Трифонов <b>Арабаджи</b> и дъщеря му Елена.</li>\n<li><b>Преброяване на Главан от 1850 г.</b>, семейство 92: <b>Яни Дойчевъ Чулаковъ, 27</b> (род. ок. 1823), „преселен от Стари Троян през 1847 г.“; съпруга <b>Стоя Станева</b>, 25; дъщери Неделя (4) и Настасия (2).</li>\n</ul><p><b>Защо е той:</b> Янко и Яни са български форми на Иван/Йоан, така че синът му е Иван <i>Иванов</i>. Роден през октомври 1861 г., той би бил на 49 г. през 1911 г., на 54 през 1916 г. и „64“ на кораба през януари 1926 г.: всичко съвпада. Метричните книги от 1850 и 1853 г. наричат съпругата на Янко Стефанида Тодорова и Стефанида <b>Станева</b>: същата Стоя. А <b>Арабаджи</b> са кумовете на семейството: Михаил Феодоров Арабаджи кръщава Жоао през 1912 г.</p><ul>\n<li><b>(d) Янко Дойчев</b>: <b>много вероятно</b>. По-рано отхвърлен погрешно: „Янков“ и „Иванов“ са едно и също бащино име.</li>\n<li><b>(b) Иван Петков Чолаков</b>, род. ок. 1829: вече <b>малко вероятен</b> като баща на Иван Иванов. Но Никола Иванов, на 67 г. през 1916 г. (род. ок. 1849), не може да е син на Янко (през 1850 г. той има само дъщери) и съвпада с Никола, син на Иван Петков (род. 1851).</li>\n<li><b>(a) Иван Нягулов</b> и <b>(c) синовете на Добри Гочов</b>: <b>отхвърлени</b>.</li>\n</ul><p class=\"note\">Остава да се провери: че в Главан през 1861–63 г. не е роден друг Йоан Чолак (снимката показва само октомври 1861 г.). Потвърдено (преброявания от 1850 г.): <b>Яни Чулаков, на 12 години</b>, от преброяването от 1835 г. на Стари Троян (семейство 113, с братята си Господин и Мито и овдовялата им майка Тодора), е нашият Янко. Преброяването от 1850 г. на Стари Троян отбелязва, че тримата братя са преселени в Главан през 1847 г., а в Главан са записани Мито Дойчев (31) и Яни Дойчев (27). Бащата, починал преди 1835 г., е записан като <b>Данчо</b> в Стари Троян и <b>Дойчо</b> в Главан.</p></div>\n<div class=\"box\"><h2>Отворени въпроси</h2><ul>\n<li>Иван Иванов = Йоан от 19 октомври 1861 г.: да се проверят ражданията в Главан от 1861–63 г. (има ли друг Йоан Чолак?).</li><li>Господин и майка му Тодора: преброяването на Стари Троян ги дава като преселени в Главан през 1847 г., но те не са в нито едно от 101 семейства в преброяването на Главан от 1850 г. Да се търсят смъртта на Тодора (1847–50) и къде е отишъл Господин.</li><li>Кръщението на Атанас (1886–88): не е намерено онлайн (нито в Голица за 1887 г.).</li><li>Къде се пазят изповедните ведомости от 1911 и 1916 г.: архивът и фондът още не са известни (да се попита жителят). Заверено извлечение от ведомостта от 1916 г. би било официално доказателство.</li>\n<li>Вторият брак на Атанас с Матрона Моракова (род. 18 март 1892 г., дъщеря на Васил и Текла Моракови според бразилската регистрация от 1945 г.): няма го в Главан за 1913–1922 г. Матрона вероятно е била вдовица на някой Гулов (дъщеря ѝ Евфросина Гулова, ок. 1915, пътува с тях).</li>\n<li>Смъртта на Анастасия/Христина (родена Топал): жива през 1916 г.; няма я в Главан за 1913–1922 г.</li>\n<li>Наистина ли Никола Топал, синът на Коста (род. 1 декември 1850 г.), е бащата на Анастасия? Доказателство би било неговият брак (ок. 1870–86) или кръщението на Анастасия (ок. 1887).</li>\n<li>Да се поиска следващата страница от преброяването от 1859 г. (л. 175об–176): семейството на Янко Дойчев Чолаков (№ 92 през 1850 г.) би показало дали синът Димитър (род. 1850 г.) е бил жив и кои са били останалите деца.</li>\n<li>Васил и Текла Моракови, родителите на Матрона: Васил син ли е на Георги Георгиев Морак (род. ок. 1849)? Отговор биха дали кръщението на Матрона (18 март 1892 г.) или бракът на родителите ѝ.</li>\n<li>Стойка Чулакова (род. ок. 1797, вдовица на Влаев; преброяване от 1850 г., семейство 38): от кой род Чолак произхожда?</li>\n<li>Да се установи какво е „Carbalja“ (раждането на София през 1922 г. и на Анна през 1925 г.) и „Moscovei“ (Московей, последното местожителство в Румъния), както и „Pazarji“ (Пазарджи), посочено в бразилско удостоверение от 1943 г. като място на раждане на Атанас. Ражданията на дъщерите би трябвало да са в румънските граждански регистри от 1922–25 г.</li>\n</ul><p class=\"note\">Варианти на фамилията: Чолак, Чолаков, Чолакогло, Челак, Чулаков, Чолакоглу; Cholak, Cholakov, Ciolacov, Ciolac, Celac. В книгите от 1830–1850-те години същите семейства се срещат и като <i>Пасеви</i> (линията на Нягул) и <i>Янчеви</i> (линията на Петко).</p></div>"
+  },
+  "ro": {
+   "langLabel": "Limba",
+   "theme": [
+    "Întunecat",
+    "Luminos"
+   ],
+   "tiers": [
+    "linia directă și familia apropiată",
+    "alte ramuri Cholak din Glavan (context)",
+    "excluși sau puțin probabili",
+    "treceți cu cursorul sau atingeți o carte pentru a o vedea clar"
+   ],
+   "dateKey": "Date: <b>n.</b> = născut · <b>†</b> = decedat · <b>∞</b> = căsătorit · <b>~</b> = aproximativ · anii din stânga = nașterile din fiecare generație",
+   "h1": "Arborele genealogic Cholak: João Ciolacov (Ioann Cholak)",
+   "sub": "Din colonia bulgară <b>Glavan</b> (Главань, uezdul Akkerman, Basarabia; azi Hlavani, Ucraina) până la São Paulo. Arborele arată linia deja dovedită prin documente și, deasupra ei, ramurile Cholak din Glavan care ar putea păstra strămoșii mai vechi. Faceți clic pe o persoană pentru a vedea sursele.",
+   "lg": [
+    "Dovedit",
+    "Probabil",
+    "Ipoteză de verificat",
+    "Dedus doar din patronimic",
+    "Căsătorie"
+   ],
+   "focus": "Evidențiază linia directă",
+   "view": [
+    "Arată ca listă",
+    "Arată arborele"
+   ],
+   "close": "Închide",
+   "z": {
+    "in": "Mărește",
+    "out": "Micșorează",
+    "fit": "Potrivește la ecran",
+    "center": "Centrează pe João",
+    "hint": "Trageți pentru a muta · ciupiți sau Ctrl + rotița mouse-ului pentru zoom"
+   },
+   "ph": "Faceți clic pe o persoană din arbore pentru a vedea datele, dovezile și ce mai trebuie dovedit.",
+   "f": {
+    "dates": "Date",
+    "place": "Loc",
+    "status": "Stare",
+    "src": "Sursă"
+   },
+   "st": {
+    "proven": "Dovedit",
+    "probable": "Probabil",
+    "hyp": "Ipoteză",
+    "ghost": "Dedus din patronimic"
+   },
+   "rows": [
+    [
+     "sec. XVIII",
+     "dedus din patronimice"
+    ],
+    [
+     "~1756–1810",
+     "coloniști din Glavan și Staryi Troyan (1830–1847)"
+    ],
+    [
+     "~1804–1835",
+     "bunicul lui Afanasiy"
+    ],
+    [
+     "~1841–1865",
+     "tatăl lui Afanasiy"
+    ],
+    [
+     "~1885–1895",
+     ""
+    ],
+    [
+     "1910–1929",
+     ""
+    ],
+    [
+     "după 1937",
+     ""
+    ]
+   ],
+   "links": {
+    "a": "(a) aceeași persoană?",
+    "b": "(b) tată probabil",
+    "c": "(c) tată?",
+    "d": "(d) tată foarte probabil",
+    "m": "bunic?"
+   },
+   "ver": [
+    "Versiune",
+    "comisă"
+   ],
+   "footer": "Bazat pe registrele parohiale din Glavan, recensăminte și liste de imigrare (cercetare actualizată în dec 2026). Versiune publică: datele persoanelor în viață sau decedate recent sunt omise. Datele dinainte de 1918 urmează calendarul iulian, ca în registrele parohiale.",
+   "info": "\n<div class=\"box\"><h2>Linia directă</h2><table>\n<tr><th>Gen.</th><th>Persoană</th><th>Stare</th></tr>\n<tr><td>1</td><td><b>João (Ioann) Cholak / Ciolacov</b>, n. 1 mar 1912, Glavan; d. 9 ian 1987, São Paulo</td><td><span class=\"tag p\">dovedit</span></td></tr>\n<tr><td>2</td><td><b>Afanasiy (Atanas) Ivanov Cholak</b>, n. 12 aug 1887</td><td><span class=\"tag p\">dovedit</span></td></tr>\n<tr><td>3</td><td><b>Ivan Ivanov Cholak</b>, n. 19 oct 1861 (foarte probabil), și <b>Anna Afanasieva</b>, n. ~1863 (\"Joan Ciolacov, 64\" și \"Anna, 63\" de pe vapor)</td><td><span class=\"tag p\">dovedit (liste de spovedanie 1911 și 1916)</span></td></tr>\n<tr><td>4</td><td><b>Yanko (Ioann) Doychev Cholakov</b>, n. ~1823, venit din Staryi Troyan în 1847, și <b>Stoya (Stefanida) Staneva</b>, n. ~1825</td><td><span class=\"tag q\">foarte probabil (botezul din 1861, recensământul din 1850)</span></td></tr>\n<tr><td>5</td><td><b>Doycho (Dancho) Cholakov</b>, d. înainte de 1835, și <b>Todora</b>, din Staryi Troyan</td><td><span class=\"tag p\">dovedit ca părinți ai lui Yanko (recensămintele din 1835 și 1850)</span></td></tr>\n</table></div>\n<div class=\"box\"><h2>Descoperirea din decembrie 2026: listele de spovedanie</h2><p>Un locuitor din Glavan a fotografiat pagini din două <b>liste de spovedanie</b> (исповѣдныя вѣдомости, ispovednye vedomosti), listele anuale în care preotul înregistra parohia casă cu casă, cu vârstele. Cea din 1916 este certificată de decanul districtului al 4-lea din Akkerman.</p><table>\n<tr><th>Persoană</th><th>1911</th><th>1916</th></tr>\n<tr><td><b>Ivan Ivanov Cholak</b></td><td>49</td><td>54</td></tr>\n<tr><td>soția sa <b>Anna Afanasieva</b></td><td>48</td><td>52</td></tr>\n<tr><td>copiii lor Damyan / Anna</td><td>8 / 12</td><td>13 / 17</td></tr>\n<tr><td><b>Afanasiy Ivanov Cholak</b></td><td>22</td><td>27</td></tr>\n<tr><td>soția sa <b>Hristina Nikolaeva</b></td><td>22</td><td>27</td></tr>\n<tr><td>fiul lor Dimitriy / Ioann</td><td>1 (decedat)</td><td>— / <b>4</b></td></tr>\n</table><p class=\"note\">Aceasta dovedește că Afanasiy era fiul lui Ivan Ivanov și al Annei și că Hristina era încă în viață în 1916. Vârstele corespund cu cele de pe vaporul din 1926 (Joan 64, Anna 63).</p></div>\n<div class=\"box\"><h2>Cine era tatăl lui Ivan Ivanov? Yanko (Ioann) Doychev Cholakov</h2><p>Două fotografii noi de la același locuitor din Glavan (dec 2026) răspund la întrebare:</p><ul>\n<li><b>Botez, Glavan, oct 1861</b> (registru din perioada moldovenească, f. 18): <b>Ioann</b>, născut la <b>19 oct</b> și botezat la 29 oct 1861, fiul coloniștului \"(Янку) Іоаннъ Дойчевъ Чолаковъ\" (Yanku Ioann Doychev Cholakov) și al soției sale legitime <b>Stefanida Konstantinova</b>. Nași: Konstantin Trifonov <b>Arabadzhi</b> și fiica sa Elena.</li>\n<li><b>Recensământul din 1850 din Glavan</b>, familia 92: <b>Яни Дойчевъ Чулаковъ, 27</b> (Yani Doychev Chulakov; n. ~1823), \"mutat din Staryi Troyan în 1847\"; soția <b>Стоя Станева</b> (Stoya Staneva), 25; fiicele Nedelya (4) și Nastasia (2).</li>\n</ul><p><b>De ce este el:</b> Yanko și Yani sunt forme bulgărești ale lui Ivan/Ioann, deci fiul său este Ivan <i>Ivanov</i>. Născut în oct 1861, ar avea 49 de ani în 1911, 54 în 1916 și \"64\" pe vapor în ian 1926: toate corespund. Registrele bisericii din 1850 și 1853 o dau pe soția lui Yanko ca Stefanida Todorova și Stefanida <b>Staneva</b>: aceeași Stoya. Iar <b>Arabadzhi</b> au fost nașii familiei: Mikhail Feodorov Arabadzhi l-a botezat pe João în 1912.</p><ul>\n<li><b>(d) Yanko Doychev</b>: <b>foarte probabil</b>. Exclus mai înainte din greșeală: \"Yankov\" și \"Ivanov\" sunt același patronimic.</li>\n<li><b>(b) Ivan Petkov Cholakov</b>, n. ~1829: acum <b>puțin probabil</b> ca tată al lui Ivan Ivanov. Dar Nikolai Ivanov, de 67 de ani în 1916 (n. ~1849), nu poate fi fiul lui Yanko (Yanko avea doar fiice în 1850) și corespunde fiului lui Ivan Petkov, Nikolai (n. 1851).</li>\n<li><b>(a) Ivan Nyagulov</b> și <b>(c) fiii lui Dobri Gochov</b>: <b>excluși</b>.</li>\n</ul><p class=\"note\">De verificat încă: că niciun alt Ioann Cholak nu s-a născut în Glavan în 1861–63 (fotografia arată doar octombrie 1861). Confirmat (recensămintele din 1850): <b>Yani Chulakov, în vârstă de 12 ani</b>, în recensământul din 1835 din Staryi Troyan (familia 113, cu frații săi Gospodin și Mito și mama lor văduvă Todora), este Yanko al nostru. Recensământul din 1850 din Staryi Troyan notează că cei trei frați au fost transferați la Glavan în 1847, iar Glavan îi înregistrează pe Mito Doychev (31) și Yani Doychev (27). Tatăl, decedat înainte de 1835, apare ca <b>Dancho</b> în Staryi Troyan și ca <b>Doycho</b> în Glavan.</p></div>\n<div class=\"box\"><h2>Lacune deschise</h2><ul>\n<li>Ivan Ivanov = Ioann din 19 oct 1861: verificați nașterile din Glavan din 1861–63 (există alt Ioann Cholak?).</li><li>Gospodin și mama sa Todora: recensământul din Staryi Troyan îi dă ca transferați la Glavan în 1847, dar nu se află în niciuna dintre cele 101 familii ale recensământului din 1850 din Glavan. Căutați decesul Todorei (1847–50) și unde a ajuns Gospodin.</li><li>Botezul lui Afanasiy (1886–88): negăsit online (nici în Golitsa, 1887).</li><li>Unde sunt păstrate listele de spovedanie din 1911 și 1916: arhiva și fondul nu sunt încă cunoscute (întrebați locuitorul). Un extras certificat din lista din 1916 ar fi o dovadă formală.</li>\n<li>A doua căsătorie a lui Afanasiy, cu Matrona Morakova (n. 18 mar 1892, fiica lui Vasile și Fekla Morakov conform înregistrării sale braziliene din 1945): negăsită în Glavan pentru 1913–1922. Matrona era probabil văduva unui Gulov (fiica ei Eufrosinia Gulova, ~1915, a călătorit cu ei).</li>\n<li>Decesul Anastasiei/Hristinei (născută Topal): în viață în 1916; negăsit în Glavan pentru 1913–1922.</li>\n<li>Este Nikolai Topal, fiul lui Kosta (n. 1 dec 1850), într-adevăr tatăl Anastasiei? Căsătoria lui (~1870–86) sau botezul Anastasiei (~1887) ar dovedi-o.</li>\n<li>De cerut pagina următoare din recensământul din 1859 (ff. 175v–176): familia lui Yanko Doychev Cholakov (nr. 92 în 1850) ar arăta dacă fiul Dimitriy (n. 1850) era în viață și care erau ceilalți copii.</li>\n<li>Vasiliy și Fekla Morakov, părinții Matronei: a fost Vasiliy un fiu al lui Georgi Georgiev Morak (n. ~1849)? Botezul Matronei (18 mar 1892) sau căsătoria părinților ei ar răspunde.</li>\n<li>Stoika Chulakova (n. ~1797, văduva unui Vlaev; recensământul din 1850, familia 38): din ce ramură Cholak provenea?</li>\n<li>Identificați \"Carbalja\" (nașterile Sofiei în 1922 și ale Annei în 1925) și \"Moscovei\" (ultima reședință în România), precum și \"Pazarji\", pe care un certificat brazilian din 1943 îl dă ca loc de naștere al lui Afanasiy. Nașterile fiicelor ar trebui să se afle în registrele de stare civilă românești pentru 1922–25.</li>\n</ul><p class=\"note\">Variante ale numelui: Чолак (Cholak), Чолаков (Cholakov), Чолакогло (Cholakoglo), Челак (Chelak), Чулаков (Chulakov), Чолакоглу (Cholakoglu); în documentele românești și braziliene: Ciolacov, Ciolac, Celac. În registrele din anii 1830–1850 aceleași familii apar și ca <i>Pasev</i> (linia lui Nyagul) și <i>Yanchev</i> (linia lui Petko).</p></div>"
+  }
+ },
+ "CT": {
+  "pt": {
+   "field": "País / colônia",
+   "prob": "provável",
+   "since": "desde",
+   "place": {
+    "ot": "Bulgária",
+    "ru": "Bessarábia",
+    "ro": "Bessarábia",
+    "br": "Brasil"
+   },
+   "state": {
+    "ot": "Império Otomano",
+    "ru": "Império Russo",
+    "ro": "Romênia"
+   },
+   "today": "hoje Ucrânia",
+   "todayAlt": "hoje Ucrânia ou Moldávia",
+   "stTitle": "Staryi Troyan ao longo do tempo",
+   "st": [
+    [
+     "até 1812",
+     "O Budjak, no sul da Bessarábia, é terra otomana, pastagem dos tártaros nogais. Eles partem quando a região passa à Rússia, em 1812."
+    ],
+    [
+     "1817–1819",
+     "Colonos búlgaros vindos dos Bálcãs otomanos fundam a colônia de <b>Troyan</b>, depois chamada <b>Staryi Troyan</b> (\"Troyan Velho\"), à beira do lago Kytai, ao norte de Kiliya. Um trecho da Muralha de Trajano (Troyanov val) passa pelas terras da aldeia. As fontes divergem quanto ao ano (1817 ou 1819)."
+    ],
+    [
+     "1830–1835",
+     "Depois da guerra russo-turca de 1828–29 chega uma grande leva de colonos. No censo de 1835 Staryi Troyan tem <b>118 famílias (608 pessoas)</b>, e só duas delas já estavam lá antes da guerra. Uma das 118 é a <b>família 113</b>: a viúva Todora com os filhos Gospodin, Mito e Yani (Yanko) Danchov Chulakov, a família de Doycho, que muito provavelmente veio nessa leva."
+    ],
+    [
+     "1847",
+     "Todora e os três filhos são <b>transferidos para a colônia de Glavan</b>."
+    ],
+    [
+     "1850",
+     "O censo de 10 set 1850 (distrito de Kagul, distrito colonial do Baixo Budjak) ainda cita a família, com a nota \"transferidos para a colônia de Glavan em 1847\". No mesmo ano é construída a igreja da Santíssima Trindade."
+    ],
+    [
+     "1856–1878",
+     "Como Glavan, a aldeia passa ao Principado da Moldávia (depois Romênia) pelo Tratado de Paris. Em 1861–62, moradores de Staryi Troyan migram para a Táurida (Rússia) e fundam as aldeias de Andrivka e Troyan."
+    ],
+    [
+     "1878–1991",
+     "Volta à Rússia em 1878; Romênia em 1918–40; União Soviética de 1940 a 1991 (raion de Kiliya)."
+    ],
+    [
+     "hoje",
+     "<b>Stari Troyany</b> (Старі Трояни; em gagauz Eski Troyan), raion de Izmail, oblast de Odessa, Ucrânia. Cerca de 2.200 habitantes (2001), na maioria gagaúzes (56%) e búlgaros (32%)."
+    ]
+   ],
+   "stNote": "Fontes: censos de 1835 e 1850 (fotos do morador de Glavan); Wikipédia em búlgaro, ucraniano e russo; mahala.com.ua (2025).",
+   "tlTitle": "Glavan ao longo do tempo",
+   "tl": [
+    [
+     "até 1830",
+     "Os antepassados vivem em <b>Glavan, na Trácia</b> (região de Haskovo; hoje município de Galabovo, província de Stara Zagora, Bulgária), sob o Império Otomano."
+    ],
+    [
+     "1812",
+     "A Rússia anexa a Bessarábia. Colonos búlgaros se instalam ali fugindo das guerras russo-turcas (1806–12, 1828–29)."
+    ],
+    [
+     "1830",
+     "Cerca de 800 famílias deixam o Glavan da Trácia; só 167 chegam à Bessarábia e fundam <b>Glavan(i)</b>. Em 1835 restam 30–33 famílias (157 pessoas); outras chegam de outras colônias em 1834–1847 (Petko Yanchev vem de Taraclia; Dobri Gochov chega em 1845; a viúva Todora e os filhos Gospodin, Mito e Yanko Doychev Cholakov, provável avô de Afanasiy, vêm da colônia búlgara de Staryi Troyan em 1847; veja abaixo). Famílias que voltaram a partir de 1834 fundaram um terceiro Glavan, perto de Silistra."
+    ],
+    [
+     "1830–1917",
+     "<b>Império Russo</b> (exceto 1856–1878): Glavan é uma colônia búlgara (\"colonos transdanubianos\"), primeiro do distrito colonial do Baixo Budjak, depois do distrito de Akkerman. Igreja da Ascensão desde 1838. Registros em russo; censos (revizskie skazki) de 1835, 1850 e 1859."
+    ],
+    [
+     "1856–1878",
+     "Pelo Tratado de Paris, o sul da Bessarábia, com Glavan, passa ao <b>Principado da Moldávia</b> (depois Romênia). Os registros têm cabeçalhos em romeno no alfabeto cirílico, como o batismo de Ivan Ivanov em 1861. Em 1878 a região volta à Rússia."
+    ],
+    [
+     "1861",
+     "19 out: nasce <b>Ioann (Ivan Ivanov Cholak)</b>, filho de Yanko Doychev Cholakov e Stefanida; padrinhos da família Arabadzhi, que também batizará João em 1912. O livro tem cabeçalhos em romeno no alfabeto cirílico (\"Акондичий де метрик пе анул 1861\", Akondichii de metrik pe anul 1861: \"registro de batismos do ano 1861\")."
+    ],
+    [
+     "1909–1916",
+     "Afanasiy casa com Anastasia (Hristina) Nikolaeva Topal (26 out 1909); o filho <b>Ioann (João)</b> nasce em 1 mar 1912. Os róis de confissão de 1911 e 1916 mostram três gerações na mesma casa: Ivan Ivanov e Anna, Afanasiy e Hristina, e o pequeno Ioann."
+    ],
+    [
+     "1918–1940",
+     "<b>Reino da Romênia</b>: a Bessarábia se une à Romênia (distrito de Cetatea Albă). Por isso os registros de 1919–1922 estão em romeno."
+    ],
+    [
+     "1926",
+     "A família de Afanasiy, com os pais Ivan e Anna, emigra para o <b>Brasil</b>: passaporte romeno emitido em Bucareste (25 nov 1925), visto brasileiro em Viena (9 dez), saída de Trieste no navio <i>Atlanta</i> (12 dez 1925) e chegada a Santos em 5 jan 1926. São oito pessoas: Ivan (\"Joan, 64\"), Anna (63), Afanasiy (38), Matrona (31), João (13), a enteada Eufrosinia Gulova (10), Sofia (3) e Anna (1). Na emigração subsidiada de 1925–26 (cerca de 10 mil búlgaros e gagaúzes da Bessarábia), cada família tinha de levar um filho solteiro de 10 a 14 anos; com passaportes romenos, foram registrados como \"romenos\". A família se instala em Vila Prudente, São Paulo. Um Ivan Cholak aparece na colônia Nova Bessarábia, Santo Anastácio, em 1928–29 (curiosidade: não há prova de que seja o mesmo)."
+    ],
+    [
+     "1940–1991",
+     "<b>União Soviética</b> (RSS da Ucrânia), com ocupação romena em 1941–44."
+    ],
+    [
+     "desde 1991",
+     "<b>Ucrânia</b>: a aldeia se chama Hlavani, hoje no raion de Bolhrad (até 2020, raion de Artsyz), oblast de Odessa."
+    ]
+   ],
+   "tlNote": "As etiquetas coloridas em cada pessoa mostram por quais países ela passou. Etiqueta tracejada = provável."
+  },
+  "en": {
+   "field": "Country / colony",
+   "prob": "probable",
+   "since": "from",
+   "place": {
+    "ot": "Bulgaria",
+    "ru": "Bessarabia",
+    "ro": "Bessarabia",
+    "br": "Brazil"
+   },
+   "state": {
+    "ot": "Ottoman Empire",
+    "ru": "Russian Empire",
+    "ro": "Romania"
+   },
+   "today": "today Ukraine",
+   "todayAlt": "today Ukraine or Moldova",
+   "stTitle": "Staryi Troyan through time",
+   "st": [
+    [
+     "until 1812",
+     "The Budjak, in southern Bessarabia, is Ottoman land, pasture of the Nogai Tatars. They leave when the region passes to Russia in 1812."
+    ],
+    [
+     "1817–1819",
+     "Bulgarian settlers from the Ottoman Balkans found the colony of <b>Troyan</b>, later called <b>Staryi Troyan</b> (\"Old Troyan\"), on the shore of Lake Kytai, north of Kiliya. A stretch of Trajan's Wall (Troyanov val) crosses the village lands. Sources differ on the year (1817 or 1819)."
+    ],
+    [
+     "1830–1835",
+     "After the Russo-Turkish war of 1828–29 a large wave of settlers arrives. In the 1835 census Staryi Troyan has <b>118 families (608 people)</b>, and only two of them had been there before the war. One of the 118 is <b>family 113</b>: the widow Todora with her sons Gospodin, Mito and Yani (Yanko) Danchov Chulakov, Doycho's family, which very probably came with that wave."
+    ],
+    [
+     "1847",
+     "Todora and her three sons are <b>transferred to the colony of Glavan</b>."
+    ],
+    [
+     "1850",
+     "The census of 10 Sep 1850 (Kagul uezd, Lower Budjak colonial district) still lists the family, with the note \"transferred to the colony of Glavan in 1847\". The Holy Trinity church is built the same year."
+    ],
+    [
+     "1856–1878",
+     "Like Glavan, the village passes to the Principality of Moldavia (later Romania) by the Treaty of Paris. In 1861–62 people from Staryi Troyan move to Tavria (Russia) and found the villages of Andrivka and Troyan."
+    ],
+    [
+     "1878–1991",
+     "Back to Russia in 1878; Romania in 1918–40; Soviet Union from 1940 to 1991 (Kiliya raion)."
+    ],
+    [
+     "today",
+     "<b>Stari Troyany</b> (Старі Трояни; Gagauz Eski Troyan), Izmail raion, Odesa oblast, Ukraine. About 2,200 people (2001), mostly Gagauz (56%) and Bulgarians (32%)."
+    ]
+   ],
+   "stNote": "Sources: the 1835 and 1850 censuses (photos from the Glavan villager); Bulgarian, Ukrainian and Russian Wikipedia; mahala.com.ua (2025).",
+   "tlTitle": "Glavan through time",
+   "tl": [
+    [
+     "until 1830",
+     "The ancestors live in <b>Glavan, Thrace</b> (Haskovo region; today Galabovo municipality, Stara Zagora province, Bulgaria), under the Ottoman Empire."
+    ],
+    [
+     "1812",
+     "Russia annexes Bessarabia. Bulgarian colonists settle there, fleeing the Russo-Turkish wars (1806–12, 1828–29)."
+    ],
+    [
+     "1830",
+     "About 800 families leave Thracian Glavan; only 167 reach Bessarabia and found <b>Glavan(i)</b>. By 1835 about 30–33 families (157 people) remain; others arrive from other colonies in 1834–1847 (Petko Yanchev from Taraclia; Dobri Gochov in 1845; the widow Todora with her sons Gospodin, Mito and Yanko Doychev Cholakov, Afanasiy's probable grandfather, from the Bulgarian colony of Staryi Troyan in 1847; see below). Families who went back from 1834 on founded a third Glavan near Silistra."
+    ],
+    [
+     "1830–1917",
+     "<b>Russian Empire</b> (except 1856–1878): Glavan is a Bulgarian colony (\"Transdanubian settlers\"), first in the Lower Budjak colonial district, later in Akkerman uezd. Church of the Ascension from 1838. Records in Russian; revision censuses (revizskie skazki) in 1835, 1850 and 1859."
+    ],
+    [
+     "1856–1878",
+     "By the Treaty of Paris, southern Bessarabia, including Glavan, passes to the <b>Principality of Moldavia</b> (later Romania). Registers have Romanian headings in Cyrillic script, like Ivan Ivanov's 1861 baptism. In 1878 the area returns to Russia."
+    ],
+    [
+     "1861",
+     "19 Oct: birth of <b>Ioann (Ivan Ivanov Cholak)</b>, son of Yanko Doychev Cholakov and Stefanida; godparents from the Arabadzhi family, who would also baptise João in 1912. The register has Romanian headings in Cyrillic script (\"Акондичий де метрик пе анул 1861\", Akondichii de metrik pe anul 1861: \"register of baptisms for the year 1861\")."
+    ],
+    [
+     "1909–1916",
+     "Afanasiy marries Anastasia (Hristina) Nikolaeva Topal (26 Oct 1909); their son <b>Ioann (João)</b> is born on 1 Mar 1912. The 1911 and 1916 confession lists show three generations in one household: Ivan Ivanov and Anna, Afanasiy and Hristina, and little Ioann."
+    ],
+    [
+     "1918–1940",
+     "<b>Kingdom of Romania</b>: Bessarabia unites with Romania (Cetatea Albă county). That is why the 1919–1922 records are in Romanian."
+    ],
+    [
+     "1926",
+     "Afanasiy's family, with his parents Ivan and Anna, emigrates to <b>Brazil</b>: Romanian passport issued in Bucharest (25 Nov 1925), Brazilian visa in Vienna (9 Dec), sailing from Trieste on the <i>Atlanta</i> (12 Dec 1925) and arrival in Santos on 5 Jan 1926. Eight people travel: Ivan (\"Joan, 64\"), Anna (63), Afanasiy (38), Matrona (31), João (13), the stepdaughter Eufrosinia Gulova (10), Sofia (3) and Anna (1). In the subsidised emigration of 1925–26 (about 10,000 Bulgarians and Gagauz from Bessarabia), each family had to bring an unmarried son aged 10 to 14; with Romanian passports, they were recorded as \"Romanians\". The family settles in Vila Prudente, São Paulo. An Ivan Cholak appears in the Nova Bessarábia colony, Santo Anastácio, in 1928–29 (a curiosity: nothing proves he is the same man)."
+    ],
+    [
+     "1940–1991",
+     "<b>Soviet Union</b> (Ukrainian SSR), with Romanian occupation in 1941–44."
+    ],
+    [
+     "since 1991",
+     "<b>Ukraine</b>: the village is called Hlavani, today in Bolhrad raion (Artsyz raion until 2020), Odesa oblast."
+    ]
+   ],
+   "tlNote": "The coloured tags on each person show the countries they lived in. A dashed tag means probable."
+  },
+  "uk": {
+   "field": "Країна / колонія",
+   "prob": "ймовірно",
+   "since": "з",
+   "place": {
+    "ot": "Болгарія",
+    "ru": "Бессарабія",
+    "ro": "Бессарабія",
+    "br": "Бразилія"
+   },
+   "state": {
+    "ot": "Османська імперія",
+    "ru": "Російська імперія",
+    "ro": "Румунія"
+   },
+   "today": "нині Україна",
+   "todayAlt": "нині Україна або Молдова",
+   "stTitle": "Старий Троян у часі",
+   "st": [
+    [
+     "до 1812",
+     "Буджак на півдні Бессарабії — османська земля, пасовища ногайських татар. Вони йдуть, коли 1812 р. край переходить до Росії."
+    ],
+    [
+     "1817–1819",
+     "Болгарські переселенці з османських Балкан засновують колонію <b>Троян</b>, згодом названу <b>Старий Троян</b>, на березі озера Китай, на північ від Кілії. Землями села проходить частина Нижнього Траянового валу. Джерела розходяться щодо року (1817 або 1819)."
+    ],
+    [
+     "1830–1835",
+     "Після російсько-турецької війни 1828–29 рр. прибуває велика хвиля переселенців. За переписом 1835 р. у Старому Трояні <b>118 родин (608 осіб)</b>, і лише дві з них жили там до війни. Одна зі 118 — <b>родина 113</b>: вдова Тодора з синами Господином, Міто і Яні (Янком) Данчовими Чулаковими — родина Дойчо, яка, найімовірніше, прийшла з цією хвилею."
+    ],
+    [
+     "1847",
+     "Тодору і трьох її синів <b>перечислено до колонії Главань</b>."
+    ],
+    [
+     "1850",
+     "Перепис 10 вересня 1850 р. (Кагульський повіт, Нижньобуджацький колоніальний округ) ще називає родину з приміткою «перечислені до колонії Главань 1847 р.». Того ж року збудовано Свято-Троїцьку церкву."
+    ],
+    [
+     "1856–1878",
+     "Як і Главань, село за Паризьким миром відходить до Молдавського князівства (згодом Румунії). У 1861–62 рр. жителі Старого Трояна переселяються до Таврії (Росія) і засновують села Андрівка і Троян."
+    ],
+    [
+     "1878–1991",
+     "1878 р. — знову Росія; 1918–40 рр. — Румунія; 1940–1991 рр. — Радянський Союз (Кілійський район)."
+    ],
+    [
+     "нині",
+     "<b>Старі Трояни</b> (гагаузькою Eski Troyan), Ізмаїльський район, Одеська область, Україна. Близько 2200 жителів (2001), переважно гагаузи (56%) і болгари (32%)."
+    ]
+   ],
+   "stNote": "Джерела: переписи 1835 і 1850 рр. (фото від мешканця Главані); болгарська, українська і російська Вікіпедія; mahala.com.ua (2025).",
+   "tlTitle": "Главань у часі",
+   "tl": [
+    [
+     "до 1830",
+     "Предки живуть у <b>Главані у Фракії</b> (Хасківський край; нині община Гилибово, Старозагорська область, Болгарія), під владою Османської імперії."
+    ],
+    [
+     "1812",
+     "Росія приєднує Бессарабію. Болгарські колоністи оселяються там, рятуючись від російсько-турецьких воєн (1806–12, 1828–29)."
+    ],
+    [
+     "1830",
+     "Близько 800 родин залишають фракійський Главан; до Бессарабії доходять лише 167 і засновують <b>Главань</b>. У 1835 р. лишається 30–33 родини (157 осіб); інші прибувають з інших колоній у 1834–1847 рр. (Петко Янчев з Тараклії; Добрі Гочов 1845 р.; вдова Тодора з синами Господином, Міто і Янком Дойчевим Чолаковим, імовірним дідом Афанасія, з болгарської колонії Старий Троян 1847 р.; див. нижче). Родини, що повернулися після 1834 р., заснували третій Главан біля Силістри."
+    ],
+    [
+     "1830–1917",
+     "<b>Російська імперія</b> (крім 1856–1878 рр.): Главань — болгарська колонія («задунайські переселенці»), спершу в Нижньобуджацькому колоніальному окрузі, згодом в Аккерманському повіті. Вознесенська церква з 1838 р. Записи російською; ревізькі казки 1835, 1850 і 1859 рр."
+    ],
+    [
+     "1856–1878",
+     "За Паризьким миром південна Бессарабія разом з Главанню відходить до <b>Молдавського князівства</b> (згодом Румунії). Метричні книги мають румунські заголовки кирилицею, як запис про хрещення Івана Іванова 1861 р. 1878 р. край повертається до Росії."
+    ],
+    [
+     "1861",
+     "19 жовтня: народжується <b>Іоанн (Іван Іванов Чолак)</b>, син Янка Дойчева Чолакова і Стефаніди; хрещені з родини Арабаджи, яка 1912 р. хреститиме й Жуана. Книга має румунські заголовки кирилицею («Акондичий де метрик пе анул 1861», Akondichii de metrik pe anul 1861 — «метрична книга за 1861 рік»)."
+    ],
+    [
+     "1909–1916",
+     "Афанасій одружується з Анастасією (Христиною) Миколаївною Топал (26 жовтня 1909 р.); їхній син <b>Іоанн (Жуан)</b> народжується 1 березня 1912 р. Сповідні відомості 1911 і 1916 рр. показують три покоління в одному дворі: Іван Іванов і Анна, Афанасій і Христина та малий Іоанн."
+    ],
+    [
+     "1918–1940",
+     "<b>Королівство Румунія</b>: Бессарабія об'єднується з Румунією (повіт Четатя-Албе). Тому записи 1919–1922 рр. румунською."
+    ],
+    [
+     "1926",
+     "Родина Афанасія разом з його батьками Іваном і Анною емігрує до <b>Бразилії</b>: румунський паспорт, виданий у Бухаресті (25 листопада 1925 р.), бразильська віза у Відні (9 грудня), відплиття з Трієста на кораблі «Atlanta» (12 грудня 1925 р.) і прибуття до Сантуса 5 січня 1926 р. Їде вісім осіб: Іван («Joan, 64»), Анна (63), Афанасій (38), Матрона (31), Іоанн (13), падчерка Євфросинія Гулова (10), Софія (3) і Анна (1). Під час субсидованої еміграції 1925–26 рр. (близько 10 тисяч болгар і гагаузів з Бессарабії) кожна родина мала взяти неодруженого сина 10–14 років; з румунськими паспортами їх записували як «румунів». Родина оселяється у Віла-Пруденті, Сан-Паулу. Якийсь Іван Чолак трапляється в колонії Нова Бессарабія, Санту-Анастасіу, у 1928–29 рр. (цікавинка: немає доказів, що це той самий)."
+    ],
+    [
+     "1940–1991",
+     "<b>Радянський Союз</b> (Українська РСР), з румунською окупацією 1941–44 рр."
+    ],
+    [
+     "з 1991",
+     "<b>Україна</b>: село Главані, нині Болградський район (до 2020 р. — Арцизький), Одеська область."
+    ]
+   ],
+   "tlNote": "Кольорові позначки на кожній особі показують країни, в яких вона жила. Пунктирна позначка — ймовірно."
+  },
+  "bg": {
+   "field": "Държава / колония",
+   "prob": "вероятно",
+   "since": "от",
+   "place": {
+    "ot": "България",
+    "ru": "Бесарабия",
+    "ro": "Бесарабия",
+    "br": "Бразилия"
+   },
+   "state": {
+    "ot": "Османска империя",
+    "ru": "Руска империя",
+    "ro": "Румъния"
+   },
+   "today": "днес Украйна",
+   "todayAlt": "днес Украйна или Молдова",
+   "stTitle": "Стари Троян във времето",
+   "st": [
+    [
+     "до 1812",
+     "Буджакът в Южна Бесарабия е османска земя, пасища на ногайските татари. Те си тръгват, когато през 1812 г. областта преминава към Русия."
+    ],
+    [
+     "1817–1819",
+     "Български преселници от Османските Балкани основават колонията <b>Троян</b>, по-късно наречена <b>Стари Троян</b>, на брега на езерото Китай, северно от Килия. През землището на селото минава част от Долния Траянов вал. Източниците се разминават за годината (1817 или 1819)."
+    ],
+    [
+     "1830–1835",
+     "След Руско-турската война от 1828–29 г. идва голяма вълна преселници. При преброяването от 1835 г. Стари Троян има <b>118 семейства (608 души)</b>, като само две от тях са били там преди войната. Едно от 118-те е <b>семейство 113</b>: вдовицата Тодора със синовете си Господин, Мито и Яни (Янко) Данчови Чулакови — семейството на Дойчо, дошло най-вероятно с тази вълна."
+    ],
+    [
+     "1847",
+     "Тодора и тримата ѝ синове са <b>преселени в колонията Главан</b>."
+    ],
+    [
+     "1850",
+     "Преброяването от 10 септември 1850 г. (Кагулска околия, Долнобуджакски колониален окръг) още посочва семейството с бележката „преселени в колонията Главан през 1847 г.“. Същата година е построена църквата „Света Троица“."
+    ],
+    [
+     "1856–1878",
+     "Като Главан, селото преминава с Парижкия мир към Молдовското княжество (по-късно Румъния). През 1861–62 г. жители на Стари Троян се преселват в Таврия (Русия) и основават селата Андровка и Троян."
+    ],
+    [
+     "1878–1991",
+     "От 1878 г. отново Русия; 1918–40 г. Румъния; 1940–1991 г. Съветски съюз (Килийски район)."
+    ],
+    [
+     "днес",
+     "<b>Стари Трояни</b> (на гагаузки Eski Troyan), Измаилски район, Одеска област, Украйна. Около 2200 жители (2001 г.), предимно гагаузи (56%) и българи (32%)."
+    ]
+   ],
+   "stNote": "Източници: преброяванията от 1835 и 1850 г. (снимки от жителя на Главан); българската, украинската и руската Уикипедия; mahala.com.ua (2025).",
+   "tlTitle": "Главан във времето",
+   "tl": [
+    [
+     "до 1830",
+     "Предците живеят в <b>Главан, Тракия</b> (Хасковско; днес община Гълъбово, област Стара Загора, България), под властта на Османската империя."
+    ],
+    [
+     "1812",
+     "Русия присъединява Бесарабия. Български колонисти се заселват там, бягайки от руско-турските войни (1806–12, 1828–29)."
+    ],
+    [
+     "1830",
+     "Около 800 семейства напускат тракийския Главан; само 167 стигат до Бесарабия и основават <b>Главан(и)</b>. През 1835 г. остават 30–33 семейства (157 души); други идват от други колонии през 1834–1847 г. (Петко Янчев от Тараклия; Добри Гочов през 1845 г.; вдовицата Тодора със синовете си Господин, Мито и Янко Дойчев Чолаков, вероятният дядо на Атанас, от българската колония Стари Троян през 1847 г.; вижте по-долу). Семейства, върнали се след 1834 г., основават трети Главан край Силистра."
+    ],
+    [
+     "1830–1917",
+     "<b>Руска империя</b> (без 1856–1878 г.): Главан е българска колония („задунайски преселници“), първо в Долнобуджакския колониален окръг, после в Акерманска околия. Църква „Възнесение Господне“ от 1838 г. Записите са на руски; ревизии (ревизки сказки) от 1835, 1850 и 1859 г."
+    ],
+    [
+     "1856–1878",
+     "С Парижкия мир Южна Бесарабия, заедно с Главан, преминава към <b>Молдовското княжество</b> (по-късно Румъния). Метричните книги имат румънски заглавия на кирилица, като кръщението на Иван Иванов от 1861 г. През 1878 г. областта се връща на Русия."
+    ],
+    [
+     "1861",
+     "19 октомври: ражда се <b>Йоан (Иван Иванов Чолак)</b>, син на Янко Дойчев Чолаков и Стефанида; кръстници от семейство Арабаджи, което през 1912 г. ще кръсти и Жоао. Книгата има румънски заглавия на кирилица („Акондичий де метрик пе анул 1861“, Akondichii de metrik pe anul 1861 — „метрична книга за 1861 година“)."
+    ],
+    [
+     "1909–1916",
+     "Атанас се жени за Анастасия (Христина) Николаева Топал (26 октомври 1909 г.); синът им <b>Йоан (Жоао)</b> се ражда на 1 март 1912 г. Изповедните ведомости от 1911 и 1916 г. показват три поколения в един дом: Иван Иванов и Анна, Атанас и Христина и малкият Йоан."
+    ],
+    [
+     "1918–1940",
+     "<b>Кралство Румъния</b>: Бесарабия се обединява с Румъния (окръг Четатя Албъ). Затова записите от 1919–1922 г. са на румънски."
+    ],
+    [
+     "1926",
+     "Семейството на Атанас, с родителите му Иван и Анна, емигрира в <b>Бразилия</b>: румънски паспорт, издаден в Букурещ (25 ноември 1925 г.), бразилска виза във Виена (9 декември), отплаване от Триест с кораба „Atlanta“ (12 декември 1925 г.) и пристигане в Сантос на 5 януари 1926 г. Пътуват осем души: Иван („Joan, 64“), Анна (63), Атанас (38), Матрона (31), Йоан (13), заварената дъщеря Евфросина Гулова (10), София (3) и Анна (1). При субсидираната емиграция от 1925–26 г. (около 10 000 българи и гагаузи от Бесарабия) всяко семейство трябва да води неженен син на 10–14 години; с румънски паспорти са записвани като „румънци“. Семейството се установява във Вила Пруденте, Сао Пауло. Някой Иван Чолак се среща в колонията Нова Бесарабия, Санто Анастасио, през 1928–29 г. (любопитно: няма доказателство, че е същият)."
+    ],
+    [
+     "1940–1991",
+     "<b>Съветски съюз</b> (Украинска ССР), с румънска окупация през 1941–44 г."
+    ],
+    [
+     "от 1991",
+     "<b>Украйна</b>: селото се казва Главани, днес в Болградски район (до 2020 г. — Арцизки), Одеска област."
+    ]
+   ],
+   "tlNote": "Цветните етикети при всеки човек показват държавите, в които е живял. Пунктирен етикет = вероятно."
+  },
+  "ro": {
+   "field": "Țară / colonie",
+   "prob": "probabil",
+   "since": "din",
+   "place": {
+    "ot": "Bulgaria",
+    "ru": "Basarabia",
+    "ro": "Basarabia",
+    "br": "Brazilia"
+   },
+   "state": {
+    "ot": "Imperiul Otoman",
+    "ru": "Imperiul Rus",
+    "ro": "România"
+   },
+   "today": "azi Ucraina",
+   "todayAlt": "azi Ucraina sau Republica Moldova",
+   "stTitle": "Staryi Troyan de-a lungul timpului",
+   "st": [
+    [
+     "până în 1812",
+     "Bugeacul, în sudul Basarabiei, este pământ otoman, pășune a tătarilor nogai. Aceștia pleacă atunci când regiunea trece la Rusia în 1812."
+    ],
+    [
+     "1817–1819",
+     "Coloniști bulgari din Balcanii otomani întemeiază colonia <b>Troyan</b>, numită mai târziu <b>Staryi Troyan</b> (\"Troyanul Vechi\"), pe malul Lacului Kytai, la nord de Kiliya. O porțiune din Valul lui Traian (Troyanov val) străbate pământurile satului. Sursele diferă în privința anului (1817 sau 1819)."
+    ],
+    [
+     "1830–1835",
+     "După războiul ruso-turc din 1828–29 sosește un mare val de coloniști. În recensământul din 1835, Staryi Troyan are <b>118 familii (608 persoane)</b>, dintre care doar două fuseseră acolo înainte de război. Una dintre cele 118 este <b>familia 113</b>: văduva Todora cu fiii ei Gospodin, Mito și Yani (Yanko) Danchov Chulakov, familia lui Doycho, care a venit foarte probabil odată cu acest val."
+    ],
+    [
+     "1847",
+     "Todora și cei trei fii ai ei sunt <b>transferați în colonia Glavan</b>."
+    ],
+    [
+     "1850",
+     "Recensământul din 10 sep 1850 (uezdul Kagul, districtul colonial Bugeacul de Jos) înregistrează încă familia, cu mențiunea \"transferați în colonia Glavan în 1847\". Biserica Sfânta Treime este construită în același an."
+    ],
+    [
+     "1856–1878",
+     "Ca și Glavan, satul trece la Principatul Moldovei (mai târziu România) prin Tratatul de la Paris. În 1861–62, oameni din Staryi Troyan se mută în Tavria (Rusia) și întemeiază satele Andrivka și Troyan."
+    ],
+    [
+     "1878–1991",
+     "Revine la Rusia în 1878; România în 1918–40; Uniunea Sovietică din 1940 până în 1991 (raionul Kiliya)."
+    ],
+    [
+     "azi",
+     "<b>Stari Troyany</b> (Старі Трояни; în găgăuză Eski Troyan), raionul Izmail, regiunea Odesa, Ucraina. Circa 2.200 de locuitori (2001), în mare parte găgăuzi (56%) și bulgari (32%)."
+    ]
+   ],
+   "stNote": "Surse: recensămintele din 1835 și 1850 (fotografii de la locuitorul din Glavan); Wikipedia în bulgară, ucraineană și rusă; mahala.com.ua (2025).",
+   "tlTitle": "Glavan de-a lungul timpului",
+   "tl": [
+    [
+     "până în 1830",
+     "Strămoșii trăiesc în <b>Glavan, în Tracia</b> (regiunea Haskovo; azi comuna Galabovo, provincia Stara Zagora, Bulgaria), sub Imperiul Otoman."
+    ],
+    [
+     "1812",
+     "Rusia anexează Basarabia. Coloniști bulgari se stabilesc acolo, fugind de războaiele ruso-turce (1806–12, 1828–29)."
+    ],
+    [
+     "1830",
+     "Aproximativ 800 de familii părăsesc Glavan din Tracia; doar 167 ajung în Basarabia și întemeiază <b>Glavan(i)</b>. Până în 1835 rămân circa 30–33 de familii (157 persoane); altele sosesc din alte colonii în 1834–1847 (Petko Yanchev din Taraclia; Dobri Gochov în 1845; văduva Todora cu fiii ei Gospodin, Mito și Yanko Doychev Cholakov, probabilul bunic al lui Afanasiy, din colonia bulgară Staryi Troyan în 1847; vezi mai jos). Familiile care s-au întors începând din 1834 au întemeiat un al treilea Glavan lângă Silistra."
+    ],
+    [
+     "1830–1917",
+     "<b>Imperiul Rus</b> (cu excepția anilor 1856–1878): Glavan este o colonie bulgară (\"coloniști de peste Dunăre\"), la început în districtul colonial Bugeacul de Jos, mai târziu în uezdul Akkerman. Biserica Înălțării din 1838. Registre în limba rusă; recensăminte de revizie (revizskie skazki) în 1835, 1850 și 1859."
+    ],
+    [
+     "1856–1878",
+     "Prin Tratatul de la Paris, sudul Basarabiei, inclusiv Glavan, trece la <b>Principatul Moldovei</b> (mai târziu România). Registrele au titluri în română scrise cu alfabet chirilic, ca botezul lui Ivan Ivanov din 1861. În 1878 zona revine la Rusia."
+    ],
+    [
+     "1861",
+     "19 oct: nașterea lui <b>Ioann (Ivan Ivanov Cholak)</b>, fiul lui Yanko Doychev Cholakov și al Stefanidei; nași din familia Arabadzhi, care l-a botezat apoi și pe João în 1912. Registrul are titluri în română scrise cu alfabet chirilic (\"Акондичий де метрик пе анул 1861\", Akondichii de metrik pe anul 1861: \"registru de botezuri pe anul 1861\")."
+    ],
+    [
+     "1909–1916",
+     "Afanasiy se căsătorește cu Anastasia (Hristina) Nikolaeva Topal (26 oct 1909); fiul lor <b>Ioann (João)</b> se naște la 1 mar 1912. Listele de spovedanie din 1911 și 1916 arată trei generații într-o singură gospodărie: Ivan Ivanov și Anna, Afanasiy și Hristina, și micul Ioann."
+    ],
+    [
+     "1918–1940",
+     "<b>Regatul României</b>: Basarabia se unește cu România (județul Cetatea Albă). De aceea înregistrările din 1919–1922 sunt în română."
+    ],
+    [
+     "1926",
+     "Familia lui Afanasiy, cu părinții săi Ivan și Anna, emigrează în <b>Brazilia</b>: pașaport românesc eliberat la București (25 noi 1925), viză braziliană la Viena (9 dec), plecare din Trieste pe <i>Atlanta</i> (12 dec 1925) și sosire la Santos la 5 ian 1926. Călătoresc opt persoane: Ivan (\"Joan, 64\"), Anna (63), Afanasiy (38), Matrona (31), João (13), fiica vitregă Eufrosinia Gulova (10), Sofia (3) și Anna (1). În emigrarea subvenționată din 1925–26 (circa 10.000 de bulgari și găgăuzi din Basarabia), fiecare familie trebuia să aibă un fiu necăsătorit de 10 până la 14 ani; cu pașapoarte românești, ei erau înregistrați ca \"români\". Familia se stabilește în Vila Prudente, São Paulo. Un Ivan Cholak apare în colonia Nova Bessarábia, Santo Anastácio, în 1928–29 (curiozitate: nimic nu dovedește că este același om)."
+    ],
+    [
+     "1940–1991",
+     "<b>Uniunea Sovietică</b> (RSS Ucraineană), cu ocupație românească în 1941–44."
+    ],
+    [
+     "din 1991",
+     "<b>Ucraina</b>: satul se numește Hlavani, azi în raionul Bolhrad (raionul Artsyz până în 2020), regiunea Odesa."
+    ]
+   ],
+   "tlNote": "Etichetele colorate de la fiecare persoană arată țările în care a trăit. O etichetă punctată înseamnă probabil."
+  }
+ },
+ "NEWS_UI": {
+  "pt": {
+   "more": "Novidades anteriores",
+   "btn": "Novidades",
+   "title": "Últimas descobertas",
+   "tag": "NOVO",
+   "all": "Todas as novidades ↓",
+   "go": "Ver na árvore",
+   "close": "Fechar"
+  },
+  "en": {
+   "more": "Earlier news",
+   "btn": "News",
+   "title": "Latest discoveries",
+   "tag": "NEW",
+   "all": "All news ↓",
+   "go": "Show in tree",
+   "close": "Close"
+  },
+  "uk": {
+   "more": "Попередні новини",
+   "btn": "Новини",
+   "title": "Останні відкриття",
+   "tag": "НОВЕ",
+   "all": "Усі новини ↓",
+   "go": "Показати на дереві",
+   "close": "Закрити"
+  },
+  "bg": {
+   "more": "По-стари новини",
+   "btn": "Новини",
+   "title": "Последни открития",
+   "tag": "НОВО",
+   "all": "Всички новини ↓",
+   "go": "Покажи в дървото",
+   "close": "Затвори"
+  },
+  "ro": {
+   "more": "Noutăți anterioare",
+   "btn": "Noutăți",
+   "title": "Ultimele descoperiri",
+   "tag": "NOU",
+   "all": "Toate noutățile ↓",
+   "go": "Arată în arbore",
+   "close": "Închide"
+  }
+ },
+ "MAP_UI": {
+  "pt": {
+   "title": "O caminho da família: dos Bálcãs ao Brasil",
+   "p1": "1 · Dos Bálcãs à Bessarábia e a Trieste (c. 1830–1925)",
+   "p2": "2 · A travessia: Trieste → Santos (12 dez 1925 – 5 jan 1926)",
+   "origin": [
+    "Bulgária otomana?",
+    "origem provável, antes de 1830"
+   ],
+   "glavanT": [
+    "Glavan (Trácia)",
+    "origem dos outros ramos de Glavan"
+   ],
+   "staryi": [
+    "Staryi Troyan",
+    "1835: família 113 · até 1847"
+   ],
+   "glavan": [
+    "Glavan",
+    "1847–1925"
+   ],
+   "buc": [
+    "Bucareste",
+    "passaporte, 25 nov 1925"
+   ],
+   "vie": [
+    "Viena",
+    "visto brasileiro, 9 dez 1925"
+   ],
+   "tri": [
+    "Trieste",
+    "navio Atlanta, 12 dez 1925"
+   ],
+   "santos": [
+    "Santos",
+    "chegada, 5 jan 1926"
+   ],
+   "sp": [
+    "São Paulo",
+    "Vila Prudente"
+   ],
+   "c1": {
+    "ro": "Romênia",
+    "bg": "Bulgária",
+    "ua": "Ucrânia",
+    "md": "Moldávia",
+    "rs": "Sérvia",
+    "hu": "Hungria",
+    "at": "Áustria",
+    "it": "Itália",
+    "bs": "Mar Negro",
+    "ad": "Mar Adriático"
+   },
+   "c2": {
+    "br": "Brasil",
+    "af": "África",
+    "eu": "Europa",
+    "atl": "Oceano Atlântico",
+    "med": "Mediterrâneo"
+   },
+   "leg": [
+    "migração provável (c. 1830)",
+    "mudança para Glavan (1847)",
+    "viagem de trem (1925)",
+    "rota aproximada do navio",
+    "depois da chegada"
+   ],
+   "note": "Fronteiras de hoje (Natural Earth). A origem exata da família de Doycho nos Bálcãs é desconhecida; o trajeto até Staryi Troyan e a rota do navio são aproximados."
+  },
+  "en": {
+   "title": "The family's journey: from the Balkans to Brazil",
+   "p1": "1 · From the Balkans to Bessarabia and Trieste (c. 1830–1925)",
+   "p2": "2 · The crossing: Trieste → Santos (12 Dec 1925 – 5 Jan 1926)",
+   "origin": [
+    "Ottoman Bulgaria?",
+    "probable origin, before 1830"
+   ],
+   "glavanT": [
+    "Glavan (Thrace)",
+    "origin of the other Glavan branches"
+   ],
+   "staryi": [
+    "Staryi Troyan",
+    "1835: family 113 · until 1847"
+   ],
+   "glavan": [
+    "Glavan",
+    "1847–1925"
+   ],
+   "buc": [
+    "Bucharest",
+    "passport, 25 Nov 1925"
+   ],
+   "vie": [
+    "Vienna",
+    "Brazilian visa, 9 Dec 1925"
+   ],
+   "tri": [
+    "Trieste",
+    "SS Atlanta, 12 Dec 1925"
+   ],
+   "santos": [
+    "Santos",
+    "arrival, 5 Jan 1926"
+   ],
+   "sp": [
+    "São Paulo",
+    "Vila Prudente"
+   ],
+   "c1": {
+    "ro": "Romania",
+    "bg": "Bulgaria",
+    "ua": "Ukraine",
+    "md": "Moldova",
+    "rs": "Serbia",
+    "hu": "Hungary",
+    "at": "Austria",
+    "it": "Italy",
+    "bs": "Black Sea",
+    "ad": "Adriatic Sea"
+   },
+   "c2": {
+    "br": "Brazil",
+    "af": "Africa",
+    "eu": "Europe",
+    "atl": "Atlantic Ocean",
+    "med": "Mediterranean"
+   },
+   "leg": [
+    "probable migration (c. 1830)",
+    "move to Glavan (1847)",
+    "train journey (1925)",
+    "approximate route of the ship",
+    "after arrival"
+   ],
+   "note": "Today's borders (Natural Earth). The exact Balkan origin of Doycho's family is unknown; the way to Staryi Troyan and the ship's route are approximate."
+  },
+  "uk": {
+   "title": "Шлях родини: від Балкан до Бразилії",
+   "p1": "1 · Від Балкан до Бессарабії і Трієста (бл. 1830–1925)",
+   "p2": "2 · Переїзд: Трієст → Сантус (12 грудня 1925 – 5 січня 1926)",
+   "origin": [
+    "Османська Болгарія?",
+    "імовірне походження, до 1830"
+   ],
+   "glavanT": [
+    "Главан (Фракія)",
+    "звідси інші гілки Главані"
+   ],
+   "staryi": [
+    "Старий Троян",
+    "1835: родина 113 · до 1847"
+   ],
+   "glavan": [
+    "Главань",
+    "1847–1925"
+   ],
+   "buc": [
+    "Бухарест",
+    "паспорт, 25.11.1925"
+   ],
+   "vie": [
+    "Відень",
+    "бразильська віза, 9.12.1925"
+   ],
+   "tri": [
+    "Трієст",
+    "пароплав «Atlanta», 12.12.1925"
+   ],
+   "santos": [
+    "Сантус",
+    "прибуття, 5.01.1926"
+   ],
+   "sp": [
+    "Сан-Паулу",
+    "Віла-Пруденті"
+   ],
+   "c1": {
+    "ro": "Румунія",
+    "bg": "Болгарія",
+    "ua": "Україна",
+    "md": "Молдова",
+    "rs": "Сербія",
+    "hu": "Угорщина",
+    "at": "Австрія",
+    "it": "Італія",
+    "bs": "Чорне море",
+    "ad": "Адріатичне море"
+   },
+   "c2": {
+    "br": "Бразилія",
+    "af": "Африка",
+    "eu": "Європа",
+    "atl": "Атлантичний океан",
+    "med": "Середземне море"
+   },
+   "leg": [
+    "імовірна міграція (бл. 1830)",
+    "переселення до Главані (1847)",
+    "подорож потягом (1925)",
+    "приблизний маршрут пароплава",
+    "після прибуття"
+   ],
+   "note": "Сучасні кордони (Natural Earth). Точне балканське походження родини Дойчо невідоме; шлях до Старого Трояна і маршрут пароплава приблизні."
+  },
+  "bg": {
+   "title": "Пътят на семейството: от Балканите до Бразилия",
+   "p1": "1 · От Балканите до Бесарабия и Триест (ок. 1830–1925)",
+   "p2": "2 · Пътуването: Триест → Сантос (12 декември 1925 – 5 януари 1926)",
+   "origin": [
+    "Османска България?",
+    "вероятен произход, преди 1830"
+   ],
+   "glavanT": [
+    "Главан (Тракия)",
+    "оттук другите родове на Главан"
+   ],
+   "staryi": [
+    "Стари Троян",
+    "1835: семейство 113 · до 1847"
+   ],
+   "glavan": [
+    "Главан",
+    "1847–1925"
+   ],
+   "buc": [
+    "Букурещ",
+    "паспорт, 25.11.1925"
+   ],
+   "vie": [
+    "Виена",
+    "бразилска виза, 9.12.1925"
+   ],
+   "tri": [
+    "Триест",
+    "параход „Atlanta“, 12.12.1925"
+   ],
+   "santos": [
+    "Сантос",
+    "пристигане, 5.01.1926"
+   ],
+   "sp": [
+    "Сао Пауло",
+    "Вила Пруденте"
+   ],
+   "c1": {
+    "ro": "Румъния",
+    "bg": "България",
+    "ua": "Украйна",
+    "md": "Молдова",
+    "rs": "Сърбия",
+    "hu": "Унгария",
+    "at": "Австрия",
+    "it": "Италия",
+    "bs": "Черно море",
+    "ad": "Адриатическо море"
+   },
+   "c2": {
+    "br": "Бразилия",
+    "af": "Африка",
+    "eu": "Европа",
+    "atl": "Атлантически океан",
+    "med": "Средиземно море"
+   },
+   "leg": [
+    "вероятна миграция (ок. 1830)",
+    "преселване в Главан (1847)",
+    "пътуване с влак (1925)",
+    "приблизителен маршрут на парахода",
+    "след пристигането"
+   ],
+   "note": "Днешни граници (Natural Earth). Точният балкански произход на семейството на Дойчо е неизвестен; пътят до Стари Троян и маршрутът на парахода са приблизителни."
+  },
+  "ro": {
+   "title": "Călătoria familiei: din Balcani în Brazilia",
+   "p1": "1 · Din Balcani în Basarabia și Trieste (c. 1830–1925)",
+   "p2": "2 · Traversarea: Trieste → Santos (12 dec 1925 – 5 ian 1926)",
+   "origin": [
+    "Bulgaria otomană?",
+    "origine probabilă, înainte de 1830"
+   ],
+   "glavanT": [
+    "Glavan (Tracia)",
+    "originea celorlalte ramuri din Glavan"
+   ],
+   "staryi": [
+    "Staryi Troyan",
+    "1835: familia 113 · până în 1847"
+   ],
+   "glavan": [
+    "Glavan",
+    "1847–1925"
+   ],
+   "buc": [
+    "București",
+    "pașaport, 25 noi 1925"
+   ],
+   "vie": [
+    "Viena",
+    "viză braziliană, 9 dec 1925"
+   ],
+   "tri": [
+    "Trieste",
+    "SS Atlanta, 12 dec 1925"
+   ],
+   "santos": [
+    "Santos",
+    "sosire, 5 ian 1926"
+   ],
+   "sp": [
+    "São Paulo",
+    "Vila Prudente"
+   ],
+   "c1": {
+    "ro": "România",
+    "bg": "Bulgaria",
+    "ua": "Ucraina",
+    "md": "Moldova",
+    "rs": "Serbia",
+    "hu": "Ungaria",
+    "at": "Austria",
+    "it": "Italia",
+    "bs": "Marea Neagră",
+    "ad": "Marea Adriatică"
+   },
+   "c2": {
+    "br": "Brazilia",
+    "af": "Africa",
+    "eu": "Europa",
+    "atl": "Oceanul Atlantic",
+    "med": "Marea Mediterană"
+   },
+   "leg": [
+    "migrație probabilă (c. 1830)",
+    "mutarea la Glavan (1847)",
+    "călătorie cu trenul (1925)",
+    "traseul aproximativ al vaporului",
+    "după sosire"
+   ],
+   "note": "Granițele de azi (Natural Earth). Originea exactă din Balcani a familiei lui Doycho este necunoscută; drumul spre Staryi Troyan și traseul vaporului sunt aproximative."
+  }
+ }
+}

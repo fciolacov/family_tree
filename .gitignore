@@ -6,3 +6,6 @@ Cholak - Family Tree.html
 __pycache__/
 *.pyc
 build/
+
+# Private overlay for the full tree page (living people): kept local only
+private/

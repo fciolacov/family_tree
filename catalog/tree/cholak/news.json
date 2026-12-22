@@ -1,0 +1,225 @@
+[
+ {
+  "id": "census-1859",
+  "date": "2026-12-21",
+  "ids": [
+   "topal",
+   "kosta",
+   "yanitopal",
+   "koya",
+   "velcho",
+   "todor",
+   "topalsibs",
+   "topalcous",
+   "yanko",
+   "dimyanko",
+   "filip",
+   "dimtopal",
+   "uncles",
+   "vasmorak"
+  ],
+  "title": {
+   "pt": "Censo de 1859 e batismos de 1850: a família Topal e um irmão de Ivan",
+   "en": "1859 census and 1850 baptisms: the Topal family and a brother of Ivan",
+   "uk": "Перепис 1859 року і хрещення 1850 року: родина Топал і брат Івана",
+   "bg": "Преброяване от 1859 г. и кръщения от 1850 г.: семейство Топал и брат на Иван",
+   "ro": "Recensământul din 1859 și botezurile din 1850: familia Topal și un frate al lui Ivan"
+  },
+  "text": {
+   "pt": "Um amigo na Bulgária enviou páginas do censo de Glavan de 1859 e do livro de batismos de 1850. <b>Nikolai Topal</b> nasceu em 1 dez 1850, filho de Kosta (Konstantin) Yanev Topal e Doika Dimitrieva; é o único Nikolai Topal da aldeia em 1859 e muito provavelmente o pai de Anastasia. A árvore agora mostra toda a família Topal: Yani († 1854), os quatro filhos dele e os irmãos e primos de Nikolai. Yanko Doychev Cholakov teve um filho, <b>Dimitriy</b> (n. 18 out 1850), provável irmão mais velho de Ivan Ivanov. E nos Morak de 1859 não há nenhum Vasiliy: o pai de Matrona é mais provavelmente neto de Georgi Draganov.",
+   "en": "A friend in Bulgaria sent pages of the 1859 Glavan census and of the 1850 baptism register. <b>Nikolai Topal</b> was born on 1 Dec 1850, son of Kosta (Konstantin) Yanev Topal and Doika Dimitrieva; he is the only Nikolai Topal in the village in 1859 and very probably Anastasia's father. The tree now shows the whole Topal family: Yani (d. 1854), his four sons, and Nikolai's siblings and cousins. Yanko Doychev Cholakov had a son, <b>Dimitriy</b> (b. 18 Oct 1850), probably Ivan Ivanov's elder brother. And the 1859 Morak family has no Vasiliy: Matrona's father is more probably a grandson of Georgi Draganov.",
+   "uk": "Друг у Болгарії надіслав сторінки перепису Главані 1859 року та книги хрещень 1850 року. <b>Микола Топал</b> народився 1 грудня 1850 року, син Коста (Костянтина) Янева Топала і Дойки Димитрієвої; він єдиний Микола Топал у селі 1859 року і дуже ймовірно батько Анастасії. Тепер дерево показує всю родину Топал: Яні (пом. 1854), його чотирьох синів, а також братів, сестер і двоюрідних братів та сестер Миколи. У Янка Дойчева Чолакова був син <b>Димитрій</b> (нар. 18 жовтня 1850), імовірно старший брат Івана Іванова. А в родині Морак 1859 року немає жодного Василя: батько Матрони, імовірніше, онук Георгія Драганова.",
+   "bg": "Приятел в България изпрати страници от преброяването на Главан от 1859 г. и от книгата за кръщенията от 1850 г. <b>Никола Топал</b> е роден на 1 декември 1850 г., син на Коста (Константин) Янев Топал и Дойка Димитриева; той е единственият Никола Топал в селото през 1859 г. и много вероятно бащата на Анастасия. Сега дървото показва цялото семейство Топал: Яни (поч. 1854 г.), четирите му сина, както и братята, сестрите и братовчедите на Никола. Янко Дойчев Чолаков е имал син, <b>Димитър</b> (род. 18 октомври 1850 г.), вероятно по-големия брат на Иван Иванов. А в семейство Морак през 1859 г. няма никакъв Васил: бащата на Матрона е по-вероятно внук на Георги Драганов.",
+   "ro": "Un prieten din Bulgaria a trimis pagini din recensământul din Glavan din 1859 și din registrul de botezuri din 1850. <b>Nikolai Topal</b> s-a născut la 1 dec 1850, fiul lui Kosta (Konstantin) Yanev Topal și al Doikăi Dimitrieva; este singurul Nikolai Topal din sat în 1859 și foarte probabil tatăl Anastasiei. Arborele arată acum întreaga familie Topal: Yani (d. 1854), cei patru fii ai lui, precum și frații, surorile și verii lui Nikolai. Yanko Doychev Cholakov a avut un fiu, <b>Dimitriy</b> (n. 18 oct 1850), probabil fratele mai mare al lui Ivan Ivanov. Iar în familia Morak din 1859 nu există niciun Vasiliy: tatăl Matronei este mai probabil nepotul lui Georgi Draganov."
+  }
+ },
+ {
+  "id": "map-romanian",
+  "date": "2026-12-20",
+  "ids": [
+   "ivan"
+  ],
+  "title": {
+   "pt": "Mapa interativo e versão em romeno",
+   "en": "Interactive map and a Romanian version",
+   "uk": "Інтерактивна карта і румунська версія",
+   "bg": "Интерактивна карта и румънска версия",
+   "ro": "Hartă interactivă și versiunea în română"
+  },
+  "text": {
+   "pt": "O mapa do caminho da família agora é interativo: zoom, arrastar, fundo de relevo, mapa simples ou satélite, pontos com detalhes e o botão ▶ para animar o trajeto (sem internet, aparece o mapa desenhado). A página ganhou o <b>romeno</b> como quinto idioma. E o Ivan Cholak da colônia Nova Bessarábia (1928–29) saiu do mapa: fica só como curiosidade, sem prova de que seja o nosso Ivan Ivanov.",
+   "en": "The family's journey map is now interactive: zoom, drag, a relief, plain or satellite background, points with details, and the ▶ button to animate the journey (offline, the drawn map is shown). The page now has <b>Romanian</b> as a fifth language. The Ivan Cholak of the Nova Bessarábia colony (1928–29) is off the map: he stays only as a curiosity, with no proof that he is our Ivan Ivanov.",
+   "uk": "Карта шляху родини тепер інтерактивна: масштаб, перетягування, рельєфна, проста або супутникова основа, точки з подробицями і кнопка ▶ для анімації шляху (без інтернету показується намальована карта). Сторінка отримала <b>румунську</b> як п'яту мову. Івана Чолака з колонії Нова Бессарабія (1928–29) прибрано з карти: він лишається лише цікавинкою, без доказів, що це наш Іван Іванов.",
+   "bg": "Картата на пътя на семейството вече е интерактивна: мащаб, влачене, релефна, обикновена или сателитна основа, точки с подробности и бутон ▶ за анимация на пътя (без интернет се показва нарисуваната карта). Страницата има <b>румънски</b> като пети език. Иван Чолак от колонията Нова Бесарабия (1928–29) е махнат от картата: остава само като любопитен факт, без доказателство, че е нашият Иван Иванов.",
+   "ro": "Harta drumului familiei este acum interactivă: zoom, tragere, fundal de relief, hartă simplă sau satelit, puncte cu detalii și butonul ▶ pentru animarea traseului (fără internet apare harta desenată). Pagina are acum <b>româna</b> ca a cincea limbă. Ivan Cholak din colonia Nova Bessarábia (1928–29) a fost scos de pe hartă: rămâne doar o curiozitate, fără dovezi că este Ivan Ivanov al nostru."
+  }
+ },
+ {
+  "id": "topal-morak-cards",
+  "date": "2026-12-20",
+  "ids": [
+   "yanitopal",
+   "koya",
+   "velcho",
+   "todor",
+   "vasmorak",
+   "morakjr",
+   "gospodin",
+   "todora"
+  ],
+  "title": {
+   "pt": "Topal e Morakov na árvore",
+   "en": "Topal and Morakov in the tree",
+   "uk": "Топали і Моракови в дереві",
+   "bg": "Топал и Моракови в дървото",
+   "ro": "Topal și Morakov în arbore"
+  },
+  "text": {
+   "pt": "Três cartões novos a partir do censo de 1850: <b>Yani Gospodinov Topal</b> (n. ~1777, família 5), possível bisavô de Anastasia (hipótese); seus filhos <b>Kosta, Todor, Koya e Velcho</b>, candidatos a pai de Nikolai Topal; e <b>Vasiliy e Fekla Morakov</b>, os pais de Matrona, talvez ligados aos Morak vizinhos dos Cholak. Gospodin e Todora não estão em nenhuma das 101 famílias de 1850. As lacunas abertas ganharam três perguntas novas.",
+   "en": "Three new cards from the 1850 census: <b>Yani Gospodinov Topal</b> (b. ~1777, family 5), possibly Anastasia's great-grandfather (hypothesis); his sons <b>Kosta, Todor, Koya and Velcho</b>, candidates for Nikolai Topal's father; and <b>Vasiliy and Fekla Morakov</b>, Matrona's parents, perhaps linked to the Morak family next door to the Cholaks. Gospodin and Todora are in none of the 101 families of 1850. Three new questions in the open gaps.",
+   "uk": "Три нові картки за переписом 1850 р.: <b>Яні Господінов Топал</b> (нар. бл. 1777, родина 5), можливо, прадід Анастасії (гіпотеза); його сини <b>Коста, Тодор, Коя і Вельчо</b>, кандидати в батьки Миколи Топала; і <b>Василь і Фекла Моракови</b>, батьки Матрони, можливо, пов'язані з родиною Морак, сусідами Чолаків. Господина і Тодори немає в жодній із 101 родини 1850 р. У відкритих питаннях — три нові.",
+   "bg": "Три нови карти от преброяването от 1850 г.: <b>Яни Господинов Топал</b> (род. ок. 1777, семейство 5), може би прадядо на Анастасия (хипотеза); синовете му <b>Коста, Тодор, Коя и Велчо</b>, кандидати за баща на Никола Топал; и <b>Васил и Текла Моракови</b>, родители на Матрона, може би свързани със семейство Морак, съседи на Чолакови. Господин и Тодора не са в нито едно от 101 семейства от 1850 г. В отворените въпроси има три нови.",
+   "ro": "Trei fișe noi din recensământul din 1850: <b>Yani Gospodinov Topal</b> (n. ~1777, familia 5), posibil străbunicul Anastasiei (ipoteză); fiii săi <b>Kosta, Todor, Koya și Velcho</b>, candidați pentru tatăl lui Nikolai Topal; și <b>Vasiliy și Fekla Morakov</b>, părinții Matronei, poate legați de familia Morak, vecinii familiei Cholak. Gospodin și Todora nu apar în niciuna dintre cele 101 familii din 1850. Trei întrebări noi în lacunele deschise."
+  }
+ },
+ {
+  "id": "glavan-1850-full",
+  "date": "2026-12-20",
+  "ids": [
+   "nyagul",
+   "petko",
+   "topal",
+   "moraksr",
+   "morakjr",
+   "matrona"
+  ],
+  "title": {
+   "pt": "O censo de Glavan de 1850 inteiro",
+   "en": "The whole 1850 Glavan census",
+   "uk": "Увесь перепис Главані 1850 р.",
+   "bg": "Цялото преброяване на Главан от 1850 г.",
+   "ro": "Întregul recensământ Glavan din 1850"
+  },
+  "text": {
+   "pt": "O morador de Glavan enviou fotos de todas as páginas (famílias 1–101). A coluna da revisão anterior confirma as idades de 1835 (Prodan 63, Nyagul 21, Petko 45). Correção: a \"família de 18\" de Nyagul era o <b>número</b> da família (7 pessoas). Novidades: as famílias <b>Topal</b> de 1850 (ainda sem Nikolai); na família <b>Morak</b> já há uma <b>Matrona</b> (9 anos), o mesmo nome da Matrona Morakova de 1892; e uma viúva <b>Stoika Chulakova</b> (53, família 38), ainda sem lugar na árvore.",
+   "en": "The Glavan villager sent photos of every page (families 1–101). The previous-revision column confirms the 1835 ages (Prodan 63, Nyagul 21, Petko 45). Correction: Nyagul's \"family of 18\" was the family <b>number</b> (7 people). New: the 1850 <b>Topal</b> households (no Nikolai yet); the <b>Morak</b> family already has a <b>Matrona</b> (9), the same name as Matrona Morakova of 1892; and a widow <b>Stoika Chulakova</b> (53, family 38), not yet placed in the tree.",
+   "uk": "Мешканець Главані надіслав фото всіх сторінок (родини 1–101). Графа попередньої ревізії підтверджує вік 1835 р. (Продан 63, Нягул 21, Петко 45). Виправлення: «родина з 18» Нягула — це <b>номер</b> родини (7 осіб). Нове: родини <b>Топалів</b> 1850 р. (Миколи ще немає); у родині <b>Морак</b> уже є <b>Матрона</b> (9 років) — те саме ім'я, що в Матрони Моракової 1892 р.; і вдова <b>Стойка Чулакова</b> (53, родина 38), ще не розміщена в дереві.",
+   "bg": "Жителят на Главан изпрати снимки на всички страници (семейства 1–101). Колоната на предишната ревизия потвърждава възрастите от 1835 г. (Продан 63, Нягул 21, Петко 45). Поправка: „семейството от 18“ на Нягул е <b>номерът</b> на семейството (7 души). Ново: семействата <b>Топал</b> от 1850 г. (още без Никола); в семейство <b>Морак</b> вече има <b>Матрона</b> (9 г.), същото име като Матрона Моракова от 1892 г.; и вдовица <b>Стойка Чулакова</b> (53, семейство 38), още без място в дървото.",
+   "ro": "Un sătean din Glavan ne-a trimis fotografii ale fiecărei pagini (familiile 1–101). Coloana reviziei anterioare confirmă vârstele din 1835 (Prodan 63, Nyagul 21, Petko 45). Corectură: „familia de 18” a lui Nyagul era <b>numărul</b> familiei (7 persoane). Nou: gospodăriile <b>Topal</b> din 1850 (încă fără Nikolai); familia <b>Morak</b> are deja o <b>Matrona</b> (9), același nume cu Matrona Morakova din 1892; și o văduvă, <b>Stoika Chulakova</b> (53, familia 38), încă neplasată în arbore."
+  }
+ },
+ {
+  "id": "1850-censuses",
+  "date": "2026-12-14",
+  "ids": [
+   "docho0",
+   "todora",
+   "gospodin",
+   "yanko",
+   "mito"
+  ],
+  "title": {
+   "pt": "Censos de 1850: a família de Yanko confirmada",
+   "en": "1850 censuses: Yanko's family confirmed",
+   "uk": "Переписи 1850 р.: родину Янка підтверджено",
+   "bg": "Преброявания от 1850 г.: семейството на Янко е потвърдено",
+   "ro": "Recensămintele din 1850: familia lui Yanko confirmată"
+  },
+  "text": {
+   "pt": "Duas novas fotos do morador de Glavan resolvem a dúvida deixada pelo censo de 1835. O censo de 1850 de Staryi Troyan diz que <b>Gospodin, Mito e Yani Danchov Chulakov</b> foram transferidos para Glavan em 1847, e o de Glavan mostra Mito (31) e Yani (27) Doychev Chulakov vindos de lá. Dancho e Doycho são o mesmo pai, e a mãe de Yanko se chamava <b>Todora</b>.",
+   "en": "Two new photos from the Glavan villager settle the question left by the 1835 census. The 1850 census of Staryi Troyan says <b>Gospodin, Mito and Yani Danchov Chulakov</b> were transferred to Glavan in 1847, and Glavan's shows Mito (31) and Yani (27) Doychev Chulakov arriving from there. Dancho and Doycho are the same father, and Yanko's mother was <b>Todora</b>.",
+   "uk": "Два нові фото від мешканця Главані розв'язують питання, що лишилося після перепису 1835 р. Перепис 1850 р. Старого Трояна каже, що <b>Господина, Міто і Яні Данчових Чулакових</b> перечислено до Главані 1847 р., а перепис Главані показує Міто (31) і Яні (27) Дойчевих Чулакових, які прибули звідти. Данчо і Дойчо — той самий батько, а матір Янка звали <b>Тодора</b>.",
+   "bg": "Две нови снимки от жителя на Главан решават въпроса, оставен от преброяването от 1835 г. Преброяването от 1850 г. на Стари Троян казва, че <b>Господин, Мито и Яни Данчови Чулакови</b> са преселени в Главан през 1847 г., а това на Главан показва Мито (31) и Яни (27) Дойчеви Чулакови, дошли оттам. Данчо и Дойчо са един и същ баща, а майката на Янко се казва <b>Тодора</b>.",
+   "ro": "Două fotografii noi de la un sătean din Glavan lămuresc întrebarea rămasă de la recensământul din 1835. Recensământul din 1850 din Staryi Troyan spune că <b>Gospodin, Mito și Yani Danchov Chulakov</b> au fost transferați la Glavan în 1847, iar cel din Glavan îi arată pe Mito (31) și Yani (27) Doychev Chulakov sosind de acolo. Dancho și Doycho sunt același tată, iar mama lui Yanko era <b>Todora</b>."
+  }
+ },
+ {
+  "id": "1835-census",
+  "date": "2026-12-13",
+  "ids": [
+   "docho0",
+   "yanko"
+  ],
+  "title": {
+   "pt": "Censo de 1835 de Staryi Troyan",
+   "en": "1835 census of Staryi Troyan",
+   "uk": "Перепис 1835 р. колонії Старий Троян",
+   "bg": "Преброяване от 1835 г. на Стари Троян",
+   "ro": "Recensământul din 1835 din Staryi Troyan"
+  },
+  "text": {
+   "pt": "Uma nova foto do morador de Glavan mostra, na colônia de onde Yanko veio, a família 113: <b>Yani Chulakov, 12 anos</b> (n. ~1823), com os irmãos Gospodin e Mito e a mãe viúva Todora. Ali o pai se chama <b>Dancho</b>, não Doycho; os censos de 1850 confirmaram depois que é o nosso Yanko.",
+   "en": "A new photo from the Glavan villager shows, in the colony Yanko came from, family 113: <b>Yani Chulakov, aged 12</b> (b. ~1823), with his brothers Gospodin and Mito and their widowed mother Todora. There the father is called <b>Dancho</b>, not Doycho; the 1850 censuses later confirmed that he is our Yanko.",
+   "uk": "Нове фото від мешканця Главані показує в колонії, звідки прийшов Янко, родину 113: <b>Яні Чулаков, 12 років</b> (нар. бл. 1823), з братами Господином і Міто та матір'ю-вдовою Тодорою. Там батька звуть <b>Данчо</b>, а не Дойчо; переписи 1850 р. згодом підтвердили, що це наш Янко.",
+   "bg": "Нова снимка от жителя на Главан показва в колонията, от която идва Янко, семейство 113: <b>Яни Чулаков, на 12 години</b> (род. ок. 1823), с братята си Господин и Мито и овдовялата им майка Тодора. Там бащата се казва <b>Данчо</b>, а не Дойчо; преброяванията от 1850 г. по-късно потвърдиха, че това е нашият Янко.",
+   "ro": "O fotografie nouă de la un sătean din Glavan arată, în colonia din care venea Yanko, familia 113: <b>Yani Chulakov, în vârstă de 12 ani</b> (n. ~1823), cu frații săi Gospodin și Mito și mama lor văduvă Todora. Acolo tatăl se numește <b>Dancho</b>, nu Doycho; recensămintele din 1850 au confirmat ulterior că el este Yanko al nostru."
+  }
+ },
+ {
+  "id": "1861-baptism",
+  "date": "2026-12",
+  "ids": [
+   "yanko",
+   "ivan"
+  ],
+  "title": {
+   "pt": "Batismo de 1861 e censo de 1850",
+   "en": "1861 baptism and 1850 census",
+   "uk": "Хрещення 1861 р. і перепис 1850 р.",
+   "bg": "Кръщение от 1861 г. и преброяване от 1850 г.",
+   "ro": "Botezul din 1861 și recensământul din 1850"
+  },
+  "text": {
+   "pt": "Ioann, nascido em 19 out 1861, filho de <b>Yanko (Ioann) Doychev Cholakov</b>: muito provavelmente Ivan Ivanov, o pai de Afanasiy. Yanko veio de Staryi Troyan para Glavan em 1847.",
+   "en": "Ioann, born 19 Oct 1861, son of <b>Yanko (Ioann) Doychev Cholakov</b>: very probably Ivan Ivanov, Afanasiy's father. Yanko moved from Staryi Troyan to Glavan in 1847.",
+   "uk": "Іоанн, народжений 19 жовтня 1861 р., син <b>Янка (Іоанна) Дойчева Чолакова</b>: дуже ймовірно, Іван Іванов, батько Афанасія. Янко переселився зі Старого Трояна до Главані 1847 р.",
+   "bg": "Йоан, роден на 19 октомври 1861 г., син на <b>Янко (Йоан) Дойчев Чолаков</b>: много вероятно Иван Иванов, бащата на Атанас. Янко се преселва от Стари Троян в Главан през 1847 г.",
+   "ro": "Ioann, născut la 19 oct 1861, fiul lui <b>Yanko (Ioann) Doychev Cholakov</b>: foarte probabil Ivan Ivanov, tatăl lui Afanasiy. Yanko s-a mutat din Staryi Troyan la Glavan în 1847."
+  }
+ },
+ {
+  "id": "confession-lists",
+  "date": "2026-12",
+  "ids": [
+   "ivan",
+   "anna1",
+   "afanasiy"
+  ],
+  "title": {
+   "pt": "Róis de confissão de 1911 e 1916",
+   "en": "Confession lists of 1911 and 1916",
+   "uk": "Сповідні відомості 1911 і 1916 рр.",
+   "bg": "Изповедни ведомости от 1911 и 1916 г.",
+   "ro": "Listele de spovedanie din 1911 și 1916"
+  },
+  "text": {
+   "pt": "Afanasiy aparece na casa de <b>Ivan Ivanov Cholak e Anna Afanasieva</b>, com as idades certas nos dois anos: isso prova quem eram os pais dele.",
+   "en": "Afanasiy appears in the household of <b>Ivan Ivanov Cholak and Anna Afanasieva</b>, with the right ages in both years: this proves who his parents were.",
+   "uk": "Афанасій записаний у господарстві <b>Івана Іванова Чолака і Анни Афанасіївни</b>, з правильним віком в обох роках: це доводить, хто були його батьки.",
+   "bg": "Атанас е записан в домакинството на <b>Иван Иванов Чолак и Анна Афанасиева</b>, с точната възраст и в двете години: това доказва кои са родителите му.",
+   "ro": "Afanasiy apare în gospodăria lui <b>Ivan Ivanov Cholak și Anna Afanasieva</b>, cu vârstele corecte în ambii ani: aceasta dovedește cine erau părinții lui."
+  }
+ },
+ {
+  "id": "brazil-records",
+  "date": "2026-12",
+  "ids": [
+   "afanasiy",
+   "matrona"
+  ],
+  "title": {
+   "pt": "Registros brasileiros (Arquivo Nacional)",
+   "en": "Brazilian records (Arquivo Nacional)",
+   "uk": "Бразильські документи (Arquivo Nacional)",
+   "bg": "Бразилски документи (Arquivo Nacional)",
+   "ro": "Documente braziliene (Arquivo Nacional)"
+  },
+  "text": {
+   "pt": "A ficha de 1939 de Afanasiy dá o nascimento em 12 ago 1887 e os pais \"João e Ana\"; a de Matrona prova que ela era filha de Vasile e Fekla Moracov.",
+   "en": "Afanasiy's 1939 registration gives his birth as 12 Aug 1887 and his parents as \"João and Ana\"; Matrona's proves she was the daughter of Vasile and Fekla Moracov.",
+   "uk": "Реєстраційна картка Афанасія 1939 р. дає дату народження 12 серпня 1887 р. і батьків «Жуан і Ана»; картка Матрони доводить, що вона донька Василя і Фекли Моракових.",
+   "bg": "Регистрационната карта на Атанас от 1939 г. дава раждане на 12 август 1887 г. и родители „Жоао и Ана“; тази на Матрона доказва, че е дъщеря на Василе и Фекла Моракови.",
+   "ro": "Registrul din 1939 al lui Afanasiy indică nașterea lui la 12 aug 1887 și părinții lui ca \"João e Ana\"; cel al Matronei dovedește că era fiica lui Vasile și Fekla Moracov."
+  }
+ }
+]

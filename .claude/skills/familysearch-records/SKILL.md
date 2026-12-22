@@ -77,3 +77,10 @@ It returns the matching entries transcribed and translated, plus a list of pages
 - Separate **proven** facts (stated in a record), **probable** ones (consistent ages or names) and **hypotheses**.
 - Record negative results too ("1913–1922 marriages read: no X"). They save future sessions from repeating the work.
 - Update the task's CHECKED list and handoff file before ending.
+
+## 7. Bringing findings into the tree
+
+The tree pages are generated from JSON: **never edit `Cholak - Family Tree (public).html` or `Cholak - Family Tree.html`**.
+Use the `family-site` skill (`.claude/skills/family-site/SKILL.md`). It has the files, the data format, the content
+rules (every proven person gets a card of their own, group cards only for unproven people, the folded news panel,
+all 5 languages, living people only in the private overlay) and the build-and-check workflow.

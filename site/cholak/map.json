@@ -1,0 +1,1453 @@
+{
+ "PLACES": [
+  {
+   "id": "glavanT",
+   "u": {
+    "pt": [
+     "bg",
+     "Главан (област Стара Загора)"
+    ],
+    "en": [
+     "bg",
+     "Главан (област Стара Загора)"
+    ],
+    "uk": [
+     "uk",
+     "Главан (Старозагорська область)"
+    ],
+    "bg": [
+     "bg",
+     "Главан (област Стара Загора)"
+    ],
+    "ro": [
+     "ro",
+     "Glavan, Stara Zagora"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Glavan, na Trácia",
+     "Glavan da Trácia",
+     "Glavan (Trácia)"
+    ],
+    "en": [
+     "Glavan, Thrace",
+     "Thracian Glavan",
+     "Glavan (Thrace)"
+    ],
+    "uk": [
+     "Главані у Фракії",
+     "фракійський Главан",
+     "Главан (Фракія)"
+    ],
+    "bg": [
+     "Главан, Тракия",
+     "тракийския Главан",
+     "Главан (Тракия)"
+    ],
+    "ro": [
+     "Glavan, în Tracia",
+     "Glavan din Tracia",
+     "Glavan (Tracia)"
+    ]
+   }
+  },
+  {
+   "id": "glavan",
+   "u": {
+    "pt": [
+     "uk",
+     "Главані"
+    ],
+    "en": [
+     "uk",
+     "Главані"
+    ],
+    "uk": [
+     "uk",
+     "Главані"
+    ],
+    "bg": [
+     "bg",
+     "Главан (Украйна)"
+    ],
+    "ro": [
+     "ro",
+     "Glăvani, Bolgrad"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Glavan(i)",
+     "Glavani",
+     "Hlavani",
+     "Glavan"
+    ],
+    "en": [
+     "Glavan(i)",
+     "Glavani",
+     "Hlavani",
+     "Glavan"
+    ],
+    "uk": [
+     "Главань",
+     "Главані"
+    ],
+    "bg": [
+     "Главани",
+     "Главан(и)",
+     "Главан"
+    ],
+    "ro": [
+     "Glavan(i)",
+     "Glavani",
+     "Hlavani",
+     "Glavan"
+    ]
+   }
+  },
+  {
+   "id": "staryi",
+   "u": {
+    "pt": [
+     "uk",
+     "Старі Трояни"
+    ],
+    "en": [
+     "uk",
+     "Старі Трояни"
+    ],
+    "uk": [
+     "uk",
+     "Старі Трояни"
+    ],
+    "bg": [
+     "bg",
+     "Стари Трояни"
+    ],
+    "ro": [
+     "ro",
+     "Traianu Vechi, Ismail"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Staryi Troyan",
+     "Stari Troyany"
+    ],
+    "en": [
+     "Staryi Troyan",
+     "Stari Troyany"
+    ],
+    "uk": [
+     "Старий Троян",
+     "Старого Трояна",
+     "Старому Трояні",
+     "Старі Трояни"
+    ],
+    "bg": [
+     "Стари Троян",
+     "Стари Трояни"
+    ],
+    "ro": [
+     "Staryi Troyan",
+     "Stari Troyany"
+    ]
+   }
+  },
+  {
+   "id": "taraclia",
+   "u": {
+    "pt": [
+     "pt",
+     "Taraclia"
+    ],
+    "en": [
+     "en",
+     "Taraclia"
+    ],
+    "uk": [
+     "uk",
+     "Тараклія"
+    ],
+    "bg": [
+     "bg",
+     "Тараклия"
+    ],
+    "ro": [
+     "ro",
+     "Taraclia"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Taraclia"
+    ],
+    "en": [
+     "Taraclia"
+    ],
+    "uk": [
+     "Тараклія",
+     "Тараклії"
+    ],
+    "bg": [
+     "Тараклия"
+    ],
+    "ro": [
+     "Taraclia"
+    ]
+   }
+  },
+  {
+   "id": "silistra",
+   "u": {
+    "pt": [
+     "pt",
+     "Silistra"
+    ],
+    "en": [
+     "en",
+     "Silistra"
+    ],
+    "uk": [
+     "uk",
+     "Силістра"
+    ],
+    "bg": [
+     "bg",
+     "Силистра"
+    ],
+    "ro": [
+     "ro",
+     "Silistra"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Silistra"
+    ],
+    "en": [
+     "Silistra"
+    ],
+    "uk": [
+     "Силістра",
+     "Силістри"
+    ],
+    "bg": [
+     "Силистра"
+    ],
+    "ro": [
+     "Silistra"
+    ]
+   }
+  },
+  {
+   "id": "haskovo",
+   "u": {
+    "pt": [
+     "pt",
+     "Haskovo"
+    ],
+    "en": [
+     "en",
+     "Haskovo"
+    ],
+    "uk": [
+     "uk",
+     "Хасково"
+    ],
+    "bg": [
+     "bg",
+     "Хасково"
+    ],
+    "ro": [
+     "ro",
+     "Haskovo"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Haskovo"
+    ],
+    "en": [
+     "Haskovo"
+    ],
+    "uk": [
+     "Хасково",
+     "Хасківський край"
+    ],
+    "bg": [
+     "Хасково",
+     "Хасковско"
+    ],
+    "ro": [
+     "Haskovo"
+    ]
+   }
+  },
+  {
+   "id": "galabovo",
+   "u": {
+    "pt": [
+     "pt",
+     "Galabovo"
+    ],
+    "en": [
+     "en",
+     "Galabovo"
+    ],
+    "uk": [
+     "uk",
+     "Гилибово"
+    ],
+    "bg": [
+     "bg",
+     "Гълъбово"
+    ],
+    "ro": [
+     "ro",
+     "Gălăbovo, Bulgaria"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Galabovo"
+    ],
+    "en": [
+     "Galabovo"
+    ],
+    "uk": [
+     "Гилибово"
+    ],
+    "bg": [
+     "Гълъбово"
+    ],
+    "ro": [
+     "Galabovo"
+    ]
+   }
+  },
+  {
+   "id": "stara",
+   "u": {
+    "pt": [
+     "pt",
+     "Stara Zagora"
+    ],
+    "en": [
+     "en",
+     "Stara Zagora"
+    ],
+    "uk": [
+     "uk",
+     "Стара Загора"
+    ],
+    "bg": [
+     "bg",
+     "Стара Загора"
+    ],
+    "ro": [
+     "ro",
+     "Stara Zagora"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Stara Zagora"
+    ],
+    "en": [
+     "Stara Zagora"
+    ],
+    "uk": [
+     "Стара Загора"
+    ],
+    "bg": [
+     "Стара Загора"
+    ],
+    "ro": [
+     "Stara Zagora"
+    ]
+   }
+  },
+  {
+   "id": "akkerman",
+   "u": {
+    "pt": [
+     "pt",
+     "Bilhorod-Dnistrovsky"
+    ],
+    "en": [
+     "en",
+     "Bilhorod-Dnistrovskyi"
+    ],
+    "uk": [
+     "uk",
+     "Білгород-Дністровський"
+    ],
+    "bg": [
+     "bg",
+     "Белгород Днестровски"
+    ],
+    "ro": [
+     "ro",
+     "Cetatea Albă"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Akkerman",
+     "Cetatea Albă"
+    ],
+    "en": [
+     "Akkerman",
+     "Cetatea Albă"
+    ],
+    "uk": [
+     "Аккерман",
+     "Акерман",
+     "Четатя-Албе"
+    ],
+    "bg": [
+     "Акерман",
+     "Четатя Албъ"
+    ],
+    "ro": [
+     "Akkerman",
+     "Cetatea Albă"
+    ]
+   }
+  },
+  {
+   "id": "bolhrad",
+   "u": {
+    "pt": [
+     "pt",
+     "Bolhrad"
+    ],
+    "en": [
+     "en",
+     "Bolhrad"
+    ],
+    "uk": [
+     "uk",
+     "Болград"
+    ],
+    "bg": [
+     "bg",
+     "Болград"
+    ],
+    "ro": [
+     "ro",
+     "Bolgrad"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Bolhrad"
+    ],
+    "en": [
+     "Bolhrad"
+    ],
+    "uk": [
+     "Болград"
+    ],
+    "bg": [
+     "Болград"
+    ],
+    "ro": [
+     "Bolhrad"
+    ]
+   }
+  },
+  {
+   "id": "artsyz",
+   "u": {
+    "pt": [
+     "pt",
+     "Artsyz"
+    ],
+    "en": [
+     "en",
+     "Artsyz"
+    ],
+    "uk": [
+     "uk",
+     "Арциз"
+    ],
+    "bg": [
+     "bg",
+     "Арциз"
+    ],
+    "ro": [
+     "ro",
+     "Arciz"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Artsyz"
+    ],
+    "en": [
+     "Artsyz"
+    ],
+    "uk": [
+     "Арциз"
+    ],
+    "bg": [
+     "Арциз"
+    ],
+    "ro": [
+     "Artsyz"
+    ]
+   }
+  },
+  {
+   "id": "odesa",
+   "u": {
+    "pt": [
+     "pt",
+     "Odessa"
+    ],
+    "en": [
+     "en",
+     "Odesa"
+    ],
+    "uk": [
+     "uk",
+     "Одеса"
+    ],
+    "bg": [
+     "bg",
+     "Одеса"
+    ],
+    "ro": [
+     "ro",
+     "Odesa"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Odessa",
+     "Odesa"
+    ],
+    "en": [
+     "Odesa",
+     "Odessa"
+    ],
+    "uk": [
+     "Одеса"
+    ],
+    "bg": [
+     "Одеса"
+    ],
+    "ro": [
+     "Odesa",
+     "Odessa"
+    ]
+   }
+  },
+  {
+   "id": "kiliya",
+   "u": {
+    "pt": [
+     "pt",
+     "Kiliia"
+    ],
+    "en": [
+     "en",
+     "Kiliia"
+    ],
+    "uk": [
+     "uk",
+     "Кілія"
+    ],
+    "bg": [
+     "bg",
+     "Килия"
+    ],
+    "ro": [
+     "ro",
+     "Chilia Nouă"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Kiliya",
+     "Kiliia"
+    ],
+    "en": [
+     "Kiliya",
+     "Kiliia"
+    ],
+    "uk": [
+     "Кілія",
+     "Кілії"
+    ],
+    "bg": [
+     "Килия"
+    ],
+    "ro": [
+     "Kiliya",
+     "Kiliia"
+    ]
+   }
+  },
+  {
+   "id": "izmail",
+   "u": {
+    "pt": [
+     "pt",
+     "Izmail"
+    ],
+    "en": [
+     "en",
+     "Izmail"
+    ],
+    "uk": [
+     "uk",
+     "Ізмаїл"
+    ],
+    "bg": [
+     "bg",
+     "Измаил"
+    ],
+    "ro": [
+     "ro",
+     "Ismail"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Izmail"
+    ],
+    "en": [
+     "Izmail"
+    ],
+    "uk": [
+     "Ізмаїл"
+    ],
+    "bg": [
+     "Измаил"
+    ],
+    "ro": [
+     "Izmail"
+    ]
+   }
+  },
+  {
+   "id": "cahul",
+   "u": {
+    "pt": [
+     "pt",
+     "Cahul"
+    ],
+    "en": [
+     "en",
+     "Cahul"
+    ],
+    "uk": [
+     "uk",
+     "Кагул"
+    ],
+    "bg": [
+     "bg",
+     "Кахул"
+    ],
+    "ro": [
+     "ro",
+     "Cahul"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Kagul"
+    ],
+    "en": [
+     "Kagul"
+    ],
+    "uk": [],
+    "bg": [],
+    "ro": [
+     "Kagul"
+    ]
+   }
+  },
+  {
+   "id": "bucharest",
+   "u": {
+    "pt": [
+     "pt",
+     "Bucareste"
+    ],
+    "en": [
+     "en",
+     "Bucharest"
+    ],
+    "uk": [
+     "uk",
+     "Бухарест"
+    ],
+    "bg": [
+     "bg",
+     "Букурещ"
+    ],
+    "ro": [
+     "ro",
+     "București"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Bucareste"
+    ],
+    "en": [
+     "Bucharest"
+    ],
+    "uk": [
+     "Бухаресті",
+     "Бухарест"
+    ],
+    "bg": [
+     "Букурещ"
+    ],
+    "ro": [
+     "București"
+    ]
+   }
+  },
+  {
+   "id": "vienna",
+   "u": {
+    "pt": [
+     "pt",
+     "Viena"
+    ],
+    "en": [
+     "en",
+     "Vienna"
+    ],
+    "uk": [
+     "uk",
+     "Відень"
+    ],
+    "bg": [
+     "bg",
+     "Виена"
+    ],
+    "ro": [
+     "ro",
+     "Viena"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Viena"
+    ],
+    "en": [
+     "Vienna"
+    ],
+    "uk": [
+     "Відні",
+     "Відень"
+    ],
+    "bg": [
+     "Виена"
+    ],
+    "ro": [
+     "Viena"
+    ]
+   }
+  },
+  {
+   "id": "trieste",
+   "u": {
+    "pt": [
+     "pt",
+     "Trieste"
+    ],
+    "en": [
+     "en",
+     "Trieste"
+    ],
+    "uk": [
+     "uk",
+     "Трієст"
+    ],
+    "bg": [
+     "bg",
+     "Триест"
+    ],
+    "ro": [
+     "ro",
+     "Trieste"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Trieste"
+    ],
+    "en": [
+     "Trieste"
+    ],
+    "uk": [
+     "Трієста",
+     "Трієст"
+    ],
+    "bg": [
+     "Триест"
+    ],
+    "ro": [
+     "Trieste"
+    ]
+   }
+  },
+  {
+   "id": "santos",
+   "u": {
+    "pt": [
+     "pt",
+     "Santos"
+    ],
+    "en": [
+     "en",
+     "Santos, São Paulo"
+    ],
+    "uk": [
+     "uk",
+     "Сантус"
+    ],
+    "bg": [
+     "bg",
+     "Сантос (град)"
+    ],
+    "ro": [
+     "ro",
+     "Santos, São Paulo"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Santos"
+    ],
+    "en": [
+     "Santos"
+    ],
+    "uk": [
+     "Сантуса",
+     "Сантус"
+    ],
+    "bg": [
+     "Сантос"
+    ],
+    "ro": [
+     "Santos"
+    ]
+   }
+  },
+  {
+   "id": "saopaulo",
+   "u": {
+    "pt": [
+     "pt",
+     "São Paulo"
+    ],
+    "en": [
+     "en",
+     "São Paulo"
+    ],
+    "uk": [
+     "uk",
+     "Сан-Паулу"
+    ],
+    "bg": [
+     "bg",
+     "Сао Пауло"
+    ],
+    "ro": [
+     "ro",
+     "São Paulo (oraș)"
+    ]
+   },
+   "t": {
+    "pt": [
+     "São Paulo"
+    ],
+    "en": [
+     "São Paulo"
+    ],
+    "uk": [
+     "Сан-Паулу"
+    ],
+    "bg": [
+     "Сао Пауло"
+    ],
+    "ro": [
+     "São Paulo"
+    ]
+   }
+  },
+  {
+   "id": "prudente",
+   "u": {
+    "pt": [
+     "pt",
+     "Vila Prudente"
+    ],
+    "en": [
+     "pt",
+     "Vila Prudente"
+    ],
+    "uk": [
+     "pt",
+     "Vila Prudente"
+    ],
+    "bg": [
+     "pt",
+     "Vila Prudente"
+    ],
+    "ro": [
+     "pt",
+     "Vila Prudente"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Vila Prudente"
+    ],
+    "en": [
+     "Vila Prudente"
+    ],
+    "uk": [
+     "Віла-Пруденті",
+     "Віла-Пруденте"
+    ],
+    "bg": [
+     "Вила Пруденте"
+    ],
+    "ro": [
+     "Vila Prudente"
+    ]
+   }
+  },
+  {
+   "id": "mooca",
+   "u": {
+    "pt": [
+     "pt",
+     "Mooca"
+    ],
+    "en": [
+     "pt",
+     "Mooca"
+    ],
+    "uk": [
+     "pt",
+     "Mooca"
+    ],
+    "bg": [
+     "pt",
+     "Mooca"
+    ],
+    "ro": [
+     "pt",
+     "Mooca"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Mooca"
+    ],
+    "en": [
+     "Mooca"
+    ],
+    "uk": [
+     "Мооці",
+     "Мока"
+    ],
+    "bg": [
+     "Мока"
+    ],
+    "ro": [
+     "Mooca"
+    ]
+   }
+  },
+  {
+   "id": "parelheiros",
+   "u": {
+    "pt": [
+     "pt",
+     "Parelheiros"
+    ],
+    "en": [
+     "pt",
+     "Parelheiros"
+    ],
+    "uk": [
+     "pt",
+     "Parelheiros"
+    ],
+    "bg": [
+     "pt",
+     "Parelheiros"
+    ],
+    "ro": [
+     "pt",
+     "Parelheiros"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Parelheiros"
+    ],
+    "en": [
+     "Parelheiros"
+    ],
+    "uk": [
+     "Парельейрус"
+    ],
+    "bg": [
+     "Парелейрос"
+    ],
+    "ro": [
+     "Parelheiros"
+    ]
+   }
+  },
+  {
+   "id": "anastacio",
+   "u": {
+    "pt": [
+     "pt",
+     "Santo Anastácio"
+    ],
+    "en": [
+     "pt",
+     "Santo Anastácio"
+    ],
+    "uk": [
+     "pt",
+     "Santo Anastácio"
+    ],
+    "bg": [
+     "pt",
+     "Santo Anastácio"
+    ],
+    "ro": [
+     "pt",
+     "Santo Anastácio"
+    ]
+   },
+   "t": {
+    "pt": [
+     "Santo Anastácio"
+    ],
+    "en": [
+     "Santo Anastácio"
+    ],
+    "uk": [
+     "Санту-Анастасіу"
+    ],
+    "bg": [
+     "Санто Анастасио"
+    ],
+    "ro": [
+     "Santo Anastácio"
+    ]
+   }
+  }
+ ],
+ "MV": {
+  "eu": {
+   "lon0": 12,
+   "lon1": 31,
+   "lat0": 39.5,
+   "lat1": 49.5,
+   "c": 0.7132504491541816,
+   "W": 800
+  },
+  "at": {
+   "lon0": -56,
+   "lon1": 32,
+   "lat0": -30,
+   "lat1": 50,
+   "c": 0.984807753012208,
+   "W": 800
+  }
+ },
+ "PT": {
+  "origin": [
+   42.75,
+   25.3
+  ],
+  "glavanT": [
+   42.068,
+   26.108
+  ],
+  "staryi": [
+   45.672,
+   29.173
+  ],
+  "glavan": [
+   45.846,
+   29.199
+  ],
+  "buc": [
+   44.43,
+   26.1
+  ],
+  "vie": [
+   48.21,
+   16.37
+  ],
+  "tri": [
+   45.65,
+   13.78
+  ],
+  "santos": [
+   -23.98,
+   -46.29
+  ],
+  "sp": [
+   -23.55,
+   -46.63
+  ]
+ },
+ "SHIP": [
+  [
+   45.65,
+   13.78
+  ],
+  [
+   43.6,
+   15
+  ],
+  [
+   41.6,
+   17.6
+  ],
+  [
+   39.8,
+   18.9
+  ],
+  [
+   37.6,
+   16.2
+  ],
+  [
+   36.4,
+   14.8
+  ],
+  [
+   37.3,
+   11.4
+  ],
+  [
+   37.4,
+   5
+  ],
+  [
+   36.2,
+   -1.5
+  ],
+  [
+   35.95,
+   -5.7
+  ],
+  [
+   33.5,
+   -10.5
+  ],
+  [
+   28,
+   -16
+  ],
+  [
+   15,
+   -24
+  ],
+  [
+   2,
+   -29.5
+  ],
+  [
+   -8,
+   -33.5
+  ],
+  [
+   -15,
+   -37.3
+  ],
+  [
+   -21.5,
+   -39.8
+  ],
+  [
+   -23.4,
+   -43.5
+  ],
+  [
+   -23.98,
+   -46.29
+  ]
+ ],
+ "LMAP": {
+  "pt": {
+   "lab": [
+    "",
+    "Trácia · hoje Bulgária",
+    "Bessarábia · hoje Ucrânia",
+    "Bessarábia · hoje Ucrânia",
+    "Romênia",
+    "Áustria",
+    "Itália",
+    "estado de SP · Brasil",
+    "estado de SP · Brasil"
+   ],
+   "reg": [
+    "Império Otomano; hoje Bulgária",
+    "Trácia, Império Otomano; hoje província de Stara Zagora, Bulgária",
+    "Bessarábia, Império Russo; hoje região de Odessa, Ucrânia",
+    "Bessarábia, Império Russo (Romênia a partir de 1918); hoje região de Odessa, Ucrânia",
+    "Reino da Romênia",
+    "Áustria",
+    "Reino da Itália (hoje Itália)",
+    "estado de São Paulo, Brasil",
+    "estado de São Paulo, Brasil"
+   ],
+   "layers": [
+    "Relevo",
+    "Mapa simples",
+    "Satélite"
+   ],
+   "play": "▶ Animar o trajeto",
+   "views": [
+    "Europa (1830–1925)",
+    "Travessia (1925–26)",
+    "Brasil",
+    "Tudo"
+   ],
+   "steps": [
+    "c. 1830 · Dos Bálcãs (origem provável) para Staryi Troyan, na Bessarábia",
+    "1847 · A viúva Todora e os filhos mudam de Staryi Troyan para Glavan",
+    "nov–dez 1925 · De trem: Glavan → Bucareste (passaporte) → Viena (visto) → Trieste",
+    "12 dez 1925 – 5 jan 1926 · No navio Atlanta: Trieste → Santos (rota aproximada)",
+    "jan 1926 · De Santos para São Paulo (Vila Prudente)"
+   ],
+   "end": "Fim do trajeto · clique nos pontos para ver os detalhes",
+   "note": "Fundo à escolha: relevo (OpenTopoMap), mapa simples (CARTO) ou satélite (Esri); fronteiras de hoje. A origem exata da família de Doycho nos Bálcãs é desconhecida; o trajeto até Staryi Troyan e a rota do navio são aproximados. Clique nos pontos para ver os detalhes."
+  },
+  "en": {
+   "lab": [
+    "",
+    "Thrace · now Bulgaria",
+    "Bessarabia · now Ukraine",
+    "Bessarabia · now Ukraine",
+    "Romania",
+    "Austria",
+    "Italy",
+    "SP state · Brazil",
+    "SP state · Brazil"
+   ],
+   "reg": [
+    "Ottoman Empire; now Bulgaria",
+    "Thrace, Ottoman Empire; now Stara Zagora province, Bulgaria",
+    "Bessarabia, Russian Empire; now Odesa oblast, Ukraine",
+    "Bessarabia, Russian Empire (Romania from 1918); now Odesa oblast, Ukraine",
+    "Kingdom of Romania",
+    "Austria",
+    "Kingdom of Italy (now Italy)",
+    "São Paulo state, Brazil",
+    "São Paulo state, Brazil"
+   ],
+   "layers": [
+    "Relief",
+    "Plain map",
+    "Satellite"
+   ],
+   "play": "▶ Animate the journey",
+   "views": [
+    "Europe (1830–1925)",
+    "Crossing (1925–26)",
+    "Brazil",
+    "All"
+   ],
+   "steps": [
+    "c. 1830 · From the Balkans (probable origin) to Staryi Troyan, Bessarabia",
+    "1847 · The widow Todora and her sons move from Staryi Troyan to Glavan",
+    "Nov–Dec 1925 · By train: Glavan → Bucharest (passport) → Vienna (visa) → Trieste",
+    "12 Dec 1925 – 5 Jan 1926 · On the SS Atlanta: Trieste → Santos (approximate route)",
+    "Jan 1926 · From Santos to São Paulo (Vila Prudente)"
+   ],
+   "end": "End of the journey · click the points for details",
+   "note": "Choose the background: relief (OpenTopoMap), plain map (CARTO) or satellite (Esri); today's borders. The exact Balkan origin of Doycho's family is unknown; the way to Staryi Troyan and the ship's route are approximate. Click the points for details."
+  },
+  "uk": {
+   "lab": [
+    "",
+    "Фракія · нині Болгарія",
+    "Бессарабія · нині Україна",
+    "Бессарабія · нині Україна",
+    "Румунія",
+    "Австрія",
+    "Італія",
+    "штат Сан-Паулу · Бразилія",
+    "штат Сан-Паулу · Бразилія"
+   ],
+   "reg": [
+    "Османська імперія; нині Болгарія",
+    "Фракія, Османська імперія; нині Старозагорська область, Болгарія",
+    "Бессарабія, Російська імперія; нині Одеська область, Україна",
+    "Бессарабія, Російська імперія (з 1918 р. Румунія); нині Одеська область, Україна",
+    "Королівство Румунія",
+    "Австрія",
+    "Королівство Італія (нині Італія)",
+    "штат Сан-Паулу, Бразилія",
+    "штат Сан-Паулу, Бразилія"
+   ],
+   "layers": [
+    "Рельєф",
+    "Проста карта",
+    "Супутник"
+   ],
+   "play": "▶ Показати шлях",
+   "views": [
+    "Європа (1830–1925)",
+    "Переїзд (1925–26)",
+    "Бразилія",
+    "Усе"
+   ],
+   "steps": [
+    "бл. 1830 · З Балкан (імовірне походження) до Старого Трояна в Бессарабії",
+    "1847 · Вдова Тодора з синами переїжджає зі Старого Трояна до Главані",
+    "листопад–грудень 1925 · Потягом: Главань → Бухарест (паспорт) → Відень (віза) → Трієст",
+    "12.12.1925 – 5.01.1926 · Пароплавом «Atlanta»: Трієст → Сантус (приблизний маршрут)",
+    "січень 1926 · Із Сантуса до Сан-Паулу (Віла-Пруденті)"
+   ],
+   "end": "Кінець шляху · натисніть на точки, щоб побачити подробиці",
+   "note": "Основу можна вибрати: рельєф (OpenTopoMap), проста карта (CARTO) або супутник (Esri); сучасні кордони. Точне балканське походження родини Дойчо невідоме; шлях до Старого Трояна і маршрут пароплава приблизні. Натисніть на точки, щоб побачити подробиці."
+  },
+  "bg": {
+   "lab": [
+    "",
+    "Тракия · днес България",
+    "Бесарабия · днес Украйна",
+    "Бесарабия · днес Украйна",
+    "Румъния",
+    "Австрия",
+    "Италия",
+    "щат Сао Пауло · Бразилия",
+    "щат Сао Пауло · Бразилия"
+   ],
+   "reg": [
+    "Османска империя; днес България",
+    "Тракия, Османска империя; днес област Стара Загора, България",
+    "Бесарабия, Руска империя; днес Одеска област, Украйна",
+    "Бесарабия, Руска империя (от 1918 г. Румъния); днес Одеска област, Украйна",
+    "Кралство Румъния",
+    "Австрия",
+    "Кралство Италия (днес Италия)",
+    "щат Сао Пауло, Бразилия",
+    "щат Сао Пауло, Бразилия"
+   ],
+   "layers": [
+    "Релеф",
+    "Обикновена карта",
+    "Сателит"
+   ],
+   "play": "▶ Покажи пътя",
+   "views": [
+    "Европа (1830–1925)",
+    "Пътуването (1925–26)",
+    "Бразилия",
+    "Всичко"
+   ],
+   "steps": [
+    "ок. 1830 · От Балканите (вероятен произход) до Стари Троян в Бесарабия",
+    "1847 · Вдовицата Тодора и синовете ѝ се преселват от Стари Троян в Главан",
+    "ноември–декември 1925 · С влак: Главан → Букурещ (паспорт) → Виена (виза) → Триест",
+    "12.12.1925 – 5.01.1926 · С парахода „Atlanta“: Триест → Сантос (приблизителен маршрут)",
+    "януари 1926 · От Сантос до Сао Пауло (Вила Пруденте)"
+   ],
+   "end": "Край на пътя · щракнете върху точките за подробности",
+   "note": "Основата може да се избере: релеф (OpenTopoMap), обикновена карта (CARTO) или сателит (Esri); днешни граници. Точният балкански произход на семейството на Дойчо е неизвестен; пътят до Стари Троян и маршрутът на парахода са приблизителни. Щракнете върху точките за подробности."
+  },
+  "ro": {
+   "lab": [
+    "",
+    "Tracia · azi Bulgaria",
+    "Basarabia · azi Ucraina",
+    "Basarabia · azi Ucraina",
+    "România",
+    "Austria",
+    "Italia",
+    "statul São Paulo · Brazilia",
+    "statul São Paulo · Brazilia"
+   ],
+   "reg": [
+    "Imperiul Otoman; azi Bulgaria",
+    "Tracia, Imperiul Otoman; azi regiunea Stara Zagora, Bulgaria",
+    "Basarabia, Imperiul Rus; azi regiunea Odesa, Ucraina",
+    "Basarabia, Imperiul Rus (România din 1918); azi regiunea Odesa, Ucraina",
+    "Regatul României",
+    "Austria",
+    "Regatul Italiei (azi Italia)",
+    "statul São Paulo, Brazilia",
+    "statul São Paulo, Brazilia"
+   ],
+   "layers": [
+    "Relief",
+    "Hartă simplă",
+    "Satelit"
+   ],
+   "play": "▶ Animează traseul",
+   "views": [
+    "Europa (1830–1925)",
+    "Traversarea (1925–26)",
+    "Brazilia",
+    "Tot"
+   ],
+   "steps": [
+    "c. 1830 · Din Balcani (origine probabilă) la Staryi Troyan, în Basarabia",
+    "1847 · Văduva Todora și fiii ei se mută din Staryi Troyan la Glavan",
+    "noi–dec 1925 · Cu trenul: Glavan → București (pașaport) → Viena (viză) → Trieste",
+    "12 dec 1925 – 5 ian 1926 · Cu vaporul Atlanta: Trieste → Santos (traseu aproximativ)",
+    "ian 1926 · De la Santos la São Paulo (Vila Prudente)"
+   ],
+   "end": "Sfârșitul traseului · faceți clic pe puncte pentru detalii",
+   "note": "Fundal la alegere: relief (OpenTopoMap), hartă simplă (CARTO) sau satelit (Esri); granițele de azi. Originea exactă din Balcani a familiei lui Doycho este necunoscută; drumul spre Staryi Troyan și traseul vaporului sunt aproximative. Faceți clic pe puncte pentru detalii."
+  }
+ },
+ "LCOL": {
+  "mig": "#d1006f",
+  "move": "#d1006f",
+  "rail": "#6b2bd9",
+  "ship": "#ff6a00",
+  "later": "#222222"
+ },
+ "LSTY": {
+  "mig": {
+   "color": "#d1006f",
+   "weight": 3.5,
+   "dashArray": "8 7"
+  },
+  "move": {
+   "color": "#d1006f",
+   "weight": 4.5
+  },
+  "rail": {
+   "color": "#6b2bd9",
+   "weight": 4
+  },
+  "ship": {
+   "color": "#ff6a00",
+   "weight": 3.5,
+   "dashArray": "2 8"
+  },
+  "later": {
+   "color": "#222222",
+   "weight": 3,
+   "dashArray": "6 5"
+  }
+ }
+}
