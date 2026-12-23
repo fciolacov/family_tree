@@ -1,5 +1,27 @@
 [
  {
+  "id": "carbalja-identified",
+  "date": "2026-12-22",
+  "ids": [
+   "sofia",
+   "annab"
+  ],
+  "title": {
+   "pt": "\"Carbalja\", onde nasceram Sofia e Anna, é muito provavelmente Carbalia",
+   "en": "\"Carbalja\", where Sofia and Anna were born, is very probably Carbalia",
+   "uk": "«Carbalja», де народилися Софія і Анна, — дуже ймовірно Карбалія (Carbalia)",
+   "bg": "„Carbalja“, където са родени София и Анна, е много вероятно Карбалия (Carbalia)",
+   "ro": "\"Carbalja\", unde s-au născut Sofia și Anna, este foarte probabil Carbalia"
+  },
+  "text": {
+   "pt": "Os registros brasileiros dão \"Carbalja\" como lugar de nascimento das meias-irmãs de João e \"Moscovei\" como a última residência da família. Existe uma aldeia <b>Carbalia</b> (gagauz Kırbaalı), hoje no distrito de Vulcănești, na Moldávia, a uns <b>7 km de Moscovei</b>: as duas pistas se confirmam. Ressalva: o registro de Anna diz \"Cetatea Alba\", distrito em que Carbalia não ficava. Os livros de 1922–1925 dessas aldeias não estão no FamilySearch; será preciso pedi-los ao arquivo de Chişinău.",
+   "en": "The Brazilian records give \"Carbalja\" as the birthplace of João's half-sisters and \"Moscovei\" as the family's last residence. There is a village <b>Carbalia</b> (Gagauz Kırbaalı), now in Vulcănești district, Moldova, about <b>7 km from Moscovei</b>: the two clues support each other. Caveat: Anna's record says \"Cetatea Alba\", a county Carbalia was not in. The 1922–1925 registers of these villages are not on FamilySearch; they will have to be requested from the Chişinău archive.",
+   "uk": "Бразильські документи називають «Carbalja» місцем народження єдинокровних сестер Іоанна, а «Moscovei» (Московей) — останнім місцем проживання родини. Існує село <b>Карбалія (Carbalia)</b> (гагауз. Kırbaalı), нині у Вулканештському районі Молдови, приблизно за <b>7 км від Московея</b>: обидві підказки підтверджують одна одну. Застереження: у записі Анни сказано «Cetatea Alba» (Четатя-Албе), а Карбалія в цьому повіті не лежала. Книг цих сіл за 1922–1925 рр. на FamilySearch немає; їх доведеться запитувати в архіві Кишинева.",
+   "bg": "Бразилските документи посочват „Carbalja“ като място на раждане на полусестрите на Йоан и „Moscovei“ (Московей) като последно местожителство на семейството. Има село <b>Карбалия (Carbalia)</b> (гагауз. Kırbaalı), днес в район Вулканещ, Молдова, на около <b>7 км от Московей</b>: двете следи се потвърждават. Уговорка: в записа на Анна пише „Cetatea Alba“ (Четатя Албъ), окръг, в който Карбалия не е била. Книгите на тези села от 1922–1925 г. ги няма във FamilySearch; ще трябва да се поискат от архива в Кишинев.",
+   "ro": "Actele braziliene dau \"Carbalja\" ca loc de naștere al surorilor vitrege ale lui João și \"Moscovei\" ca ultima reședință a familiei. Există un sat <b>Carbalia</b> (găgăuză Kırbaalı), azi în raionul Vulcănești, Moldova, la circa <b>7 km de Moscovei</b>: cele două indicii se confirmă reciproc. Rezervă: actul Annei spune „Cetatea Alba”, județ în care Carbalia nu se afla. Registrele acestor sate din 1922–1925 nu sunt pe FamilySearch; vor trebui cerute arhivei din Chișinău."
+  }
+ },
+ {
   "id": "registers-1840-1857",
   "date": "2026-12-22",
   "ids": [

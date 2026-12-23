@@ -52,3 +52,18 @@ For each relevant entry give:
 6. any uncertain letters marked `(?)`, and alternative readings.
 
 Never guess a name to make it fit a hypothesis. "Unclear" is a valid answer.
+
+## Column strips (namestrip.py)
+
+`--cols` ranges that keep the entry number, dates and all names of a spread, measured on real books.
+Always look at the first strip of a part before handing the strips to a reader: scans of another
+filming can be shifted by a few percent.
+
+| Form | Part | `--cols` | Measured on |
+|---|---|---|---|
+| Romanian-era printed form, Romanian in Latin script ("Partea I-a din registrul mitrical", Romanian-Cyrillic headers) | births | `0.03:0.47,0.56:0.76` | Şop-Taraclia 1919, scan 82 (54 % kept vs 35 % for the whole spread) |
+| Russian synodal form ("Метрической книги ... часть первая, о родившихся") | births | `0.11:0.52,0.535:0.74` | Vulcănești 1918, scan 67 (55 % vs 37 %) |
+| Either form | marriages, deaths | measure on the first spread (marriages: groom, bride, ages, sureties; deaths: name, age, cause, residence) | — |
+
+`dedup.py --cols` uses two handwriting columns only (for births: the parents and the godparents
+columns, e.g. `0.26:0.46,0.57:0.76` for the Romanian form, `0.32:0.51,0.55:0.73` for the Russian one).

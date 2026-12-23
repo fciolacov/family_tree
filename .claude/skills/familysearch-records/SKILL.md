@@ -19,6 +19,15 @@ Scripts live in `scripts/` next to this file. They are Python 3: run them with t
 - A **401 "Bad or Expired session"** means it expired. Ask the user for a new one, and don't retry in a loop.
 - At the end of the session, remind the user to **sign out of FamilySearch** so the token stops working.
 
+## 1b. Standing search list: genealogy of João Ciolacov / Ioann Cholak
+
+In **every** register read for this genealogy, look for all four families, in any role (parent, mother's maiden name, godparent, surety, witness, deceased), with all variants. The variants come from the research so far (`D:\Claude\cholak\CHOLAK_RESEARCH_HANDOFF.md` §3 and the Topal/Morak/Arabadzhi notes); check that file for new variants before each session.
+- **Cholak**: Чолак, Чолаков, Чолакогло/Чалакогло, Челак, Чулаков, Чолакоглу; Cholak, Cholakov, Ciolacov, Ciolac, Celac, Ciclac.
+- **Topal** (also recorded as "Terziev" for Yani Gospodinov): Топал, Топалов; Topal, Topala, Topalov.
+- **Morakov**: Морак, Мораков/Моракова; Moracov, Morakov, Morac(a). Also flag Sarakov/Saracov (similar-looking) and Gulov/Gulova (Matrona's probable first husband).
+- **Arabadzhi**: Арабаджи, Арабаджиев; Arabadzhi, Arabagi, Arabadji, Arabagiu. At Taraclia (Akkerman) the scribe also writes the same men as "Rabadji".
+Pass this list to every `metric-book-reader` brief, and report a negative result for each surname that is not found.
+
 ## 2. Where files go
 
 - Work files (page lists, thumbnails, crops, JSON): `D:\Claude\<task>\...` (e.g. `D:\Claude\cholak\gl9\`). Never C:.
@@ -63,7 +72,18 @@ Write the token literally in the command (shell variables don't persist between 
 
 ## 5. Delegating reading to the `metric-book-reader` agent
 
-Use it when there are more than about 6 spreads to read, or several sections in parallel. Give it:
+The agent runs on **Sonnet** (set in `.claude/agents/metric-book-reader.md`): on the Dec 2026 calibration it found the same entries as Opus at about half the cost. You (the caller) verify every match on the original before it counts.
+
+**Prepare the book before delegating** (this is what saves the usage limit; most of the cost of a reading agent is mapping the book, finding duplicates and re-opening full spreads):
+1. **Map it yourself** from the thumbnail contact sheet: the scan ranges of each part (births, marriages, deaths), title pages, summaries.
+2. **Remove re-shoots**: `python scripts\dedup.py <dir>\full --out <dir>\dedup --pages <range> --cols <two name columns>`. It keeps both images whenever it is unsure (calibrated 2026-12-23 on two books: 0 pages wrongly skipped; a few duplicates kept).
+3. **Make name-column strips** for each part, with the column ranges of that form (`reference/reading.md`, "Column strips"):
+   `python scripts\namestrip.py <dir>\full --dedup <dir>\dedup.json --pages <part range> --out <dir>\strips_<part> --cols <ranges>`.
+   Read the first strip of each part yourself to check that no column is cut. Title pages, summaries and odd pages stay whole.
+4. **Give the agent**: the strips folder and the list of strips; the full-image folder (for its zooms); the part, village, year and calendar; the search list (section 1b) and the people of interest; the transcription file path. Tell it the book is already mapped and deduplicated.
+5. **Split** big books into agents of about 30–40 strips each (one part per agent where possible).
+
+Without strips (a few spreads, or an unusual layout), give it:
 - the local image folder and the page numbers (already downloaded: **the agent has no token and must not get one**);
 - the book part (births, marriages or deaths), the village, the year and the calendar;
 - what to look for: surnames with all variants, given names, and the people of interest with their known facts;
