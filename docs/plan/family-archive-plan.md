@@ -6,6 +6,8 @@ This plan grows the Cholak research into a shared archive for families of the Be
 
 Slides: [Family-Archive-Plan.pptx](Family-Archive-Plan.pptx), built from [family-archive-plan.json](family-archive-plan.json) with `tools/pptx/build_deck.py`.
 
+> **Update, 24 Dec 2026:** storage now targets Google Cloud (Cloud Storage, Cloud Run, Firestore) instead of Cloudflare R2, FamilySearch images are linked only, and the evidence chain exists (`catalog/evidence.jsonl`, `media.jsonl`). See [Family-Archive-Strategy.pptx](Family-Archive-Strategy.pptx).
+
 ---
 
 ## 1. Starting point

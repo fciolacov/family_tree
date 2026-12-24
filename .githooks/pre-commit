@@ -7,7 +7,7 @@
 # Enable once per clone: git config core.hooksPath .githooks
 F="Cholak - Family Tree (public).html"
 T="site/cholak/template.html"
-git diff --cached --quiet -- "$F" site/cholak catalog/tree/cholak && exit 0   # nothing of the tree: no stamp
+git diff --cached --quiet -- "$F" site/cholak catalog/tree/cholak catalog/evidence.jsonl catalog/media.jsonl catalog/sources.jsonl && exit 0   # nothing of the tree: no stamp
 
 PY=.venv/Scripts/python.exe
 [ -x "$PY" ] || PY=.venv/bin/python
@@ -21,6 +21,9 @@ if ! git diff --quiet HEAD -- "$F" 2>/dev/null; then
     echo "  Built before a later JSON change? Just run: python tools/site/build.py" >&2
     exit 1; }
 fi
+
+# Every record shown on a card must have a source that can be cited, and FamilySearch images stay link-only.
+"$PY" -X utf8 tools/catalog/check_evidence.py || exit 1
 
 # Version = commits that already changed the page + 1. Date = now, ISO 8601 with the UTC offset.
 n=$(( $(git rev-list --count HEAD -- "$F" 2>/dev/null || echo 0) + 1 ))

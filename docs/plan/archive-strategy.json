@@ -1,0 +1,135 @@
+{
+  "title": "Family Archive Strategy",
+  "headFont": "Cambria",
+  "bodyFont": "Calibri",
+  "palette": {
+    "ink": "1E2A2F", "paper": "F6F1E7", "paper2": "EDE4D2", "card": "FDFBF6",
+    "soft": "4A5559", "accent": "A14A24", "teal": "2B6466", "line": "D8CCB4",
+    "onDark": "F3ECDD", "onDarkSoft": "C9D3CF", "eyebrowDark": "E59A6E", "hl": "F1DCCB"
+  },
+  "slides": [
+    {
+      "type": "cover", "bg": "ink",
+      "eyebrow": "Strategy and implementation · December 2026",
+      "title": "Family Archive Strategy",
+      "lead": "One archive where families can explore their tree, ask questions about it, and see the record behind every answer.",
+      "notes": "Slides 2 to 6 give the overview. Slides 7 to 11 cover the implementation."
+    },
+    {
+      "type": "cards",
+      "eyebrow": "The idea", "title": "Ask a question, see the record",
+      "cards": [
+        { "title": "Linked evidence", "text": "Each person in the tree points to the baptism, census or passenger list that proves them." },
+        { "title": "A chat bot", "text": "Relatives ask in their own language. Answers come from the archive and always show the source." },
+        { "title": "Period photos", "text": "Families add their own photos, plus images that show how life was at the time." }
+      ],
+      "lead": "It starts with the Cholak family of Glavan, in Bessarabia, and is built so that other invited families can join."
+    },
+    {
+      "type": "stats", "bg": "paper2",
+      "eyebrow": "Where we are", "title": "The Cholak evidence is now linked",
+      "cards": [
+        { "big": "66 of 75", "text": "Cards in the tree have at least one linked record." },
+        { "big": "183", "text": "Links from a person to a record, each marked proven, probable or hypothesis." },
+        { "big": "47", "text": "Register and census images that open directly on FamilySearch." }
+      ],
+      "lead": "The other nine cards are people inferred from a patronymic, family group cards, and recent relatives with no public record listed.",
+      "notes": "Counts from tools/catalog/check_evidence.py, 24 December 2026."
+    },
+    {
+      "type": "flow",
+      "eyebrow": "How it works", "title": "One catalog feeds everything",
+      "steps": [
+        { "title": "Catalog", "text": "People, records, sources and image details, kept as plain files with full history." },
+        { "title": "Access rules", "text": "Decide what each visitor may see before any page or bot uses the data." }
+      ],
+      "outputs": ["Family tree pages", "Name and record search", "Chat bot", "Photo timeline"],
+      "lead": "A correction in the catalog reaches every page and every answer. Adding a family means adding data, not building a new site."
+    },
+    {
+      "type": "rows", "bg": "paper2",
+      "eyebrow": "Ground rules", "title": "What we will not compromise on",
+      "rows": [
+        { "k": "FamilySearch", "v": "No image is uploaded or copied to the site. We link to it, cite it for every fact, and keep to personal use while permission is being looked into." },
+        { "k": "Living people", "v": "Kept out of the public tree and out of the public bot." },
+        { "k": "Others' photos", "v": "Private until the person who owns or sent them agrees." },
+        { "k": "Proof", "v": "Proven, probable and hypothesis stay separate. If there is no record, the bot says so." }
+      ]
+    },
+    {
+      "type": "steps",
+      "eyebrow": "Roadmap", "title": "Five steps, each useful on its own",
+      "steps": [
+        "**Link the evidence** for the Cholak tree. First version done.",
+        "**Search and bot on a local computer**, tested with questions we can already answer.",
+        "**Move online**: private storage, sign-in and the bot for invited relatives.",
+        "**Photo uploads**, approved by each family before they appear.",
+        "**Second family** (Topal), to prove that the structure scales."
+      ]
+    },
+    {
+      "type": "table", "bg": "paper2",
+      "eyebrow": "Implementation · Architecture", "title": "Small services on Google Cloud",
+      "cols": [21, 27, 52],
+      "header": ["Part", "Tool", "Role"],
+      "rows": [
+        ["**Catalog**", "JSON files in git", "Source of truth, checked by a script before each release"],
+        ["**Queries**", "SQLite in Cloud Run", "Read-only database rebuilt from the catalog"],
+        ["**Our own images**", "Cloud Storage, private", "Family photos and documents, opened through links that expire"],
+        ["**Online changes**", "Firestore", "Uploads, approvals, members and consent"],
+        ["**Language**", "Gemini API", "Understands the question and words the answer"]
+      ],
+      "note": "Free monthly allowances cover a small start. Free storage is 5 GB, in US regions only. FamilySearch images are not stored here."
+    },
+    {
+      "type": "table",
+      "eyebrow": "Implementation · Data", "title": "From a person to the image in three steps",
+      "cols": [22, 40, 38],
+      "header": ["File", "One line per", "Example"],
+      "rows": [
+        ["**people.json**", "Person in a family tree", "Yanko Doychev Cholakov"],
+        ["**evidence.jsonl**", "Record that supports a person, with status", "1850 census, family 92, proven"],
+        ["**sources.jsonl**", "Book, census or list, with its citation", "ANRM f.134 inv.2 d.263"],
+        ["**media.jsonl**", "Image: link, rights and who may see it", "Image 795, link only"]
+      ],
+      "note": "Planned for uploads: a photo either depicts a person or place, or only illustrates a period. Illustrations never count as proof."
+    },
+    {
+      "type": "rows", "bg": "paper2",
+      "eyebrow": "Implementation · Chat bot", "title": "The model writes, the catalog answers",
+      "rows": [
+        { "k": "Functions", "v": "Find a person, show a relationship, list a person's records, open a source, search the research notes." },
+        { "k": "Safeguards", "v": "The server filters by permission first. Every fact carries its record and link. Unchecked readings are labelled." },
+        { "k": "Start free", "v": "Search without AI for everyone, plus the free Gemini tier on public data only. Google may use that content, and the free tier cannot serve users in the EU." },
+        { "k": "Go paid", "v": "Needed for private data or EU users. Estimated at $4 to $8 per 1,000 questions, with a monthly cap set on our server." }
+      ],
+      "notes": "Estimate: about 8,000 input and 600 output tokens per question, at the Gemini Flash-Lite and Flash prices noted in December 2026. Check current prices before launch."
+    },
+    {
+      "type": "steps",
+      "eyebrow": "Implementation · Photo uploads", "title": "From a relative's phone to the timeline",
+      "steps": [
+        "An invited relative signs in and picks **family photo** or **historical context**.",
+        "They add the approximate date, place, people, owner, author and permission.",
+        "The system stores the original privately, makes a small copy and spots duplicates.",
+        "AI may suggest a caption. It does not identify faces.",
+        "The family's steward approves the photo and chooses who can see it.",
+        "It appears on the person, the village or the timeline, with its credit."
+      ]
+    },
+    {
+      "type": "table", "bg": "paper2",
+      "eyebrow": "Implementation · Delivery", "title": "What finishes each phase",
+      "cols": [22, 45, 33],
+      "header": ["Phase", "Done when", "Decision or input needed"],
+      "rows": [
+        ["**1 Evidence**", "Every documented card links to a citable source. Five FamilySearch books still need a direct link", "Links for the 1909–1918 books"],
+        ["**2 Local bot**", "About 30 test questions answered correctly, each with its source", "Agree on the test questions"],
+        ["**3 Online**", "Invited relatives can sign in, and access tests pass", "Storage region, budget cap, domain"],
+        ["**4 Photos**", "A photo goes from upload to approval to timeline", "Contributor terms, legal check"],
+        ["**5 Topal**", "The second family runs with no code changes", "A family steward and consent"]
+      ],
+      "note": "In parallel: look into permission from FamilySearch. Recommended: pause new scripted downloads until that is clear."
+    }
+  ]
+}
