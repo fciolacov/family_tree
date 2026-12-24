@@ -1,6 +1,6 @@
 """Build build/catalog.sqlite from the catalog JSON/JSONL (the files in git stay the source of truth).
 
-Tables: sources, images, coverage, entries, record_persons, clusters, edges, plus the views
+Tables: sources, images, media, evidence, coverage, entries, record_persons, clusters, edges, plus the views
 cluster_links (edges between different surname clusters) and person_view.
 
 Edges are what a single record states, never conclusions:
@@ -30,6 +30,9 @@ CREATE TABLE entries  (id TEXT PRIMARY KEY, image TEXT, source TEXT, event TEXT,
 CREATE TABLE record_persons (id TEXT PRIMARY KEY, entry TEXT, role TEXT, as_written TEXT, given TEXT,
                        patronymic TEXT, surname TEXT, surname_source TEXT, age TEXT, confidence REAL,
                        cluster TEXT, cluster_how TEXT, second_read TEXT, second_json TEXT);
+CREATE TABLE media    (id TEXT PRIMARY KEY, source TEXT, folio TEXT, url TEXT, publish TEXT, check_ TEXT, json TEXT);
+CREATE TABLE evidence (id TEXT PRIMARY KEY, tree TEXT, person TEXT, type TEXT, year TEXT, source TEXT, media TEXT,
+                       folio TEXT, entry TEXT, family TEXT, says TEXT, status TEXT);
 CREATE TABLE clusters (id TEXT PRIMARY KEY, label TEXT, how TEXT);
 CREATE TABLE edges    (src TEXT, dst TEXT, type TEXT, entry TEXT, kind TEXT DEFAULT 'recorded');
 CREATE INDEX ix_rp_entry ON record_persons(entry);
@@ -104,6 +107,15 @@ def main() -> None:
     for c in read_jsonl(CATALOG / "coverage.jsonl"):
         db.execute("INSERT INTO coverage VALUES (?,?,?,?,?,?)",
                    (c["image"], c["level"], ",".join(c["readers"]), c["entries"], int(c["entry_counts_agree"]), c["date"]))
+
+    for m in read_jsonl(CATALOG / "media.jsonl"):
+        db.execute("INSERT INTO media VALUES (?,?,?,?,?,?,?)",
+                   (m["id"], m["source"], m.get("folio"), m.get("url"), m["publish"], m.get("check"),
+                    json.dumps(m, ensure_ascii=False)))
+    for v in read_jsonl(CATALOG / "evidence.jsonl"):
+        db.execute("INSERT INTO evidence VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                   tuple(v.get(k) for k in ("id", "tree", "person", "type", "year", "source", "media", "folio",
+                                            "entry", "family", "says", "status")))
 
     n_e = n_p = n_ed = 0
     for shard in sorted((CATALOG / "index").glob("*.jsonl")):

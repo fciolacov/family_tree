@@ -45,12 +45,35 @@ def js(v) -> str:
     return s.replace("</script", "<\\/script")
 
 
+def load_evidence(tree: str = "cholak") -> dict:
+    """Person -> its records for the page, from catalog/{evidence,media,sources}.jsonl. Only citations and
+    links leave the catalog: never local paths, hashes or images."""
+    cat = REPO / "catalog"
+    rows = lambda n: [json.loads(x) for x in (cat / n).read_text(encoding="utf-8").splitlines() if x.strip()]
+    sources = {s["id"]: s for s in rows("sources.jsonl")}
+    media = {m["id"]: m for m in rows("media.jsonl")}
+    out = {}
+    for e in rows("evidence.jsonl"):
+        if e["tree"] != tree:
+            continue
+        s, m = sources[e["source"]], media.get(e.get("media")) or {}
+        item = {"t": e["type"], "y": e["year"], "s": e["status"], "p": s["provider"], "c": s["cite"],
+                "l": {k: e[k] for k in ("folio", "scan", "entry", "family") if e.get(k)}}
+        if m.get("url"):
+            item["u"] = m["url"]
+        elif s.get("url"):
+            item["u"], item["start"] = s["url"], 1        # only the start of the book or list is known
+        out.setdefault(e["person"], []).append(item)
+    return out
+
+
 def load_values() -> dict:
     cache, values = {}, {}
     for name, (path, key) in MANIFEST.items():
         if path not in cache:
             cache[path] = json.loads(path.read_text(encoding="utf-8"))
         values[name] = cache[path] if key is None else cache[path][key]
+    values["EVID"] = load_evidence()
     return values
 
 

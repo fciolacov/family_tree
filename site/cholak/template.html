@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cholak - Family Tree</title>
+<meta name="description" content="Interactive family tree of João Ciolacov / Ioann Cholak (Glavan, Bessarabia to São Paulo) in Portuguese, English, Ukrainian, Bulgarian and Romanian.">
+<meta property="og:title" content="Cholak - Family Tree">
+<meta property="og:description" content="Interactive family tree of João Ciolacov / Ioann Cholak (Glavan, Bessarabia to São Paulo) in Portuguese, English, Ukrainian, Bulgarian and Romanian.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
   integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" async
@@ -136,6 +141,10 @@
   aside dd{margin:0}
   aside .notes{font-size:13.5px}
   aside .notes p{margin:0 0 8px}
+  aside .ev ul{margin:4px 0 0;padding-left:16px}
+  aside .ev li{margin:2px 0}
+  aside .ev a{color:inherit}
+  aside .ev p{margin:6px 0 0}
   aside .src{margin-top:10px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
 
   section.info{padding:0 32px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
@@ -375,6 +384,8 @@ const same = s => ({pt:s,en:s,uk:s,bg:s,ro:s});
 const SRC = @@SRC@@;
 
 const TH_GL = @@TH_GL@@;
+// Records behind each card, built from catalog/evidence.jsonl. FamilySearch images are linked, never copied.
+const EVID = @@EVID@@;
 
 
 
@@ -394,7 +405,7 @@ const tierOf = (...ids) => Math.max(...ids.map(i => TIER[i] || 1));
 
 const DIRECT = @@DIRECT@@;
 const HTML_LANG = {pt:"pt-BR",en:"en",uk:"uk",bg:"bg",ro:"ro"};
-const BUILD = {v:13, date:"2026-12-23T20:58:46-03:00"};  // version stamp: written by .githooks/pre-commit at each commit
+const BUILD = {v:14, date:"2026-12-24T14:45:46-03:00"};  // version stamp: written by .githooks/pre-commit at each commit
 
 /* ---------- Countries / colony per person ----------
    Codes: ot = Ottoman Empire (Bulgarian lands), ru = Russian Empire (Bessarabia), ro = Kingdom of Romania (Bessarabia),
@@ -561,7 +572,18 @@ function show(id, fromTap){
      <dl>${p.dt?`<dt>${u.f.dates}</dt><dd>${L(p.dt)}</dd>`:""}${p.pl?`<dt>${u.f.place}</dt><dd>${L(p.pl)}</dd>`:""}${CTRY[id]?`<dt>${CT[lang].field}</dt><dd>${ctryText(id)}</dd>`:""}
      <dt>${u.f.status}</dt><dd>${u.st[p.status]}</dd></dl>
      <div class="notes">${L(p.notes)}</div>
-     ${p.src?`<div class="src"><b>${u.f.src}:</b> ${L(p.src)}</div>`:""}`;
+     ${p.src?`<div class="src"><b>${u.f.src}:</b> ${L(p.src)}</div>`:""}${evidence(id)}`;
+}
+
+function evidence(id){
+  const list = EVID[id], u = UI[lang].ev;
+  if (!list) return "";
+  const loc = l => ["folio","scan","entry","family"].filter(k=>l[k]).map(k=>`${u.loc[k]} ${l[k]}`).join(", ");
+  const from = e => e.p !== "familysearch" ? (e.p === "photo-villager" ? u.photo : "")
+    : e.u ? `<a href="${e.u}" target="_blank" rel="noopener">FamilySearch${e.start?` (${u.start})`:""} ↗</a>` : "FamilySearch";
+  return `<div class="src ev"><b>${u.title}:</b><ul>${list.map(e=>
+    `<li>${[`${u.t[e.t]}${e.y?` ${e.y}`:""}`, loc(e.l), e.c, from(e)].filter(Boolean).join(" · ")}${e.s==="proven"?"":` <i>(${u.s[e.s]})</i>`}</li>`).join("")}</ul>${
+    list.some(e=>e.p==="familysearch")?`<p>${u.credit}</p>`:""}</div>`;
 }
 
 function setLang(l){

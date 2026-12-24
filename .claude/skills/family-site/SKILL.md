@@ -14,6 +14,7 @@ Full reference: `site/README.md`. Run everything from the repo root with `.venv\
 | Change | File |
 |---|---|
 | A person's card (name, dates, place, status, badge, notes, source) | `catalog/tree/cholak/people.json` |
+| The records behind a card (type, folio, entry, link) | `catalog/evidence.jsonl` + `media.jsonl` + `sources.jsonl`, then `tools/catalog/check_evidence.py` |
 | Links between cards, marriages, relevance tier, the direct line | `catalog/tree/cholak/relations.json` |
 | A source (`SRC.x`), a place text (`GLAVAN`...), a status badge (`B.x`) | `catalog/tree/cholak/shared.json` |
 | Country/colony timeline of a person | `catalog/tree/cholak/countries.json` |
@@ -61,6 +62,8 @@ Full reference: `site/README.md`. Run everything from the repo root with `.venv\
   link to the direct line is only "very probable". The card's text says how far each step is proven.
 - Never invent facts, dates or links. Each fact comes from a record that was read (scan or folio, entry number);
   uncertain readings stay marked as uncertain ("(?)", "leitura incerta").
+- **Each new fact also gets a line in `catalog/evidence.jsonl`.** Facts from FamilySearch always cite it; its images are only
+  linked, never uploaded or copied into the page.
 - **Living people never go into the public JSON** (nor the applicant or the certificate number). They go only into
   `private/cholak-overlay.json`.
 - **News panel**: add each new item at the top of `news.json` with `id`, `date`, `ids` (the cards it is about),

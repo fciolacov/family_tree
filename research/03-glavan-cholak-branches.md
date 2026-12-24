@@ -27,7 +27,7 @@ Main sources: the 1850 Glavan census (all pages held as photos, Dec 2026; see [0
 
 ## Branch 3: Dobri Gochov Cholakov ("Chulakov")
 
-- **Dobri Gochov**, b. ~1809; came to Glavan from another colony in 1845. Widower in 1850.
+- **Dobri Gochov**, b. ~1809; came to Glavan from another colony in 1845, very probably **Valiperzhi** (Валипержи, Valea Perjei): the margin of the 1850 census reads "изъ Валипер…" (iz Valiper…, "from Valiper…"), and the friend's list of 1850 surnames reads Валяпержи (Valyaperzhi) for this family. Widower in 1850.
 - Children: Dimitriy (~1834), Filip (1837), Panteleimon (1841), and Irina (~1833, married Stoyan Dobrev Tutov on 5 Nov 1850).
 
 ## Branch 4: Doycho → Yanko (Ioann) Doychev Cholakov ← Afanasiy's line (very probable)
