@@ -1,7 +1,7 @@
 """List the child folders (waypoint id and title) and the image count of a FamilySearch waypoint
 JSON response saved to a file.
 
-  python waypoints.py D:\\Claude\\cholak\\wp.json
+  python waypoints.py D:\\FamilyArchive\\work\\cholak\\wp.json
 """
 from __future__ import annotations
 

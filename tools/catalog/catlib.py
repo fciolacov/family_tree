@@ -6,6 +6,7 @@ The catalog's source of truth is plain JSON/JSONL under catalog/ (in git). SQLit
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -23,6 +24,13 @@ def utf8_stdout() -> None:
             s.reconfigure(encoding="utf-8")
         except AttributeError:
             pass
+
+
+def archive_path(rel: str) -> Path:
+    """Absolute path of an archive file. The catalog stores relative paths; the root is in catalog/archive.json
+    (or the environment variable FAMILY_ARCHIVE). An absolute path is returned unchanged."""
+    root = os.environ.get("FAMILY_ARCHIVE") or read_json(CATALOG / "archive.json")["root"]
+    return Path(root) / rel
 
 
 def read_json(path: Path):

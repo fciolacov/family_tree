@@ -3,7 +3,7 @@
 Writes "<order> <apid>" lines to <out-dir>\\<group-id>.txt. The token is only used for this
 request and is never written anywhere.
 
-  python fs_pages.py TH-7741-145637-30328-27 --out-dir D:\\Claude\\cholak\\gl12 --token <fssessionid>
+  python fs_pages.py TH-7741-145637-30328-27 --out-dir D:\\FamilyArchive\\work\\cholak\\gl12 --token <fssessionid>
 """
 from __future__ import annotations
 

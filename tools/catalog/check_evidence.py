@@ -4,6 +4,7 @@ Rules enforced (exit 1 when broken):
   - every evidence line names an existing tree person, source and media of that source;
   - FamilySearch sources and media are "link-only", with a familysearch.org link or an archive reference;
   - every source has a provider and an archive reference, so it can always be cited;
+  - every media line matches its file in files.jsonl;
   - with --files: every local file exists and still has the recorded SHA-256.
 Then it lists people without evidence and FamilySearch sources that still lack a direct link.
 
@@ -13,9 +14,8 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-from pathlib import Path
 
-from catlib import CATALOG, read_json, read_jsonl, utf8_stdout
+from catlib import CATALOG, archive_path, read_json, read_jsonl, utf8_stdout
 
 TYPES = {"baptism", "marriage", "death", "census", "confession_list", "passenger_list",
          "foreigner_registration", "passport"}
@@ -33,7 +33,11 @@ def main() -> None:
     trees = {t: read_json(CATALOG / "tree" / t / "people.json") for t in {e["tree"] for e in evidence}}
     bad = []
 
+    files = {f["id"]: f for f in read_jsonl(CATALOG / "files.jsonl")}
     for m in media.values():
+        f = files.get(m.get("file"))
+        if not f or f["path"] != m["local"] or f["sha256"] != m["sha256"]:
+            bad.append(f"{m['id']}: does not match its line in files.jsonl ({m.get('file')})")
         s = sources.get(m["source"])
         if not s:
             bad.append(f"{m['id']}: unknown source {m['source']}")
@@ -42,7 +46,7 @@ def main() -> None:
         if "url" in m and not m["url"].startswith("https://www.familysearch.org/ark:/61903/3:1:"):
             bad.append(f"{m['id']}: unexpected link {m['url']}")
         if a.files and "local" in m:
-            f = Path(m["local"])
+            f = archive_path(m["local"])
             if not f.exists():
                 bad.append(f"{m['id']}: file missing: {f}")
             elif hashlib.sha256(f.read_bytes()).hexdigest() != m["sha256"]:

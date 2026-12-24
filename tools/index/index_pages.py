@@ -6,7 +6,7 @@ Pages already indexed with the same configuration are skipped, so a run can be s
 resumed. The output is a finding aid: names must be checked on the image before they count
 as facts.
 
-  python tools/index/index_pages.py --dir D:\\Claude\\cholak\\b13\\full --pages 8-28 \\
+  python tools/index/index_pages.py --dir D:\\FamilyArchive\\familysearch\\golitsa\\metric-books\\1887-1890 --pages golitsa_1887-1890_metric_s0008 \\
       --source golitsa-1887-d58 --model gemini-flash-lite-latest --tiles 2x2 \\
       --out D:\\Claude\\index\\calib\\golitsa1887.flash-lite.jsonl
 """
@@ -61,7 +61,8 @@ def sha256(path: Path) -> str:
 
 def index_pages(dir: str, pages: list[str], source: str, out: str, model: str = "gemini-flash-lite-latest",
                 prompt_version: str = "v1", ext: str = ".jpg", media_resolution: str = "high", tag: str = "",
-                tile_cols: int = 1, tile_rows: int = 1, tile_dir: str = r"D:\Claude\index\tiles") -> int:
+                tile_cols: int = 1, tile_rows: int = 1, tile_dir: str = r"D:\Claude\index\tiles",
+                files_by_page: dict[str, str] | None = None) -> int:
     gemini = load_gemini()
     key = gemini.load_key()
     config = f"{model}|{prompt_version}|{media_resolution}|t{tile_cols}x{tile_rows}{tag}"
@@ -80,7 +81,7 @@ def index_pages(dir: str, pages: list[str], source: str, out: str, model: str = 
 
     n = 0
     for p in pages:
-        file = Path(dir) / f"{p}{ext}"
+        file = Path(dir) / ((files_by_page or {}).get(str(p)) or f"{p}{ext}")
         if f"{file.name}|{config}" in done:
             continue
         if not file.exists():

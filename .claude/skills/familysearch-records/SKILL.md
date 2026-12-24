@@ -21,7 +21,7 @@ Scripts live in `scripts/` next to this file. They are Python 3: run them with t
 
 ## 1b. Standing search list: genealogy of João Ciolacov / Ioann Cholak
 
-In **every** register read for this genealogy, look for all four families, in any role (parent, mother's maiden name, godparent, surety, witness, deceased), with all variants. The variants come from the research so far (`D:\Claude\cholak\CHOLAK_RESEARCH_HANDOFF.md` §3 and the Topal/Morak/Arabadzhi notes); check that file for new variants before each session.
+In **every** register read for this genealogy, look for all four families, in any role (parent, mother's maiden name, godparent, surety, witness, deceased), with all variants. The variants come from the research so far (`D:\FamilyArchive\work\cholak\CHOLAK_RESEARCH_HANDOFF.md` §3 and the Topal/Morak/Arabadzhi notes); check that file for new variants before each session.
 - **Cholak**: Чолак, Чолаков, Чолакогло/Чалакогло, Челак, Чулаков, Чолакоглу; Cholak, Cholakov, Ciolacov, Ciolac, Celac, Ciclac.
 - **Topal** (also recorded as "Terziev" for Yani Gospodinov): Топал, Топалов; Topal, Topala, Topalov.
 - **Morakov**: Морак, Мораков/Моракова; Moracov, Morakov, Morac(a). Also flag Sarakov/Saracov (similar-looking) and Gulov/Gulova (Matrona's probable first husband).
@@ -30,16 +30,18 @@ Pass this list to every `metric-book-reader` brief, and report a negative result
 
 ## 2. Where files go
 
-- Work files (page lists, thumbnails, crops, JSON): `D:\Claude\<task>\...` (e.g. `D:\Claude\cholak\gl9\`). Never C:.
-- Key record images worth keeping: copy to `D:\Downloads\<Village>_<year>_<event>_<names>_p<scan>.jpg`.
-- Research notes: if the task has a handoff file or a CHECKED list (e.g. `D:\Claude\cholak\CHOLAK_RESEARCH_HANDOFF.md`, `CHECKED.md`), read it first, and update it at the end with what was read and found.
+- Work files (page lists, thumbnails, crops, JSON): `D:\FamilyArchive\work\<task>\...` (e.g. `D:\FamilyArchive\work\cholak\gl9\`). Never C:.
+- Page images worth keeping: `D:\FamilyArchive\familysearch\<village>\<metric-books|censuses|confession-lists>\<year>\<village>_<year>_<type>_<folio>_<image>.jpg`, with a line in `catalog/files.jsonl` (folders and naming: `catalog/README.md`). Never put people's names in a file name (46 of 177 were wrong): they go into `evidence.jsonl`. Then run `tools\catalog\check_files.py` and `build_index.py`. To find a file by person: `research/archive-index.md`.
+- Files people send: `D:\FamilyArchive\inbox\<sender>\` until the page is identified.
+- Never upload anything from `D:\FamilyArchive\familysearch\`, not even to a private cloud.
+- Research notes: if the task has a handoff file or a CHECKED list (e.g. `D:\FamilyArchive\work\cholak\CHOLAK_RESEARCH_HANDOFF.md`, `CHECKED.md`), read it first, and update it at the end with what was read and found.
 
 ## 3. Workflow for a book (TH- image group)
 
 The goal is to look at as few full images as possible: each one costs a lot of context.
 
 1. **Page list**
-   `python scripts\fs_pages.py TH-xxxx --out-dir D:\Claude\<task>\<book> --token <t>`
+   `python scripts\fs_pages.py TH-xxxx --out-dir D:\FamilyArchive\work\<task>\<book> --token <t>`
    This writes `<GroupId>.txt` with one "order apid" pair per line.
 2. **Map of the book**
    - `python scripts\fs_download.py <txt> --out-dir <dir>\th --kind thumb` downloads every thumbnail (no token needed).
@@ -65,7 +67,7 @@ For **image arks in waypoint folders** (Moldova collection 1943763 and similar):
 The user's settings allow `Bash(curl *familysearch.org*)`. A single plain command runs without a prompt:
 
 ```
-curl -s -H "Authorization: Bearer $T" -o D:/Claude/<task>/x.jpg "https://sg30p0.familysearch.org/service/records/storage/deepzoomcloud/dz/v1/<ark>/dist.jpg"
+curl -s -H "Authorization: Bearer $T" -o D:/FamilyArchive/work/<task>/x.jpg "https://sg30p0.familysearch.org/service/records/storage/deepzoomcloud/dz/v1/<ark>/dist.jpg"
 ```
 
 Write the token literally in the command (shell variables don't persist between calls). Don't echo it into files.
@@ -87,7 +89,7 @@ Without strips (a few spreads, or an unusual layout), give it:
 - the local image folder and the page numbers (already downloaded: **the agent has no token and must not get one**);
 - the book part (births, marriages or deaths), the village, the year and the calendar;
 - what to look for: surnames with all variants, given names, and the people of interest with their known facts;
-- where to write its transcription file (`D:\Claude\<task>\<book>\transcript_<part>_<pages>.md`).
+- where to write its transcription file (`D:\FamilyArchive\work\<task>\<book>\transcript_<part>_<pages>.md`; the final version is copied to `research/transcripts/`).
 
 It returns the matching entries transcribed and translated, plus a list of pages it could not read. Check any key entry yourself on the original crop before treating it as proven.
 

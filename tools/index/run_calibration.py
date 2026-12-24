@@ -11,6 +11,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "catalog"))
+from catlib import archive_path  # noqa: E402
 from index_pages import index_pages  # noqa: E402
 
 
@@ -28,8 +30,8 @@ def main() -> None:
     for s in truth["sets"]:
         if a.sets and s["id"] not in a.sets:
             continue
-        index_pages(s["dir"], [str(p) for p in s["pages"]], s["source"], str(out), a.model,
-                    tile_cols=cols, tile_rows=rows)
+        index_pages(str(archive_path(s["dir"])), [str(p) for p in s["pages"]], s["source"], str(out), a.model,
+                    tile_cols=cols, tile_rows=rows, files_by_page=s.get("files"))
 
 
 if __name__ == "__main__":
