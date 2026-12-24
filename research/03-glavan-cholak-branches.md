@@ -98,7 +98,7 @@ Points to check:
 
 ### Additions from the full registers of 1840–1857 (22 Dec 2026)
 
-Transcripts: `D:\Claude\cholak\metric_extra\transcript_1840.md`, `_1847_deaths`, `_1850`, `_1851`, `_1853`, `_1857`, `_1835_census`.
+Transcripts: [1835](transcripts/glavan_1835_census-disabled.md), [1840](transcripts/glavan_1840_metric.md), [1847 deaths](transcripts/glavan_1847_deaths.md), [1850](transcripts/glavan_1850_metric.md), [1851](transcripts/glavan_1851_metric.md), [1853](transcripts/glavan_1853_metric.md), [1857](transcripts/glavan_1857_metric.md); all are listed in [transcripts/](transcripts/README.md). Page files: [archive-index.md](archive-index.md).
 
 - **Koyna is Yani Gospodinov's daughter (proven).** 1840 marriages, f. 717, no. 3, 10 Nov 1840 (checked on the crop): "колониста Трифона Димова сынъ Господинъ Трифоновъ", 21, ∞ "колониста Янна Господинова Терзіева дочь дѣвица Койна Янниева", 18. So Trifon's patronymic was **Dimov**, and Yani Gospodinov was also called **Terziev** ("tailor"). His son appears as "Velko Yaniev, son of Yani Gospodinov" (marriage 28 Jan 1840, f. 716) and "Velcho Yanniev Terziev" (birth of a daughter, Nov 1840, f. 713).
 - **Yani Gospodinov Topal in the 1835 census** (sheet of invalids, f. 12v, no. 2): 58, new settler, "калѣка на правую ногу" (crippled in the right leg), unfit for work, supported by relatives and the community and allowed to beg (certificate no. 25). *Topal* = "lame". First of the four jurors: "Prodan Pasev Prodanov" (read by the agent, not yet checked by me). The full 1835 Glavan household list is **not** in these photos.

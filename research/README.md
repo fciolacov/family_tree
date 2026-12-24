@@ -17,6 +17,8 @@ Last updated: **14 Dec 2026**. Dates before 1918 are **Julian** (old style), as 
 | [05-open-questions-and-next-steps.md](05-open-questions-and-next-steps.md) | What is still unproven, and the next steps in priority order |
 | [06-archive-requests.md](06-archive-requests.md) | Draft requests to the Odesa and Izmail archives (Ukrainian and Russian) |
 | [07-staryi-troyan.md](07-staryi-troyan.md) | The colony of Staryi Troyan, where Yanko's family lived until 1847: history and the family's records there |
+| [archive-index.md](archive-index.md) | Every archived page that proves or shows something: village, book, page, people, FamilySearch link (generated) |
+| [transcripts/](transcripts/README.md) | Transcripts of the books and lists read in full |
 
 ## Where the research stands (Dec 2026)
 

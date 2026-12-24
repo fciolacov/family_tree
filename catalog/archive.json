@@ -1,0 +1,4 @@
+{
+  "root": "D:/FamilyArchive",
+  "about": "Where the archive files are on this computer. Every path in files.jsonl and media.jsonl is relative to it. The environment variable FAMILY_ARCHIVE overrides it."
+}
