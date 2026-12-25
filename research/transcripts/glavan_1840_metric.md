@@ -1,5 +1,7 @@
 # Metric book of colony Glavan (Главань / Главанъ), parish of St George church, Kod-Kitai (Кодкитай), year 1840
 
+> **Superseded in part (24 Dec 2026).** Made from low-resolution photos. The high-resolution double reading is in `catalog/index/glavan-1840.jsonl`; use it where the two differ.
+
 Scans: D:\Claude\cholak\metric_extra\img\263.jpg (title) and 108-123.jpg. Crops: D:\Claude\cholak\metric_extra\crops\.
 All dates Julian (add 12 days for Gregorian). Format of a date: day of birth / day of baptism (two columns), month as written. All entries are signed by the priest "Михаилъ Кираповъ" (Mikhail Kirapov) with the sexton (дьячокъ) Dimitri Kirapovich; the book is certified by "Священникъ Феодоръ Димиловъ(?)" (priest Feodor Dimilov(?) - hard to read) on f.708, f.714 etc.
 Confidence key: (?) = uncertain letters; "unread" = not legible at this resolution.

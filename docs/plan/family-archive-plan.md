@@ -311,6 +311,70 @@ Use `rclone copy` with a backup folder, never a mirror.
 | Not used for names | Haiku, Gemini Flash-Lite whole page | Lost or misread names |
 | To retest on a paid key | Gemini Flash, Gemini Pro | The free tier blocked the test; it also lets Google use the data |
 
+### 12.7 Cost of indexing every family and fact (24 Dec 2026, estimate)
+
+**Volume, Glavan.** About 2,900 scans (1832–1930 church books, censuses, 1839 confession list), about 2,450 after removing repeats and blanks. Repeats: about 24% in the 1832–1858 books. Blanks: about 12% in the 1908–1930 books.
+
+**Per useful page, Sonnet 5.6.** 2×2 tiles are about 19k input tokens. Names only: ~$0.07 as an agent (measured), ~$0.035 in batch. Names and facts: ~$0.04–0.07 in batch, ~$0.08–0.14 without it; the thinking tokens are assumed, not measured.
+
+| Step | Glavan, 2,450 pages | New village, per 1,000 scans |
+|---|---|---|
+| Triage (Flash-Lite, batch) | ~$6 | ~$2 |
+| Names and facts (Sonnet, batch) | ~$100–170 | ~$34–59 |
+| 5% quality sample (Opus, batch) | ~$10–17 | ~$3–6 |
+| Double read of key entries, 10% (Opus, batch) | ~$20–34 | ~$7–12 |
+| Linking persons (Opus, 1–2 passes over the index) | ~$25–80 | ~$9–28 |
+| **Total** | **~$160–310** | **~$55–105** |
+
+**Pilot done (24 Dec 2026): Glavan 1911, scans 5-84, read in full by Sonnet 5.6** (7 agents, `tools/index/page-index.prompt.v2.md`). Output: `D:\FamilyArchive\work\pilot1911\glavan-1911-registros.xlsx` (305 entries, 1,148 person mentions) and one JSON per scan.
+
+| Measure | Result |
+|---|---|
+| Entries found | 305: 88 boys, 87 girls, 32 marriages, 98 deaths; same totals as the earlier independent count |
+| Four-family entries of the earlier reading (Cholak, Topal, Arabadzhi, Muratkov, Sarakov) | 67 of 67 found |
+| Blind check, 28 entries, one Opus reader | dates 50/50, names 104/106, marriage numbers 36/36, causes of death 10/10 |
+| Ages at death, all 98 checked on the image | 94 right; 4 with years read as months |
+| Tokens (7 agents) | 1.71 M cache write, 12.1 M cache read, 0.25 M output |
+| Cost at API prices | ~$8.0 = ~$0.10 per page as agents (measured); ~$0.03 per page in batch (estimate) |
+
+With these figures the "Names and facts" line for Glavan is ~$75-80 in batch or ~$245-255 as agents; the other lines are unchanged, so the total is ~$135-220 with batch. The 1911 handwriting is clear: do not assume the same accuracy for the 1832-1858 books.
+
+**Hard book tested (24 Dec 2026): Glavan 1840**, 14 spreads, 41 entries, small blurred hand. Read by Sonnet 5.6 and by Opus 5.6, neither seeing the other (6 tiles per spread). Work files: `D:\FamilyArchive\work\pilot1840\`.
+
+| Measure | Sonnet 5.6 | Opus 5.6 |
+|---|---|---|
+| Entries found (book's own totals: 41) | 41 | 41 |
+| Dates right, of the 77 | 75 | 77 |
+| Causes of death, against the blind check | 4/4 | 4/4 |
+| Name words exact or nearly, blind check of 16 entries (158 words) | 152 | 153 |
+| Disputed readings settled on the image or by the censuses (42): right | 12 | 30 |
+| Cost per spread as agents, API prices (measured) | $0.21 | $0.35 |
+| Cost per spread in batch (estimate from the output tokens and 19k input) | ~$0.05 | ~$0.08 |
+
+- The two readings give the same name for 110 of 181 persons; most other differences are endings. Agreement is not proof: both can make the same error.
+- The judge of the disputes and of the blind check was also Opus, so its lead over Sonnet may be overstated.
+- Where Opus was wrong it was mostly н for п (Kanov/Kapov, Nasev/Pasev). The surnames of the 1835, 1850 and 1859 censuses settled these.
+- **Pipeline for hard books:** Opus reads, Sonnet reads separately, code compares (`load_facts.py --second-dir`), and only the disputes go to the image with the census surnames as a checklist. ~$0.13 per spread in batch (estimate), ~$0.56 as agents (measured), plus the check of the disputes. Clear books (1908 onward): Sonnet alone, with a sample check.
+- Give each reading agent its own temporary folder.
+- The "Names and facts" total above was scaled from the clear 1911 book. The old books cost more per spread with this pipeline (see below).
+
+**Second and third hard books done (24 Dec 2026): Glavan 1845 and 1847**, 57 spreads, 138 entries (75 births, 12 marriages, 51 deaths), same pipeline.
+
+| Measure | 1845 | 1847 |
+|---|---|---|
+| Spreads / entries | 27 / 73 | 30 / 65 |
+| Entry counts: Opus, Sonnet and the clerk's own totals | agree | agree |
+| Event dates equal in both readings | 70 of 73 | 65 of 65 |
+| Names equal in both readings | 186 of 286 | 214 of 258 |
+| Corrections to the Opus reading, made on the image | 10 | 4 |
+| Cost per spread, API prices, measured: Sonnet + Opus | $0.15 + $0.25 | $0.13 + $0.25 |
+
+- Both readings together cost $22.00, $0.39 per spread, without the check of the disputes. That is less than the $0.56 of the 1840 pilot.
+- The judge of the disputes was again Opus. Doubtful readings that the image did not settle stay marked.
+- About 650 scans of the other 1832-1858 Glavan books are on disk, about 500 after removing repeats (24%): ~$190 as agents at this rate, before the check of the disputes. This is an estimate; blank and other-village pages would lower it.
+
+**Before scaling:** add a step that unifies surname spellings (Gozhul/Gozhgul, Kapov/Karov, Muratkov/Muratov); recheck ages and low-confidence names; settle the FamilySearch terms on sending images to an AI API; set the monthly budget.
+
 ### 12.6 Reproduce
 
 ```powershell

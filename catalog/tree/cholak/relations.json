@@ -321,6 +321,16 @@
   },
   {
    "f": "velcho",
+   "t": "annavel",
+   "type": "proven"
+  },
+  {
+   "f": "velcho",
+   "t": "irinavel",
+   "type": "probable"
+  },
+  {
+   "f": "velcho",
    "t": "petrvel",
    "type": "proven"
   },
@@ -364,6 +374,11 @@
    ],
    "t": "slavarab",
    "type": "proven"
+  },
+  {
+   "f": "slavarab",
+   "t": "ekatslav",
+   "type": "probable"
   },
   {
    "u": [
@@ -493,7 +508,10 @@
   "dimarab53": 3,
   "mikharab53": 3,
   "stoykaarab": 3,
-  "mariaarab": 3
+  "mariaarab": 3,
+  "annavel": 3,
+  "irinavel": 3,
+  "ekatslav": 3
  },
  "DIRECT": {
   "$set": [

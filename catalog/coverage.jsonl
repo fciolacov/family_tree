@@ -10,3 +10,154 @@
 {"image": "keys-1912/p215", "level": "double-read", "readers": ["claude-opus", "claude-sonnet"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-20"}
 {"image": "keys-1912/p219", "level": "double-read", "readers": ["claude-opus", "claude-sonnet"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-20"}
 {"image": "keys-1912/p222", "level": "double-read", "readers": ["claude-opus", "claude-sonnet"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-20"}
+{"image": "glavan-1911/p005", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p006", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p007", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p008", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p009", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p010", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p011", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p012", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p013", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p014", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p015", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p016", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p017", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p018", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p019", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p020", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p021", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p022", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p023", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p024", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p025", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p026", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p027", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p028", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p029", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p030", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p031", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p032", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p033", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p034", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p035", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p036", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p037", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p038", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p039", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p040", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p041", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p042", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p043", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p044", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p045", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p046", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p047", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p048", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p049", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 0, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p050", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 0, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p051", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p052", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 1, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p053", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p054", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p055", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p056", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p057", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p058", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p059", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p060", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p061", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p062", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p063", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 0, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p064", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 0, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p065", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p066", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p067", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p068", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p069", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p070", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p071", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p072", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p073", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p074", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p075", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p076", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p077", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p078", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p079", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p080", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p081", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p082", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p083", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 5, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1911/p084", "level": "indexed", "readers": ["claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1840/p002", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1840/p004", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1840/p006", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1840/p008", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1840/p010", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1840/p012", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1840/p014", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1840/p016", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1840/p017", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1840/p020", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1840/p022", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1840/p024", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1840/p026", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1840/p028", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f416", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f417", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f418", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f419", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f420", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f421", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f422", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f423", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f424", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f425", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f426", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f427", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 1, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f428", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f429", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f430", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f431", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f432", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f433", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f436", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f437", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 1, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f438", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f441", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f442", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f443", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f444", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f445", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f446", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 1, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f447", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f448", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1847/f449", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 1, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f159", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 4, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f160", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f161", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f162", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f163", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f164", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f165", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f166", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f167", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f168", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f169", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f170", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f171", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f172", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 1, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f173", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 1, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f174", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f175", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 1, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f176", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f177", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 1, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f179", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 8, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f180", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 6, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f181", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f182", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f183", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f184", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f185", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 3, "entry_counts_agree": true, "date": "2026-12-24"}
+{"image": "glavan-1845/f186", "level": "double-read", "readers": ["claude-opus-5.6", "claude-sonnet-5.6"], "entries": 2, "entry_counts_agree": true, "date": "2026-12-24"}
