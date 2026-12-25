@@ -89,6 +89,32 @@ def surname_base(s: str | None) -> str:
     return k
 
 
+# Spellings of one given name in Church Slavonic, Russian, Bulgarian, Romanian and Portuguese records.
+_GIVEN = {norm_latin(v): norm_latin(names[0]) for names in (
+    ("Ivan", "Ioann", "Ioan", "Ion", "Joan", "Joao", "Yanko"), ("Afanasiy", "Atanas", "Tanas", "Afanasie", "Atanasie"),
+    ("Feodor", "Todor", "Teodor", "Fedor", "Fyodor"), ("Georgiy", "Gheorghe", "Georgi", "Egor"),
+    ("Dimitriy", "Dmitriy", "Dimitar", "Dumitru", "Mito", "Mitya"), ("Nikolay", "Nicolae", "Nikola"),
+    ("Vasiliy", "Vasile", "Vasil"), ("Panteleimon", "Panteley", "Pantelei"), ("Petr", "Petru", "Petar"),
+    ("Stefan", "Stepan"), ("Mikhail", "Mihail", "Mihai"), ("Damyan", "Damian", "Demyan"),
+    ("Elisaveta", "Elizaveta"), ("Paraskoviya", "Paraskeva", "Praskovya"), ("Akilina", "Akelina", "Akulina"),
+    ("Khristina", "Hristina", "Cristina")) for v in names}
+
+
+def given_key(s: str | None) -> str:
+    """Search key of a given name: Ioann, Ivan and Ioan give the same key. For finding, never for proof."""
+    k = norm_latin(s)
+    return _GIVEN.get(k, k)
+
+
+def age_years(s: str | None) -> float | None:
+    """'1 1/2 г' -> 1.5, '3 м' -> 0.25, '2 н' -> 0.04, '1 д' -> 0; no unit means years."""
+    m = re.match(r"\s*(\d+)?\s*(1/2|½)?\s*([a-zа-я]?)", (s or "").lower())
+    if not m or not (m.group(1) or m.group(2)):
+        return None
+    n = int(m.group(1) or 0) + (0.5 if m.group(2) else 0)
+    return round(n / {"м": 12, "m": 12, "н": 52, "д": 365}.get(m.group(3), 1), 2)
+
+
 class Clusters:
     """Surname clusters: explicit ones from catalog/names.json, otherwise one cluster per base form."""
 

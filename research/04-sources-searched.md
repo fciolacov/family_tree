@@ -12,18 +12,19 @@ Archive abbreviations:
 | 1832 | Colonies, file 2 | fully read |
 | 1834 | Colonies, file 214 (images 930–946) | fully read |
 | 1836 | Colonies, file 44 | fully read (death of founder Prodan) |
-| 1837 | Colonies, file 6 / Kod-Kitai 1837 | first page only |
-| 1838 | Cahul file 40 (Jan–Apr); Colonies file 41; Bendery file 34 | file 40 read; the others queued |
+| 1837 | Colonies, file 6 | Glavan part fully read 2026-12-24: godfather "Петко Янчовъ Чолака" (Petko Yanchev Cholak), 2 Sep; Savva, son of Feodor Trifonov Arabadzhiev, 24 Nov |
+| 1838 | Cahul file 40 (Jan–Apr); Colonies file 41; Bendery file 34 | files 40 and 41 (Glavan parts) fully read 2026-12-24; file 34 holds other villages |
 | 1839 | Bendery file 35, confession list pp. 695–701 | fully read |
 | 1840 | Colonies, file 9-2 | fully read |
-| 1845 | Colonies, file 18 | births and marriages read; deaths not yet |
-| 1847 | Colonies, file 22 (images 583–631) | fully read |
+| 1845 | Colonies, file 18 | fully read by two models, all families (73 entries, `catalog/index/glavan-1845.jsonl`), 2026-12-24. Death of Irina, 2 months, 1 Jan 1845, daughter of "Велчо Яневъ" (Velcho Yanev; f. 179, girl 2): probably Velcho Yanev Topal, the only Velcho Yanev in the 1850 census. Death of Ekaterina, 3 months, 5 Jan 1845, daughter of Slav Trifonov (f. 179, girl 4): probably Slav Trifonov Arabadzhi. No Cholak or Morakov death. "Terziev" in this book (Antoniy Slavov, Slav Rusev) is another family, Terzioglo in the 1850 census |
+| 1847 | Colonies, file 22 (images 583–631) | fully read by two models, all families (65 entries, `catalog/index/glavan-1847.jsonl`), 2026-12-24. Nothing new for the four families; the mother of Petr Velchev (f. 432) is written Kera Yanchova. Yani Kostov Gospodinov (son Feodor, 16 Jan) and Valko Gospodinov (18 Jan) not identified |
 | 1850 | Colonies, file 46 (images 1610–1657) | fully read |
 | 1851 | Colonies, file 215 (images 2157–2222) | fully read |
 | 1853 | Colonies, file 30 | births and marriages read; deaths Jan–Mar only |
 | 1857 | Bendery, file 80 | fully read |
-| 1858 | Bendery, file 86 | fully read (no Cholak in deaths) |
+| 1858 | Bendery, file 86 | fully re-read 2026-12-24: godparents Mityu Doychev Cholakov (20 Sep) and Stefanida Staneva, wife of Yanko Cholakov (1 Oct); two Arabadzhi records |
 
+- **1832–1858 searched again for all four families** (Cholak, Topal, Morakov, Arabadzhi) on 2026-12-24; entries in `D:\FamilyArchive\work\glavan_place\transcript_4families_1832-1858.md`. No Morakov or Gulov by name.
 - **The 1880s are not in this collection.** The Akkerman fond 211 volumes for 1883–1892 and the Bendery 1886–87 volumes cover only villages now in Moldova.
 
 ## 2. Odesa archive books on FamilySearch (TH- image groups)
@@ -32,15 +33,15 @@ Archive abbreviations:
 |---|---|---|---|
 | 1 | TH-7722-129922-1665-37 | 1909 (f.37 op.8 d.74), 5 villages; Glavan births scans 199–240, marriages 243–253, deaths 255–271 | fully read |
 | 2 | TH-7741-145637-30328-27 | 1912 (f.897 op.1 d.146); Glavan scans 139–225 | fully read |
-| 3 | TH-7741-145637-30394-63 | 1915 (Glavan, Zadunaevka, Ivanovka) | title only (1915 is covered by #5) |
-| 4 | TH-7743-145639-25004-85 | Glavan 1913, 1914, 1916, 1918 | marriages and deaths fully read |
-| 5 | TH-7746-145642-8671-55 | Glavan 1915, 1916, 1917 | marriages and deaths fully read |
-| 6 | TH-7747-145643-7312-56 | 1908 | not read |
-| 7 | TH-7748-145644-3138-59 | 1911 | not read |
-| 8 | TH-7772-146816-17608-66 | Romanian era, 1924–25? (441 images) | not read |
-| 9 | TH-7772-146816-17621-65 | 1923, several villages (346 images) | not read; candidate title pages at scans 52, 73, 93, 137, 148, 173, 212, 230, 311, 326 |
-| 10 | TH-7774-146818-7542-45 | Glavan 1919–1922 (Romanian era) | marriages and deaths fully read |
-| 11 | TH-7776-146820-3562-66 | 1923 / Romanian era (339 images) | not read |
+| 3 | TH-7741-145637-30394-63 | 1915 (Glavan, Zadunaevka, Ivanovka) | **fully read** 2026-12-24: Glavan entries agree with #5; Zadunaevka and Ivanovka 1915: none of the four families |
+| 4 | TH-7743-145639-25004-85 | Glavan 1913, 1914, 1916, 1918 | births, marriages and deaths fully read (births 2026-12-24: no child of Afanasiy) |
+| 5 | TH-7746-145642-8671-55 | Glavan 1915, 1916, 1917 | births, marriages and deaths fully read (births 2026-12-24: no child of Afanasiy) |
+| 6 | TH-7747-145643-7312-56 | Glavan **1908-1910** (f.897 op.1 d.130; 252 images). Three yearly sets, starting about scans 3, 81, 158 | **1908 and 1910 fully read** 2026-12-24 (1909 was read in #1). **Birth of Dimitriy, son of Afanasiy, 30 Jul 1910** (b64, scan 186); marriage of Sofia Ivanova Cholak, probable sister, 7 Nov 1910 (scan 212). Transcript `D:\FamilyArchive\work\glavan_place\transcript_books6-7_1908_1910_1911.md` |
+| 7 | TH-7748-145644-3138-59 | Glavan **1911-1914** (f.897 op.1 d.139; 322 images). Four yearly sets, starting about scans 5, 85, 170, 250 | **1911 fully read** 2026-12-24 (1912 was read in #2, 1913-1914 in #4). **Death of Dimitriy, son of Afanasiy, 20 Aug 1911** (m29, scan 79). Same transcript as #6 |
+| 8 | TH-7772-146816-17608-66 | Glavan **1920, 1925, 1927, 1928, 1929, 1930** (f.897 op.3 d.12; 441 images; archive list of years at scans 3-4). 1920 and 1925 are second copies of #10 and #9 | **1927-1930 fully read** 2026-12-24 (births, marriages, deaths): no Afanasiy, Matrona, Hristina, Morakov or Gulov. January 1920 gap of #10 filled. Transcript `D:\FamilyArchive\work\glavan_place\transcript_book8_1927-1930.md` |
+| 9 | TH-7772-146816-17621-65 | Glavan **1923-1926** (f.897 op.3 d.25; 346 images) | **fully read** 2026-12-24: no marriage, child or wife's death of Afanasiy (births 1926 b11, g15, g16 are in no image). Transcript `D:\FamilyArchive\work\glavan_place\transcript_book9_1923-1926.md` |
+| 10 | TH-7774-146818-7542-45 | Glavan 1919–1922 (Romanian era) | births, marriages and deaths read (a few folios of 1919–1920 not filmed) |
+| 11 | TH-7776-146820-3562-66 | Glavan **1924, 1923, 1922, 1921** (f.897 op.3 d.16; 339 images; archive list at scan 3) | index read 2026-12-24: **second copy** of #10 (1921-1922) and #9 (1923-1924), with the same entry counts; not re-read |
 | 12 | TH-7713-161972-988118-91 | **Inventory** of Izmail f.621 op.1 (see §3) | fully read, 3 Dec 2026 |
 | 13 | TH-7720-153168-138444-15 | **Golitsa (Голица)**, St Demetrius church, Odesa f.903 op.1 d.58, 1887–1890 (see §4) | 1887 births fully read, 3 Dec 2026 |
 
@@ -100,7 +101,7 @@ Two more photos from the same villager:
   - ff. 164v–166, families 114–117: the **Arabadzhi** (Todor, Slav Todorov, Slav and Gospodin Trifonov).
   - **No Gospodin Danchov/Doychev Cholakov and no widow Todora** anywhere in the census.
 - **Glavan metric-book pages, 1840–1853** (21 photos from the same friend, 22 Dec 2026; Dormition church of Devlet-Agach; files `…_ph074` to `ph094` in `familysearch/glavan/metric-books/<year>/`). The year headers are often incomplete. Scans 79–82 were first dated 1856–57 and are 1851: the deaths match the census ("Filip died 1851") and Dimitriy's death date already known, and Koya's son Konstantin is 7 in 1859.
-  - 1840 marriages, f. 716: Velcho Topal ∞ Kera Kostova(?), 28 Jan 1840.
+  - 1840 marriages, f. 716: Velcho Topal ∞ Kera Ioannova, 28 Jan 1840. High-resolution reading (24 Dec 2026): groom Velcho Yannyev (Велчо Янныевъ), 24, son of Yanny Gospodinov; bride Kera Ioannova (Кера Іоаннова), daughter of the late Ioann Bykchiev(?) of the colony Delzhiler (Делжелеръ, reading not certain).
   - 1847 births, f. 416: Stefan, son of Mito Cholakov (2 Jan); Ioann, son of Gospodin Trifonov Arabadzhiev and Koyna Yaneva (3 Jan). Also ff. 432, 870 (nothing new).
   - 1850(?) deaths, f. 1086: Stefan, son of Mito, aged 3 (May).
   - 1851 births, ff. 1335 and 1350: Topal children, among them Konstantin (11 Aug), son of "Nikolai" (= Koya) Yanev Topal.
@@ -157,7 +158,9 @@ Two more photos from the same villager:
 - 9 Mar 1918: death of **Mikhail Ivanov Cholak, 58**. He is probably the Mikhail Ivanov of the 1911 and 1916 lists (50 and 55), and so a brother of Ivan Ivanov.
 - **166 more photos from the same friend (22 Dec 2026), scans 98–263** (files `…_ph098` to `ph263` in `familysearch/glavan/metric-books/<year>/` and `censuses/1835/`). All read by reader agents and the key entries checked:
   - 1835 Glavan census, ff. 11v–15 (scans 99–105): only the **sheet of invalids** (Yani Gospodinov Topal) and the title of another colony (Hasan-Batyr?); the household list is still missing.
-  - **1840** Glavan book (St George church of Kod-Kitai), ff. 704–722, complete: 28 births, 5 marriages, 8 deaths.
+  - **1840** Glavan book (St George church of Kod-Kitai), ff. 704–722, complete: 28 births, 5 marriages, 8 deaths. Read again in high resolution by two models, 24 Dec 2026, and loaded in the catalog (`catalog/index/glavan-1840.jsonl`), which replaces the old transcript where they differ:
+    - **Anna**, b. 6 Nov, bapt. 14 Nov 1840 (f. 713, girl 10), daughter of **Velcho Yannyev Terziev** (Велчо Янныевъ Терзіевъ) and Kera/Kira Ioannova. The old transcript had "Antoniya(?)". He is Velcho Yanev Topal: same wife and a daughter Anna in the 1850 census, family 6 (aged 7 there, which does not fit a birth in 1840 exactly). Not in the tree yet.
+    - Boy 4 (1 Mar) is Stefan, son of Feodor Georgiev Dachev, not Feodor; his godfather is Petko Yanchev Cholak. Marriage 1: groom Nedelcho Koev, not "Kolia Yanchov". The priest is Mikhail Kiranov, not Kirapov.
   - **1847 deaths**, ff. 439–451, complete: 22 deaths, no focus family.
   - **1850** book, ff. 1062–1092, complete: 27 births, 5 marriages, 27 deaths.
   - **1851** book, ff. 1333–1371, complete: 45 births, 6 marriages, 24 deaths.

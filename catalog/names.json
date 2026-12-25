@@ -4,10 +4,89 @@
     {
       "id": "cholak",
       "label": "Cholak",
-      "variants": ["Cholak", "Chelak", "Chulak", "Chalak", "Cholakov", "Cholakoglu", "Cholakoglo", "Chelakoglu", "Chulakoglu", "Ciolac", "Ciolacov"],
+      "variants": [
+        "Cholak",
+        "Chelak",
+        "Chulak",
+        "Chalak",
+        "Cholakov",
+        "Cholakoglu",
+        "Cholakoglo",
+        "Chelakoglu",
+        "Chulakoglu",
+        "Ciolac",
+        "Ciolacov"
+      ],
       "latin_regex": "^(ch[eaoui]l[aoy]?k|ciol)",
       "cyrillic_regex": "(чол[ао]к|чел[ао]к|чул[ао]к|чал[ао]к)",
       "evidence": "Spellings of one surname in Glavan: Cholak, Cholakov, Cholakoglu, Chelak, Chulakov (research/03-glavan-cholak-branches.md). A surname cluster, not one family: several unrelated or distantly related Glavan families carried the name."
+    },
+    {
+      "id": "topal",
+      "label": "Topal",
+      "variants": [
+        "Topal",
+        "Topalov",
+        "Topala"
+      ],
+      "latin_regex": "^topal",
+      "cyrillic_regex": "топал",
+      "evidence": "Spellings of one surname in Glavan. The same family is also written Terziev in 1840 (Yani Gospodinov and his son Velcho); Terziev is not in the cluster, because other families may carry it."
+    },
+    {
+      "id": "arabadzhi",
+      "label": "Arabadzhi",
+      "variants": [
+        "Arabadzhi",
+        "Arabadzhiev",
+        "Arabadji",
+        "Arabagi",
+        "Arabagiu",
+        "Aradbadzhiev"
+      ],
+      "latin_regex": "^ara(d)?ba(dzh|dj|g)i",
+      "cyrillic_regex": "ара(д)?баджі?и?",
+      "evidence": "Spellings of one surname in Glavan; the 1840 book writes арадбаджіевъ once. Abadzhi / Abadzhiev is another surname and does not match."
+    },
+    {
+      "id": "morakov",
+      "label": "Morakov",
+      "variants": [
+        "Morak",
+        "Morakov",
+        "Moracov",
+        "Moraka"
+      ],
+      "latin_regex": "^mora[kc](a|ov|ova)?$",
+      "cyrillic_regex": "морак",
+      "evidence": "Spellings of one surname in Glavan (Морак, Мораков; Moracov in the Romanian years). Marala and Muratkov are not included."
+    },
+    {
+      "id": "muratkov",
+      "label": "Muratkov",
+      "variants": [
+        "Muratkov",
+        "Muratov",
+        "Muratkin"
+      ],
+      "latin_regex": "^murat(k)?(ov|in)",
+      "cyrillic_regex": "мурат(к)?(ов|ин)",
+      "evidence": "Ivan Vasiliev is written Muratkov and Muratov in the 1911 book. The 1847 book writes Muratkin for Velyu Ivanov, who is Muratkov in the 1850 census."
+    },
+    {
+      "id": "tankoserov",
+      "label": "Tankoserov",
+      "variants": [
+        "Tankoserov",
+        "Tankaserov",
+        "Tankosyrov",
+        "Tankostarov",
+        "Tankostrov",
+        "Tankosarov"
+      ],
+      "latin_regex": "^tank[oa]s[a-z]*rov",
+      "cyrillic_regex": "танк[оа]с[а-яѣ]*ров",
+      "evidence": "Spellings of one surname in Glavan: Zhela Dimitrieva, Nikolay Kumanov and Marin Kumanov are written in several ways in the 1845 and 1847 books."
     }
   ]
 }

@@ -1,5 +1,51 @@
 [
  {
+  "id": "irina-ekaterina-1845",
+  "date": "2026-12-24",
+  "ids": [
+   "irinavel",
+   "ekatslav",
+   "velcho",
+   "slavarab"
+  ],
+  "title": {
+   "pt": "Duas meninas no livro de óbitos de 1845",
+   "en": "Two baby girls in the 1845 death register",
+   "uk": "Дві дівчинки в книзі померлих 1845 р.",
+   "bg": "Две момиченца в книгата на починалите от 1845 г.",
+   "ro": "Două fetițe în registrul de decese din 1845"
+  },
+  "text": {
+   "pt": "A leitura completa do livro de Glavan de 1845 trouxe duas mortes de bebês em janeiro: <b>Irina</b>, 2 meses, filha de Velcho Yanev, e <b>Ekaterina</b>, 3 meses, filha de Slav Trifonov. O livro não escreve o sobrenome; pelo censo de 1850, são muito provavelmente das famílias Topal e Arabadzhi. Entraram na árvore como «provável».",
+   "en": "A full reading of the 1845 Glavan register brought up two infant deaths in January: <b>Irina</b>, 2 months, daughter of Velcho Yanev, and <b>Ekaterina</b>, 3 months, daughter of Slav Trifonov. The register gives no surname; by the 1850 census they very probably belong to the Topal and Arabadzhi families. They are in the tree as “probable”.",
+   "uk": "Повне прочитання книги Главані 1845 р. виявило дві смерті немовлят у січні: <b>Ірина</b>, 2 місяці, донька Вельча Янева, і <b>Катерина</b>, 3 місяці, донька Слава Трифонова. Прізвищ у книзі немає; за переписом 1850 р. вони дуже ймовірно належать до родин Топал і Арабаджі. У дереві позначені як «імовірно».",
+   "bg": "Пълният прочит на книгата на Главан от 1845 г. откри две смърти на бебета през януари: <b>Ирина</b>, на 2 месеца, дъщеря на Велчо Янев, и <b>Екатерина</b>, на 3 месеца, дъщеря на Слав Трифонов. Книгата не дава фамилия; според преброяването от 1850 г. много вероятно са от семействата Топал и Арабаджи. В дървото са отбелязани като „вероятно“.",
+   "ro": "Citirea completă a registrului din Glavan din 1845 a scos la iveală două decese de sugari în ianuarie: <b>Irina</b>, 2 luni, fiica lui Velcho Yanev, și <b>Ekaterina</b>, 3 luni, fiica lui Slav Trifonov. Registrul nu dă numele de familie; după recensământul din 1850, aparțin foarte probabil familiilor Topal și Arabadzhi. Sunt în arbore ca «probabil»."
+  }
+ },
+ {
+  "id": "anna-velcheva-topal-1840",
+  "date": "2026-12-24",
+  "ids": [
+   "annavel",
+   "velcho"
+  ],
+  "title": {
+   "pt": "Anna, filha de Velcho Topal, no livro de 1840",
+   "en": "Anna, Velcho Topal's daughter, in the 1840 register",
+   "uk": "Анна, донька Вельча Топала, у книзі 1840 р.",
+   "bg": "Анна, дъщеря на Велчо Топал, в книгата от 1840 г.",
+   "ro": "Anna, fiica lui Velcho Topal, în registrul din 1840"
+  },
+  "text": {
+   "pt": "A releitura completa do livro de Glavan de 1840 trouxe o batismo de <b>Anna</b>, nascida em 6 nov 1840, filha de Velcho Yannyev Terziev e Kera Ioannova. Velcho é o Velcho Yanev Topal da árvore: a família aparece como Terziev na igreja e Topal nos censos. O censo de 1850 também mostra uma filha Anna na casa dele, provavelmente ela.",
+   "en": "A full re-reading of the 1840 Glavan register brought up the baptism of <b>Anna</b>, born 6 Nov 1840, daughter of Velcho Yannyev Terziev and Kera Ioannova. Velcho is the tree's Velcho Yanev Topal: the family appears as Terziev in church books and Topal in the censuses. The 1850 census also shows a daughter Anna in his household, probably her.",
+   "uk": "Повне повторне прочитання книги Главані 1840 р. виявило хрещення <b>Анни</b>, народженої 6 листопада 1840 р., доньки Вельча Яннієва Терзієва (Velcho Yannyev Terziev) і Кери Іоаннової. Вельчо — це Вельчо Янев Топал з дерева: у церковних книгах родина записана як Терзієви, у переписах — як Топал. Перепис 1850 р. теж показує доньку Анну в його домі — імовірно, це вона.",
+   "bg": "Пълният повторен прочит на книгата на Главан от 1840 г. откри кръщението на <b>Анна</b>, родена на 6 ноември 1840 г., дъщеря на Велчо Яниев Терзиев (Velcho Yannyev Terziev) и Кера Йоаннова. Велчо е Велчо Янев Топал от дървото: семейството е Терзиеви в църковните книги и Топал в преброяванията. Преброяването от 1850 г. също показва дъщеря Анна в неговия дом, вероятно същата.",
+   "ro": "Recitirea completă a registrului din Glavan din 1840 a scos la iveală botezul <b>Annei</b>, născută la 6 nov 1840, fiica lui Velcho Yannyev Terziev și a Kerei Ioannova. Velcho este Velcho Yanev Topal din arbore: familia apare ca Terziev în registrele bisericii și Topal în recensăminte. Recensământul din 1850 arată și el o fiică Anna în casa lui, probabil ea."
+  }
+ },
+ {
   "id": "staryi-troyan-1850-archive",
   "date": "2026-12-24",
   "ids": [

@@ -13,6 +13,8 @@ The catalog of files, pages, entries and the people written in them. The JSON/JS
 | `files.jsonl` | One line per file in the archive: id (= file name), path, source, folio, image number, FamilySearch link, who sent it, `publish` rule, SHA-256, what the page shows and its `old_names` (`old_names_wrong` = names that described another page) |
 | `coverage.jsonl` | Per image: indexed or double-read, by which readers, whether entry counts agree |
 | `index/<source>.jsonl` | One line per entry, with its **record persons**: what is written, nothing concluded |
+| `corrections.jsonl` | Fixes made on the image to a model reading, by person id; reapplied at every load, and the model's reading is kept in `corrected` |
+| `person_links.jsonl` | A record person that **is** a tree person, with status and evidence id. The only place where identity is stated |
 | `names.json` | Surname clusters (spellings of one surname; a cluster is not a family) |
 
 Rules:
@@ -47,3 +49,19 @@ Build and query (from the repo root):
 ```
 
 Edges in the store are only what one record states: `child_of`, `godparent_of`, `surety_for`, `married`, `parents_of_same_child`. A link between two surnames is a fact about a record, not proof that the families are related.
+
+## Search for a bot
+
+`tools/catalog/load_facts.py` loads full-record readings (cause of death, residence, marriage number, notes); `build_db.py` builds the store; `tools/catalog/find.py` answers.
+
+```
+.venv\Scripts\python.exe tools\catalog\load_facts.py --source glavan-1911 --dir D:/FamilyArchive/work/pilot1911/out --reader claude-sonnet-5.6
+.venv\Scripts\python.exe tools\catalog\build_db.py
+.venv\Scripts\python.exe tools\catalog\find.py --surname Ciolacov --given Dumitru --years 1911
+```
+
+- A hard book is read by two models: `load_facts.py ... --second-dir <dir> --second-reader <name>`. Where they differ, a result shows `other_readings`; a name settled on the image has `checked_on_image`.
+- A bot calls `find()` and writes its answer only from the returned records, citing `cite`. No model reads the images or the whole index at question time.
+- A name hit is a candidate. Only `tree` in a result states who the person is. `similar_surnames` is a suggestion for the user, never a merge.
+- Entries with someone who may be alive (born less than 110 years ago, or not known to be older) are hidden by default.
+- Timing on 1,002,936 synthetic mentions (546 MB, this computer, median of 5): surname 13 ms, surname + given name + years 7 ms, place 63 ms, cause 184 ms.
